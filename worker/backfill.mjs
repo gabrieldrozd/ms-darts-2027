@@ -1,8 +1,8 @@
-// One-off: finished World Championship matches of past days, with statistics, into the Worker's KV; from 16.12 the Worker
-// collects every day itself. Paced at 10 API calls a minute, so with the Worker's 7 the plan's limit of 20 holds.
+// One-off: finished World Championship matches of past days, with statistics, into the Worker's KV under the key `old`,
+// which the Worker reads and never writes; from 16.12 the Worker collects every day itself.
+// Paced at 10 API calls a minute, so with the Worker's 7 the plan's limit of 20 holds. A copy goes to raw/api.
 //   node worker/backfill.mjs 2026-12-11 2026-12-15
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { LEAGUE, API, slimDone, slimStats } from './live.mjs';
@@ -19,16 +19,15 @@ async function api(p) {
 }
 const [from, to] = process.argv.slice(2);
 if (!KEY || !from || !to) throw new Error('usage: node worker/backfill.mjs FROM TO (dates), key in .env');
-const have = new Set(JSON.parse(kv('get', 'live')).done?.map(d => d.id) || []);
+const old = (() => { try { return JSON.parse(kv('get', 'old')); } catch { return []; } })(); // no key yet: wrangler fails or prints a note
+const have = new Set(old.map(d => d.id));
 const add = [];
 for (let d = new Date(from + 'T00:00:00Z'); d <= new Date(to + 'T00:00:00Z'); d = new Date(+d + 864e5))
   for (const fx of (await api(`fixtures?date=${d.toISOString().slice(0, 10)}&league=${LEAGUE}`)).data || [])
     if (fx.status?.type === 'finished' && !have.has(fx.id)) add.push(slimDone(fx));
 for (const e of add) try { e.stats = slimStats((await api(`fixtures/${e.id}/statistics`)).data); } catch (err) { console.warn(e.home, '–', e.away, err.message); }
-const cur = JSON.parse(kv('get', 'live')); // read again just before writing, so the Worker's newest minute stays
-const ids = new Set((cur.done || []).map(d => d.id));
-cur.done = [...add.filter(e => !ids.has(e.id)), ...(cur.done || [])];
-const tmp = path.join(os.tmpdir(), 'ms-darts-live.json');
-fs.writeFileSync(tmp, JSON.stringify(cur));
-kv('put', 'live', '--path', tmp);
-console.log(`added ${add.length} matches, ${add.filter(e => e.stats).length} with statistics; done now ${cur.done.length}`);
+const all = [...old, ...add];
+const file = new URL(`../raw/api/backfill-${from}-${to}.json`, import.meta.url);
+fs.writeFileSync(file, JSON.stringify(all));
+kv('put', 'old', '--path', file.pathname);
+console.log(`added ${add.length} matches, ${add.filter(e => e.stats).length} with statistics; old now ${all.length}`);

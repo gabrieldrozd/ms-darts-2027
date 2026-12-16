@@ -35,8 +35,11 @@ async function api(env, path) {
 
 async function finished(env, now, done) {
   try {
-    const day = new Date(now - 3 * 3600e3).toISOString().slice(0, 10); // the evening session ends after midnight UTC
     const have = new Set(done.map(d => d.id));
+    // matches of earlier days, written once by worker/backfill.mjs under their own key: this run never writes it, so a stale
+    // read of `live` (KV shows a write elsewhere only after up to a minute) cannot drop them
+    for (const d of JSON.parse((await env.LIVE.get('old')) || '[]')) if (!have.has(d.id)) { done.push(d); have.add(d.id); }
+    const day = new Date(now - 3 * 3600e3).toISOString().slice(0, 10); // the evening session ends after midnight UTC
     for (const fx of (await api(env, `fixtures?date=${day}&league=${LEAGUE}`)).data || [])
       if (fx.status?.type === 'finished' && !have.has(fx.id)) done.push(slimDone(fx));
     const todo = done.find(d => !d.stats); // one statistics call a run; a failed one is tried again next minute
