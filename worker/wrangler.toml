@@ -2,3 +2,11 @@ name = "ms-darts-live"
 main = "live.mjs"
 compatibility_date = "2026-12-01"
 # secret DATASPORTSAPI_KEY: set with `wrangler secret put DATASPORTSAPI_KEY`, never in this file
+
+# every minute from 11:00 to 01:59 UTC: sessions start 12:30 and 19:00 GMT and the evening one can run past midnight
+[triggers]
+crons = ["* 11-23 * * *", "* 0-1 * * *"]
+
+[[kv_namespaces]]
+binding = "LIVE"
+id = "65fc642e8c6641239b0ad2b2a3264ab6"

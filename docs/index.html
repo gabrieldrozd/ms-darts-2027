@@ -148,6 +148,9 @@ footer a{color:var(--cream)}
 .lsb .st{font:800 34px/1 var(--disp);text-align:center;color:var(--gold)}.lsb .lg{font:700 24px/1 var(--disp);text-align:center}.lsb .pt{font:600 18px var(--disp);text-align:center;color:var(--muted)}
 .lsb .thr{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #13804a44}
 .lchance{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}.lchance .pb{flex:1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:#ffffff10}.lchance .pb i{background:var(--green)}.lchance .pb i+i{background:var(--red)}
+.lstats{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:3px 10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.lstats .hd{color:var(--muted);font:600 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;text-align:right}.lstats b{font:700 17px var(--disp);text-align:right}
+.lupd b{color:var(--cream)}
 .views .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:3px;animation:pulse 2s infinite}
 .kraje{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
@@ -557,6 +560,20 @@ function countries() {
       `<div class="kn">${r.xs.map(x => `<span class="${isOut(x) ? 'out' : ''}">${btn(x)}</span>`).join('')}</div></div>`).join('') + '</div>';
 }
 
+function liveStats(st, a, b, ha, hb) { // match statistics in play; every value from outside is turned into a number first
+  if (!st || typeof st !== 'object') return '';
+  const n = v => Number.isFinite(+v) ? +v : 0, f2 = v => n(v).toFixed(2).replace('.', ',');
+  const co = c => { const [h, t] = Array.isArray(c) ? c : [0, 0]; return n(t) ? `${n(h)}/${n(t)} (${Math.round(n(h) / n(t) * 100)}%)` : '–'; };
+  const rows = [['Średnia', 'threeDartAverage', f2], ['180', 'thrown180', n], ['140+', 'thrownOver140', n], ['100+', 'thrownOver100', n], ['Najwyższy checkout', 'highestCheckout', v => n(v) || '–'], ['Na podwójnych', 'checkouts', co]]
+    .filter(([, k]) => Array.isArray(st[k]));
+  if (!rows.length) return '';
+  const who = (x, raw) => esc(x != null ? surname(x) : raw || '');
+  return `<div class="lstats"><span></span><span class="hd">${who(a, ha)}</span><span class="hd">${who(b, hb)}</span>` +
+    rows.map(([l, k, fmt]) => `<span>${l}</span><b>${fmt(st[k][0])}</b><b>${fmt(st[k][1])}</b>`).join('') + '</div>';
+}
+setInterval(() => { const el = $('lage'); if (el && live?.t) { const s = Math.max(0, Math.round((Date.now() - Date.parse(live.t)) / 1000));
+  el.textContent = s < 90 ? s + ' s temu' : Math.round(s / 60) + ' min temu' + (s > 180 && live.matches?.length ? ', dane mogą być nieaktualne' : ''); } }, 1000);
+
 // ---- live: scores in play from DataSportsAPI, through our Cloudflare Worker (the key stays there) ----
 const LIVE_URL = 'https://ms-darts-live.drozdgabriel.workers.dev/live'; // our Worker only; never taken from the address (a foreign source could inject markup)
 let live = null, liveErr = null;
@@ -581,8 +598,10 @@ function livev() {
   });
   const dot = rows.length ? '<i class="ldot"></i>' : '';
   $('views').querySelector('[data-view="zywo"]').innerHTML = 'Na żywo' + dot;
-  const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit'}) : null;
-  let html = `<p class="meta">Wynik w trakcie meczu z DataSportsAPI, odświeżany co minutę${when ? ' · stan z ' + when : ''}${liveErr ? ' · ' + esc(liveErr) : ''}. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
+  const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : null;
+  const apiErr = live?.error ? 'ostatnie pytanie do API nie powiodło się (' + esc(live.error) + ')' : '';
+  let html = `<p class="meta lupd">${when ? `Wynik z API sprawdzony o <b>${when}</b> (<span id="lage"></span>)` : 'Brak danych z API'}${liveErr ? ' · ' + esc(liveErr) : ''}${apiErr ? ' · ' + apiErr : ''}. ` +
+    `Funkcja pyta API co minutę od 12:00 do 2:59, najwyżej 5 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
   if (!LIVE_URL) html += '<p>Połączenie z wynikami na żywo jeszcze nie działa.</p>';
   else if (!rows.length) {
     const tk = Date.now(), next = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w == null && m.day && m.p[0] != null && m.p[1] != null)
@@ -601,6 +620,7 @@ function livev() {
     const p = a != null && b != null ? WikiDarts.liveP(D.players[a].form, D.players[b].form, R, D.model, sets, legNow) : null;
     return `<div class="lcard"><div class="rw">${m ? RL[R] + ' · ' + esc(whenOf(idx)) : 'mistrzostwa świata'}${past ? ' · sety ' + past : ''}</div>` +
       `<div class="lsb"><span></span><span></span><span class="hd">sety</span><span class="hd">legi</span><span class="hd">zostało</span>${side(0, a, lm.home)}${side(1, b, lm.away)}</div>` +
+      liveStats(lm.stats, a, b, lm.home, lm.away) +
       (p != null ? `<div class="lchance"><span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span></div><div class="rw">szansa na wygraną teraz · przed meczem ${pct(matchP(a, b, R))} : ${pct(1 - matchP(a, b, R))}</div>` : '') + '</div>';
   }).join('') + '</div>';
   el.innerHTML = html;
