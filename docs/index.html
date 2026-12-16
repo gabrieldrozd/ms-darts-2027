@@ -226,7 +226,7 @@ footer a{color:var(--cream)}
 </section>
 <section class="view stats" id="v-statystyki" hidden>
   <div class="tiles" id="stiles"></div>
-  <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
+  <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="s180"></div><div class="panel" id="sco"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
 </section>
 <section class="view gp" id="v-gracze" hidden></section>
 <section class="view term" id="v-terminarz" hidden></section>
@@ -691,7 +691,7 @@ async function loadLive() {
   if (!LIVE_URL) return;
   try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); const j = await r.json(); if (j.matches) live = j; liveErr = r.ok ? null : j.error || 'błąd ' + r.status; }
   catch (err) { liveErr = 'brak połączenia'; }
-  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); } }
+  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); stats(); } }
 }
 function livev() {
   const el = $('v-zywo');
@@ -789,7 +789,18 @@ function stats() {
   const last = ms.filter(m => Math.min(...m.score) === D.model.sets[m.r] - 1).sort((a, b) => (b.day ? dayOf(b.day) : 0) - (a.day ? dayOf(a.day) : 0));
   const per = new Map(); avgs.forEach(v => { const e = per.get(v.x) || {s: 0, n: 0}; e.s += v.a; e.n++; per.set(v.x, e); });
   const mean = avgs.length ? avgs.reduce((s, v) => s + v.a, 0) / avgs.length : 0;
+  // 180s and checkouts from the API: the finished matches the Worker keeps (every day from 16.12, 11–15.12 fetched once)
+  const sm = (live?.done || []).filter(d => d.stats && typeof d.stats === 'object').map(d => ({d, ...apiMatch(D, d.home, d.away)}))
+    .filter(e => e.a != null && e.b != null && D.matches[e.idx]?.w != null);
+  const t180 = new Map(), cos = [];
+  for (const {d, a, b, idx} of sm) [a, b].forEach((x, k) => {
+    const n = numOr(d.stats.thrown180?.[k]), c = numOr(d.stats.highestCheckout?.[k]);
+    if (n != null && n >= 0) { const e = t180.get(x) || {n: 0, m: 0}; e.n += n; e.m++; t180.set(x, e); }
+    if (c >= 2 && c <= 170) cos.push({x, o: k ? a : b, c, m: D.matches[idx]});
+  });
+  const n180 = [...t180.values()].reduce((s, e) => s + e.n, 0), cmax = cos.reduce((s, v) => Math.max(s, v.c), 0);
   const tiles = [[ms.length, 'rozegrane mecze'], [mean ? num(mean) : '–', 'średnia wszystkich meczów'], [avgs.filter(v => v.a >= 100).length, 'średnie 100 i więcej'],
+    [sm.length ? n180 : '–', `180-tki · ${sm.length} z ${ms.length} meczów`], [cmax || '–', 'najwyższy checkout'],
     [ups.length, 'niespodzianki'], [last.length, 'mecze do ostatniego seta'], [ms.filter(m => Math.min(...m.score) === 0).length, 'mecze bez straty seta']];
   $('stiles').innerHTML = tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
   const res = m => `${RL[m.r]} · ${m.score[0]}:${m.score[1]}`;
@@ -797,6 +808,12 @@ function stats() {
     `<div class="srow"><span class="big">${num(v.a)}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
   $('splayer').innerHTML = '<h2>Średnia w turnieju<small>średnia ze wszystkich meczów gracza na tych MŚ</small></h2>' + (![...per.values()].some(e => e.n > 1) ? '<p class="meta">Na razie każdy zagrał najwyżej jeden mecz, więc ta lista jest taka sama jak najwyższe średnie. Rozjedzie się po pierwszych meczach 1/32.</p>' : '') + [...per].filter(() => [...per.values()].some(e => e.n > 1)).sort((a, b) => b[1].s / b[1].n - a[1].s / a[1].n).slice(0, 10).map(([x, e]) =>
     `<div class="srow"><span class="big">${num(e.s / e.n)}</span><span>${btn(x)}</span><span class="meta">${e.n} ${e.n === 1 ? 'mecz' : e.n < 5 ? 'mecze' : 'meczów'}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
+  const meczy = n => n + ' ' + (n === 1 ? 'mecz' : n < 5 ? 'mecze' : 'meczów');
+  const cover = `<p class="meta">Liczone z ${meczy(sm.length)} z ${ms.length} rozegranych; statystyki z DataSportsAPI.</p>`;
+  $('s180').innerHTML = '<h2>Najwięcej 180<small>suma maksów gracza w turnieju</small></h2>' + cover + [...t180].filter(([, e]) => e.n).sort((p, q) => q[1].n - p[1].n || p[1].m - q[1].m).slice(0, 10).map(([x, e]) =>
+    `<div class="srow"><span class="big">${e.n}</span><span>${btn(x)}</span><span class="meta">${meczy(e.m)}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
+  $('sco').innerHTML = '<h2>Najwyższe checkouty<small>najwyższe zamknięcie lega gracza w jednym meczu</small></h2>' + cover + cos.sort((p, q) => q.c - p.c).slice(0, 10).map(v =>
+    `<div class="srow"><span class="big">${v.c}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
   $('slast').innerHTML = '<h2>Do ostatniego seta<small>mecze, w których przegrany był o jednego seta od wygranej</small></h2>' + (last.length ? last.slice(0, 10).map(m => { const w = m.p[m.w], l = m.p[1 - m.w];
     return `<div class="srow"><span class="big">${m.score[m.w]}:${m.score[1 - m.w]}</span><span>${btn(w)} <span class="meta">pokonał</span> ${btn(l)}</span><span class="meta">${RL[m.r]}${m.sets && m.sets.length ? ' · sety ' + m.sets.map(([a, b]) => m.w === 0 ? a + ':' + b : b + ':' + a).join(' ') : ''}</span></div>`; }).join('') : '<p class="meta">Jeszcze nie było takiego meczu.</p>');
   $('sups').innerHTML = '<h2>Niespodzianki<small>wszystkie wygrane gracza, który przed meczem miał mniej niż 50%</small></h2>' + (ups.length ? ups.map(({m, p}) =>

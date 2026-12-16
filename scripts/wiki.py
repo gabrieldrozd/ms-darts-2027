@@ -120,6 +120,17 @@ def draw(wt):
                 win = 0 if a[2] > b[2] else 1
             matches.append({"round": rname, "i": i, "p": [a[0], b[0]], "avg": [a[1], b[1]],
                             "score": [a[2], b[2]], "winner": win})
+    # a later round may spell a player differently (16.12: "Robert Owen" in 1/32, "Rob Owen" in 1/64): take the name from the
+    # match that feeds the place when the surname fits exactly one of its two players
+    for r in range(1, len(ROUNDS)):
+        o, po = sum(64 >> k for k in range(r)), sum(64 >> k for k in range(r - 1))
+        for i in range(64 >> r):
+            for j in (0, 1):
+                n, cands = matches[o + i]["p"][j], [c for c in matches[po + 2 * i + j]["p"] if c]
+                if n and key(n) not in [key(c) for c in cands]:
+                    same = [c for c in cands if key(c).split()[-1] == key(n).split()[-1]]
+                    if len(same) == 1:
+                        matches[o + i]["p"][j] = same[0]
     return slots, matches
 
 

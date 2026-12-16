@@ -4,9 +4,9 @@
 // finished match that has none yet, so at most 7 calls a minute against the plan's limit of 20, whatever the number of viewers.
 // Viewers read the last result from KV; every run writes it, so `t` is the time of the last check
 // (the crons give 900 runs a day, under the free plan's 1000 KV writes a day).
-const LEAGUE = 195852; // PDC World Championship in DataSportsAPI
+export const LEAGUE = 195852; // PDC World Championship in DataSportsAPI
 const MAX_MATCHES = 4; // matches that get statistics; every live match gets its score
-const API = 'https://api.datasportsapi.com/v2/';
+export const API = 'https://api.datasportsapi.com/v2/';
 
 const slim = fx => ({
   id: fx.id, home: fx.home?.name, away: fx.away?.name,
@@ -16,7 +16,7 @@ const slim = fx => ({
   serving: fx.serving ?? null, // 'home' | 'away': who is at the board
 });
 const STATS = ['threeDartAverage', 'thrown180', 'thrownOver140', 'thrownOver100', 'highestCheckout', 'checkouts'];
-const slimStats = d => { // {key: [home, away]}; checkouts as [[hits, attempts], [hits, attempts]]
+export const slimStats = d => { // {key: [home, away]}; checkouts as [[hits, attempts], [hits, attempts]]
   const out = {};
   for (const g of d?.periods?.find(p => p.period === 'all')?.groups || []) for (const it of g.items || [])
     if (STATS.includes(it.key)) out[it.key] = it.kind === 'ratio' ? [[it.home?.value, it.home?.total], [it.away?.value, it.away?.total]] : [it.home?.value, it.away?.value];
@@ -24,7 +24,7 @@ const slimStats = d => { // {key: [home, away]}; checkouts as [[hits, attempts],
 };
 
 // a finished match: the final score lets the page fill the bracket before Wikipedia does; kept for the whole tournament
-const slimDone = fx => ({ id: fx.id, home: fx.home?.name, away: fx.away?.name, end: fx.endTime,
+export const slimDone = fx => ({ id: fx.id, home: fx.home?.name, away: fx.away?.name, end: fx.endTime,
   sets: [fx.homeScore?.current ?? 0, fx.awayScore?.current ?? 0], legs: [fx.homeScore?.periods || {}, fx.awayScore?.periods || {}], stats: null });
 
 async function api(env, path) {

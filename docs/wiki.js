@@ -64,6 +64,15 @@ const WikiDarts = (() => {
       const w = a[2] != null && b[2] != null && a[2] !== b[2] ? (a[2] > b[2] ? 0 : 1) : null;
       matches.push({p: [a[0], b[0]], avg: [a[1], b[1]], score: [a[2], b[2]], w});
     } });
+    // a later round may spell a player differently (16.12: "Robert Owen" in 1/32, "Rob Owen" in 1/64): take the name from the
+    // match that feeds the place when the surname fits exactly one of its two players
+    const last = n => key(n).split(/\s+/).pop();
+    for (let r = 1; r < 7; r++) for (let i = 0; i < 64 >> r; i++) for (const j of [0, 1]) {
+      const m = matches[off(r) + i], n = m.p[j], cands = matches[off(r - 1) + 2 * i + j].p.filter(Boolean);
+      if (!n || cands.some(c => key(c) === key(n))) continue;
+      const same = cands.filter(c => last(c) === last(n));
+      if (same.length === 1) m.p[j] = same[0];
+    }
     return {slots, matches, schedule: schedule(wt)};
   }
 
