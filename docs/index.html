@@ -238,15 +238,14 @@ function sector(r0, r1, f0, f1) {
   const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
   return `M${x0},${y0}A${r1},${r1} 0 ${big} 1 ${x1},${y1}L${x2},${y2}` + (r0 ? `A${r0},${r0} 0 ${big} 0 ${x3},${y3}Z` : 'Z');
 }
-let mode = 'fav', hlr = null; // board mode (fav: chances, res: results only, pol: Poles' paths); hlr: match round whose opponents are lit up
+let mode = 'fav', hlr = null; // board mode (fav: chances, res: results only, pol: Poles' paths); hlr: ring whose field on the selected player's path is lit up
 const poleBest = (r, j) => { let best = [null, 0]; D.players.forEach((P, x) => { if (P.country === POL && (x >> r) === j && reachP(x, r) > best[1]) best = [x, reachP(x, r)]; }); return best; };
-function hlSvg() { // the part of the draw the selected player's opponents in match round hlr come from
+function hlSvg() { // the field of ring hlr on the selected player's path: its whole range on the rim, i.e. everyone who plays for it
   if (sel == null || hlr == null) return '';
-  const size = 1 << hlr, b = (sel >> hlr) ^ 1;
-  const f0 = b * size / 128, f1 = (b + 1) * size / 128; // the rest of the rim goes dark, the block gets a white frame
-  let o = `<path d="${sector(RAD[0][0], 518, f1, f0 + 1)}" fill="#000" fill-opacity=".62"/><path d="${sector(RAD[0][0], 518, f0, f1)}" fill="none" stroke="#fff" stroke-width="3.5"/>`;
-  if (hlr >= 1) o += `<path d="${sector(RAD[hlr][0], RAD[hlr][1], b / (128 >> hlr), (b + 1) / (128 >> hlr))}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>`;
-  return o;
+  const size = 1 << hlr, b = sel >> hlr, f0 = b * size / 128, f1 = (b + 1) * size / 128;
+  let o = size < 128 ? `<path d="${sector(RAD[0][0], 518, f1, f0 + 1)}" fill="#000" fill-opacity=".62"/>` : '';
+  o += `<path d="${sector(RAD[0][0], 518, f0, f1)}" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+  return o + `<path d="${sector(RAD[hlr][0], RAD[hlr][1], b / (128 >> hlr), (b + 1) / (128 >> hlr))}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>`;
 }
 function hl(rr) { if (rr === hlr) return; hlr = rr; const g = $('board').querySelector('#hl'); if (g) g.innerHTML = hlSvg(); }
 function onPath(r, j) { return sel != null && (sel >> r) === j && reachP(sel, r) > 0; }
@@ -363,7 +362,7 @@ function playerCard(x) {
       const pin = reachP(x, r); if (pin < .001) break;
       const idx = off(r) + (x >> (r + 1)), all = sorted(occ[r][(x >> r) ^ 1]).filter(([, q]) => q > 0), k = r === nx.r ? 5 : 3;
       const rows = list => list.map(([y, q]) => `<span>${btn(y)}</span><span class="n">${pct(q)}</span><span class="n">${pct(matchP(x, y, RN[r]))}</span>`).join('');
-      html += `<p class="wr" data-hr="${r}" title="Najedź, żeby zobaczyć na tarczy, skąd przyjdzie rywal"><b>${RL[RN[r]]}</b><span class="meta">${esc(whenOf(idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</span></p>` + rows(all.slice(0, k)) +
+      html += `<p class="wr" data-hr="${r}" title="Najedź, żeby zobaczyć na tarczy, kto gra o to pole"><b>${RL[RN[r]]}</b><span class="meta">${esc(whenOf(idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</span></p>` + rows(all.slice(0, k)) +
         (all.length > k ? `<details class="more"><summary>pozostali możliwi rywale: ${all.length - k}</summary><div class="opp">${rows(all.slice(k))}</div></details>` : '');
     }
     html += '</div>';
@@ -536,7 +535,7 @@ const tip = $('tip');
 $('board').addEventListener('pointermove', e => {
   const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; hl(null); return; }
   const r = +g.dataset.r, j = +g.dataset.j;
-  hl(sel != null && r >= 1 && onPath(r, j) ? r - 1 : null);
+  hl(sel != null && r >= 1 && onPath(r, j) ? r : null);
   const list = r === 0 ? [[j, 1]] : sorted(occ[r][j]).slice(0, 3);
   tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` + (sel != null && meet(sel, j) && meet(sel, j).p >= .005 ? `<span class="meta">spotkanie z ${esc(surname(sel))} ${IN[RN[meet(sel, j).r]]}: ${pct(meet(sel, j).p)}</span>` : '') : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
   tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
@@ -545,10 +544,10 @@ $('board').addEventListener('pointerleave', () => { tip.hidden = true; hl(null);
 // mouse: hover a round in the card; touch: tap it to switch the light on or off and show the whole board
 let lastTouch = false;
 $('card').addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; });
-$('card').addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const h = e.target.closest('[data-hr]'); hl(h ? +h.dataset.hr : null); });
+$('card').addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const h = e.target.closest('[data-hr]'); hl(h ? +h.dataset.hr + 1 : null); });
 $('card').addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hl(null); });
 $('card').addEventListener('click', e => { const h = e.target.closest('[data-hr]'); if (!h || !lastTouch) return;
-  const r = +h.dataset.hr; hl(hlr === r ? null : r);
+  const r = +h.dataset.hr + 1; hl(hlr === r ? null : r);
   if (hlr != null) { zoomTo(0); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode;
   for (const x of $('mode').children) x.setAttribute('aria-pressed', String(x === b)); drawBoard(); });
