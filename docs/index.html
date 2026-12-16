@@ -70,7 +70,10 @@ button{cursor:pointer}
 .st b{font:700 16px var(--disp);text-align:right}
 .st.done b{color:var(--green)}
 .opp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:14px;align-items:baseline}
-.opp span:nth-child(3n+2),.opp span:nth-child(3n){font:600 15px var(--disp);text-align:right}
+.opp .n{font:600 15px var(--disp);text-align:right}.opp .h{color:var(--muted);font:400 13px/1.3 Barlow}
+.opp .wr{grid-column:1/-1;margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}.opp .wr b{font:700 17px var(--disp);margin-right:6px}
+.dot.stale{background:var(--faint);animation:none}
+@media(min-width:1000px){.side .card{max-height:calc(100vh - 24px);overflow:auto}}
 .games{display:grid;gap:4px;font-size:14px}
 .games div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
 .w{color:var(--green);font-weight:700}.l{color:var(--pl);font-weight:700}
@@ -102,7 +105,7 @@ footer a{color:var(--cream)}
 <body>
 <header class="top">
   <div class="brand"><b>Mistrzostwa świata <em>PDC</em> 2027</b><span>Alexandra Palace · 11 grudnia – 3 stycznia · drabinka jako tarcza</span></div>
-  <div class="live"><i class="dot"></i><span id="upd">wczytuję dane…</span></div>
+  <div class="live" title="Wikipedię sprawdzamy co 10 minut, od 11:00 do 2:00"><i class="dot"></i><span id="upd">wczytuję dane…</span></div>
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
@@ -115,7 +118,7 @@ footer a{color:var(--cream)}
     </div>
     <div class="wibar" id="wibar" hidden></div>
     <div class="boardbox"><svg id="board" viewBox="-520 -520 1040 1040" role="img" aria-label="Drabinka mistrzostw świata jako tarcza: 128 graczy na brzegu, mistrz w środku"></svg></div>
-    <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span></p>
+    <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span><span><i style="background:#3d8ee8"></i>po kliknięciu gracza: jego możliwi rywale, im jaśniej, tym pewniejsze spotkanie</span></p>
   </div>
   <aside class="side"><div class="card" id="card" aria-live="polite"></div></aside>
 </main>
@@ -246,11 +249,13 @@ function drawBoard() {
   }
   // section dividers, under the labels
   for (let q = 0; q < 8; q++) { const [x0, y0] = pt(76, ang(q / 8)), [x, y] = pt(518, ang(q / 8)); out.push(`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#000" stroke-width="${q % 2 ? 1.5 : 3}" pointer-events="none"/>`); }
-  // outer band: 128 names
+  // outer band: 128 names; possible opponents of the selected player get a blue wash, stronger = likelier meeting
+  const mt = sel == null ? [] : D.players.map((_, y) => meet(sel, y)), mx = Math.max(.01, ...mt.map(m => m ? m.p : 0));
   for (let i = 0; i < 128; i++) {
     const [r0, r1] = RAD[0], f0 = i / 128, f1 = (i + 1) / 128, P = D.players[i];
     const lost = isOut(i);
     out.push(`<path class="seg${sel === i ? ' path' : ''}" d="${sector(r0, r1, f0, f1)}" fill="${i % 2 ? '#e8dcbf' : '#111211'}" data-r="0" data-j="${i}"/>`);
+    if (mt[i] && mt[i].p >= .01) out.push(`<path d="${sector(RAD[0][0], 518, i / 128, (i + 1) / 128)}" fill="#3d8ee8" fill-opacity="${(.25 + .5 * mt[i].p / mx).toFixed(2)}" pointer-events="none"/>`);
     const mid = (i + .5) / 128, deg = mid * 360 - 90, flip = deg > 90 && deg < 270;
     const [x, y] = pt(r0 + 8, ang(mid));
     const cls = 'nm' + (i % 2 ? ' ink' : '') + (lost ? ' out' : '') + (P.country === POL ? ' pl' : '') + (sel === i ? ' on' : '');
@@ -258,6 +263,12 @@ function drawBoard() {
   }
   svg.innerHTML = out.join('');
   justDone.clear();
+}
+function meet(x, y) { // round and chance that x and y meet in a match not played yet
+  if (x === y) return null;
+  let r = 0; while ((x >> (r + 1)) !== (y >> (r + 1))) r++;
+  if (D.matches[off(r) + (x >> (r + 1))].w != null) return null;
+  return {r, p: reachP(x, r) * reachP(y, r)};
 }
 function mix(a, b, t) { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
 function isForced(r, j) { const idx = off(r - 1) + j; const m = D.matches[idx]; return m && m.w == null && forced[idx] != null; }
@@ -302,14 +313,17 @@ function playerCard(x) {
   const outAt = lostAt(x);
   html += outAt ? `<p><span class="l">Odpadł</span> ${IN[outAt.r]}: ${esc(D.players[outAt.opp].name)} ${outAt.score}</p>` : '';
   html += `<h3>Szansa dojścia</h3><div class="steps">${steps.join('')}</div>`;
-  // next match
+  // the way to the final: likely opponents in every round still to play
   const nx = nextMatch(x);
   if (nx) {
-    const sib = occ[nx.r][(x >> nx.r) ^ 1], cands = sorted(sib).slice(0, 5);
-    const pin = reachP(x, nx.r);
-    html += `<h3>Następny mecz · ${RL[RN[nx.r]]}</h3><p class="meta">${esc(whenOf(nx.idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</p>`;
-    html += `<div class="opp"><span class="meta">rywal</span><span class="meta">szansa, że to on</span><span class="meta">wygrana ${esc(surname(x))}</span>` +
-      cands.map(([y, q]) => `<span>${btn(y)}</span><span>${pct(q)}</span><span>${pct(matchP(x, y, RN[nx.r]))}</span>`).join('') + '</div>';
+    html += `<h3>Droga do finału</h3><div class="opp"><span class="h">rywal</span><span class="h n">szansa, że to on</span><span class="h n">wygrana ${esc(surname(x))}</span>`;
+    for (let r = nx.r; r < 7; r++) {
+      const pin = reachP(x, r); if (pin < .001) break;
+      const idx = off(r) + (x >> (r + 1)), cands = sorted(occ[r][(x >> r) ^ 1]).filter(([, q]) => q >= .01).slice(0, r === nx.r ? 5 : 3);
+      html += `<p class="wr"><b>${RL[RN[r]]}</b><span class="meta">${esc(whenOf(idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</span></p>` +
+        cands.map(([y, q]) => `<span>${btn(y)}</span><span class="n">${pct(q)}</span><span class="n">${pct(matchP(x, y, RN[r]))}</span>`).join('');
+    }
+    html += '</div>';
   }
   const games = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null && m.p.includes(x));
   if (games.length) html += `<h3>Mecze na MŚ</h3><div class="games">${games.map(({m}) => { const me = m.p.indexOf(x), o = m.p[1 - me];
@@ -414,8 +428,12 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); wiBar();
-  const u = new Date(D.updated); $('upd').textContent = 'dane z Wikipedii · ' + u.toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); wiBar(); stamp(); }
+let checked = null; // last successful check of Wikipedia (status.json, written by every run)
+function stamp() {
+  const f = t => new Date(t).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
+  $('upd').textContent = (checked ? 'sprawdzone ' + f(checked) + ' · ' : '') + 'ostatnia zmiana ' + f(D.updated);
+  document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
 }
 function select(x) { sel = x; focus = null; render();
   if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
@@ -438,16 +456,17 @@ $('board').addEventListener('pointermove', e => {
   const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; return; }
   const r = +g.dataset.r, j = +g.dataset.j;
   const list = r === 0 ? [[j, 1]] : sorted(occ[r][j]).slice(0, 3);
-  tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
+  tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` + (sel != null && meet(sel, j) && meet(sel, j).p >= .005 ? `<span class="meta">spotkanie z ${esc(surname(sel))} ${IN[RN[meet(sel, j).r]]}: ${pct(meet(sel, j).p)}</span>` : '') : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
   tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 $('board').addEventListener('pointerleave', () => tip.hidden = true);
 
 async function load(first) {
+  try { const s = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'}); if (s.ok) checked = (await s.json()).checked; } catch (err) { /* no status file locally */ }
   try {
     const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
     const j = await res.json();
-    if (!first && j.updated === D.updated) return;
+    if (!first && j.updated === D.updated) { stamp(); return; }
     if (D) { // mark segments decided since the last load
       j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
     }
