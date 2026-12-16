@@ -126,6 +126,13 @@ footer a{color:var(--cream)}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:18px}
 .srow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 10px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
 .srow .big{font:800 22px var(--disp);color:var(--gold)}.srow .meta{grid-column:2}
+.gp{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}@media(min-width:1000px){.gcols{grid-template-columns:minmax(0,1fr) 420px}}
+.gcols h2{font:800 clamp(30px,5vw,46px)/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:10px}
+.gchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}
+.gchip b{font:700 18px var(--disp)}.gchip .pc{font:800 19px var(--disp);color:var(--gold)}.gchip small{grid-column:1/-1;color:var(--muted);font-size:13px}.gchip.out{opacity:.45}.gchip.pl b{color:var(--pl)}
+.hchart{width:100%;height:auto;display:block}.hchart text{font:600 12px var(--disp);fill:var(--muted)}.hchart .v{fill:var(--gold);font-size:14px}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -137,7 +144,7 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button></nav>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button></nav>
 <div class="view" id="v-tarcza">
 <main class="stage">
   <div>
@@ -168,6 +175,7 @@ footer a{color:var(--cream)}
   <div class="tiles" id="stiles"></div>
   <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
 </section>
+<section class="view gp" id="v-gracze" hidden></section>
 <footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
 <div class="tip" id="tip" hidden></div>
 <script src="wiki.js"></script>
@@ -195,21 +203,21 @@ function matchP(a, b, r) {
   if (!memo.has(key)) memo.set(key, WikiDarts.matchP(D.players[a].form, D.players[b].form, r, D.model));
   return memo.get(key);
 }
-function compute() {
-  memo.clear();
-  const rings = [D.players.map((_, i) => new Map([[i, 1]]))];
+function reachAll(data, frc) { // occupancy of every field: rings[r][j] = Map(player → chance); frc: what-if winners by match index
+  const mm = new Map(), mp = (a, b, r) => { const k = a + ',' + b + ',' + r; if (!mm.has(k)) mm.set(k, WikiDarts.matchP(data.players[a].form, data.players[b].form, r, data.model)); return mm.get(k); };
+  const rings = [data.players.map((_, i) => new Map([[i, 1]]))];
   for (let r = 0; r < 7; r++) {
     const cur = rings[r], nxt = [];
     for (let i = 0; i < cur.length / 2; i++) {
-      const idx = off(r) + i, m = D.matches[idx], a = cur[2 * i], b = cur[2 * i + 1];
+      const idx = off(r) + i, m = data.matches[idx], a = cur[2 * i], b = cur[2 * i + 1];
       let fixed = m.w != null && m.p[m.w] != null ? m.p[m.w] : null;
-      if (fixed == null && forced[idx] != null) {
-        if ((a.get(forced[idx]) || b.get(forced[idx]))) fixed = forced[idx]; else delete forced[idx];
+      if (fixed == null && frc[idx] != null) {
+        if ((a.get(frc[idx]) || b.get(frc[idx]))) fixed = frc[idx]; else delete frc[idx];
       }
       const win = new Map();
       if (fixed != null) win.set(fixed, 1);
       else for (const [x, px] of a) for (const [y, py] of b) {
-        const p = matchP(x, y, RN[r]);
+        const p = mp(x, y, RN[r]);
         win.set(x, (win.get(x) || 0) + px * py * p);
         win.set(y, (win.get(y) || 0) + px * py * (1 - p));
       }
@@ -217,7 +225,24 @@ function compute() {
     }
     rings.push(nxt);
   }
-  occ = rings;
+  return rings;
+}
+function compute() { memo.clear(); occ = reachAll(D, forced); }
+
+// title chances after each day of play: the results replayed in order, each day with the forms players had then (cached until the data changes)
+let hist = null;
+function titleHistory() {
+  if (hist) return hist;
+  const M = D.model, base = structuredClone(D), key = m => m.day ? dayOf(m.day).getTime() : 0;
+  const done = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null);
+  const adj = (pl, a, sgn) => { const sum = pl.form * (pl.n + M.m) - M.m * M.prior + sgn * a; pl.n += sgn; pl.form = (sum + M.m * M.prior) / (pl.n + M.m); };
+  for (const {m, idx} of done) { m.p.forEach((y, j) => { if (m.avg[j]) adj(base.players[y], m.avg[j], -1); }); base.matches[idx].w = null; }
+  const pts = [{t: null, c: reachAll(base, {})[7][0]}];
+  for (const d of [...new Set(done.map(({m}) => key(m)))].sort((a, b) => a - b)) {
+    for (const {m, idx} of done) if (key(m) === d) { base.matches[idx].w = m.w; m.p.forEach((y, j) => { if (m.avg[j]) adj(base.players[y], m.avg[j], 1); }); }
+    pts.push({t: d, c: reachAll(base, {})[7][0]});
+  }
+  return hist = pts;
 }
 const reachP = (x, r) => occ[r][x >> r].get(x) || 0;
 const leader = dist => { let best = [null, 0]; for (const e of dist) if (e[1] > best[1]) best = e; return best; };
@@ -356,17 +381,20 @@ function card() {
 }
 const btn = x => `<button class="link" data-sel="${x}">${esc(D.players[x].name)}</button>`;
 const bar = (label, p, done) => `<div class="st${done ? ' done' : ''}"><span>${label}</span><span class="bar"><i style="width:${(p * 100).toFixed(1)}%"></i></span><b>${done ? 'awans' : pct(p)}</b></div>`;
-function playerCard(x) {
+function cardHead(x) {
   const P = D.players[x], flag = P.country;
   const form = P.n ? `forma ${P.form.toFixed(1).replace('.', ',')} · średnia z ${P.n} ${P.n === 1 ? 'meczu' : 'meczów'} (2026 i MŚ)` : `brak meczów TV w 2026 · forma szacunkowa ${P.form.toFixed(1).replace('.', ',')}`;
-  let html = `<h2>${esc(P.name)}</h2><p class="meta"><span class="chip">${esc(flag)}</span>${P.seed ? 'rozstawienie ' + P.seed : 'nierozstawiony'} · ${form}</p>`;
-  // status and steps
+  const outAt = lostAt(x);
+  return `<h2>${esc(P.name)}</h2><p class="meta"><span class="chip">${esc(flag)}</span>${P.seed ? 'rozstawienie ' + P.seed : 'nierozstawiony'} · ${form}</p>` +
+    (outAt ? `<p><span class="l">Odpadł</span> ${IN[outAt.r]}: ${esc(D.players[outAt.opp].name)} ${outAt.score}</p>` : '');
+}
+function cardSteps(x) {
   const steps = [];
   for (let r = 1; r <= 7; r++) { const p = reachP(x, r); const real = realReach(x, r); steps.push(bar(RING[r], p, real)); }
-  const outAt = lostAt(x);
-  html += outAt ? `<p><span class="l">Odpadł</span> ${IN[outAt.r]}: ${esc(D.players[outAt.opp].name)} ${outAt.score}</p>` : '';
-  html += `<h3>Szansa dojścia</h3><div class="steps">${steps.join('')}</div>`;
-  // the way to the final: likely opponents in every round still to play
+  return `<h3>Szansa dojścia</h3><div class="steps">${steps.join('')}</div>`;
+}
+function cardWay(x) { // the way to the final: likely opponents in every round still to play
+  let html = '';
   const nx = nextMatch(x);
   if (nx) {
     html += `<h3>Droga do finału</h3><div class="opp"><span class="h">rywal</span><span class="h n">szansa, że to on</span><span class="h n">wygrana ${esc(surname(x))}</span>`;
@@ -379,11 +407,16 @@ function playerCard(x) {
     }
     html += '</div>';
   }
+  return html;
+}
+function cardGames(x) {
+  let html = '';
   const games = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null && m.p.includes(x));
   if (games.length) html += `<h3>Mecze na MŚ</h3><div class="games">${games.map(({m}) => { const me = m.p.indexOf(x), o = m.p[1 - me];
     return `<div><span>${RL[m.r]} · ${btn(o)}</span><span class="${m.w === me ? 'w' : 'l'}">${m.score[me]}:${m.score[1 - me]}</span><span class="meta">${m.avg[me] ? 'średnia ' + String(m.avg[me]).replace('.', ',') : ''}</span></div>`; }).join('')}</div>`;
   return html;
 }
+const playerCard = x => cardHead(x) + `<p><button class="tbtn" data-page="${x}">Pełna strona gracza →</button></p>` + cardSteps(x) + cardWay(x) + cardGames(x);
 function slotCard(r, j) {
   const list = sorted(occ[r][j]).slice(0, 10), m = r >= 1 ? D.matches[off(r - 1) + j] : null;
   const label = r === 7 ? 'mistrz świata' : 'miejsce w rundzie ' + RING[r];
@@ -482,7 +515,38 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); wiBar(); stamp(); }
+
+// ---- players: everyone, or one player's page ----
+function players() {
+  const el = $('v-gracze');
+  if (sel == null) {
+    const ps = D.players.map((_, x) => x).sort((a, b) => isOut(a) - isOut(b) || reachP(b, 7) - reachP(a, 7) || reachP(b, 1) - reachP(a, 1));
+    el.innerHTML = `<p class="meta">Wszyscy gracze, od największej szansy na tytuł. Kliknij, żeby otworzyć stronę gracza.</p><div class="glist">` + ps.map(x => { const P = D.players[x], l = lostAt(x);
+      return `<button class="gchip${l ? ' out' : ''}${P.country === POL ? ' pl' : ''}" data-sel="${x}"><b>${esc(P.name)}</b><span class="pc">${l ? '–' : pct(reachP(x, 7))}</span><small>${esc(P.country)}${P.seed ? ' · rozstawienie ' + P.seed : ''}${l ? ' · odpadł ' + IN[l.r] : ''}</small></button>`; }).join('') + '</div>';
+    return;
+  }
+  const x = sel, h = titleHistory(), nx = nextMatch(x);
+  const mine = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.p.includes(x) && (m.w != null || (nx && m === D.matches[nx.idx])));
+  el.innerHTML = `<p><button class="link" data-glist="1">← wszyscy gracze</button></p><div class="gcols"><div>${cardHead(x)}` +
+    `<div class="panel" style="margin-top:14px"><h2>Szansa na tytuł dzień po dniu<small>przeliczona po każdym dniu gry, z formą, jaką gracz miał tego dnia</small></h2>${chart(h.map(pt => ({t: pt.t, p: pt.c.get(x) || 0})))}</div>` +
+    `<h3>Mecze</h3><div class="rlist">${mine.map(({idx}) => resRow(idx)).join('') || '<p class="meta">Jeszcze nie grał.</p>'}</div></div>` +
+    `<div class="panel">${cardSteps(x)}${cardWay(x)}</div></div>`;
+}
+function chart(pts) { // line of one player's title chance over the days of play, scaled to his own maximum; a narrower drawing on phones keeps the labels readable
+  const W = innerWidth < 600 ? 360 : 640, H = innerWidth < 600 ? 170 : 190, L = 10, R = 54, T = 18, B = 26, mx = Math.max(...pts.map(q => q.p), 1e-4) * 1.15;
+  const X = i => L + (pts.length > 1 ? i * (W - L - R) / (pts.length - 1) : (W - L - R) / 2), Y = p => T + (1 - p / mx) * (H - T - B);
+  const line = pts.map((q, i) => `${X(i).toFixed(1)},${Y(q.p).toFixed(1)}`).join(' ');
+  const lab = t => t == null ? 'start' : t ? dm(new Date(t)) : '?';
+  const every = Math.ceil(pts.length / 9), fine = p => p > 0 && p < .001 ? '<0,1%' : p > 0 && p < .1 ? (p * 100).toFixed(1).replace('.', ',') + '%' : pct(p); // small chances need a decimal to show movement
+  return `<svg class="hchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Szansa na tytuł po kolejnych dniach gry">` +
+    `<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4c542" stop-opacity=".35"/><stop offset="1" stop-color="#f4c542" stop-opacity="0"/></linearGradient></defs>` +
+    `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#262a28"/>` +
+    `<polygon points="${X(0)},${H - B} ${line} ${X(pts.length - 1)},${H - B}" fill="url(#hg)"/><polyline points="${line}" fill="none" stroke="#f4c542" stroke-width="3" stroke-linejoin="round"/>` +
+    pts.map((q, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(q.p).toFixed(1)}" r="3.5" fill="#f4c542"/>` + (i % every === 0 || i === pts.length - 1 ? `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${lab(q.t)}</text>` : '')).join('') +
+    `<text class="v" x="${(X(pts.length - 1) + 8).toFixed(1)}" y="${(Y(pts[pts.length - 1].p) + 5).toFixed(1)}">${fine(pts[pts.length - 1].p)}</text>` +
+    `<text x="${L}" y="12">najwyżej ${fine(Math.max(...pts.map(q => q.p)))} · start ${fine(pts[0].p)}</text></svg>`;
+}
 
 // ---- tournament statistics (Wikipedia; 180s and checkouts come with the API) ----
 const num = v => v.toFixed(2).replace('.', ',');
@@ -517,8 +581,12 @@ function results() {
   ms.sort((a, b) => when(a.m) - when(b.m) || a.idx - b.idx);
   const done = ms.filter(({m}) => m.w != null), ups = done.filter(({m}) => m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5);
   $('wsum').textContent = `${RL[RN[r]]}: rozegrane ${done.length} z ${ms.length}` + (ups.length ? ` · niespodzianki: ${ups.length}` : '');
-  $('wlist').innerHTML = ms.map(({m, idx}) => {
-    const [a, b] = m.p, up = ups.some(u => u.idx === idx);
+  $('wlist').innerHTML = ms.map(({idx}) => resRow(idx)).join('');
+}
+function resRow(idx) { // one match as a card: when, players with averages, legs per set, score, chance before or now
+  const m = D.matches[idx];
+  {
+    const [a, b] = m.p, up = m.w != null && m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5;
     const who = (x, j) => x == null ? '<span class="lo">jeszcze nie wiadomo</span><span></span>' :
       `<span class="${m.w == null ? '' : m.w === j ? 'w' : 'lo'}${D.players[x].country === POL ? ' pl' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>` +
       `<span class="av${m.avg[j] >= 100 ? ' hi' : ''}">${m.avg[j] ? String(m.avg[j]).replace('.', ',') : ''}</span>`;
@@ -531,18 +599,19 @@ function results() {
       pre = `<span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span>`; }
     return `<div class="res${up ? ' sur' : ''}"><div class="rw">${esc(whenOf(idx)) || 'termin jeszcze nieznany'}</div>` +
       `<div class="rp">${who(a, 0)}${who(b, 1)}</div><div class="sets">${sets}</div><div class="sc">${sc}</div>` + (pre ? `<div class="pre">${pre}</div>` : '') + '</div>';
-  }).join('');
+  }
 }
 
 // ---- views ----
 function show(v) {
   for (const b of $('views').children) b.setAttribute('aria-pressed', String(b.dataset.view === v));
   for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== 'v-' + v;
-  history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : '#' + v);
+  history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : v === 'gracze' && sel != null ? '#gracz-' + sel : '#' + v);
 }
 $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 $('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (['#wyniki', '#statystyki'].includes(location.hash)) show(location.hash.slice(1));
+if (['#wyniki', '#statystyki', '#gracze'].includes(location.hash)) show(location.hash.slice(1));
+{ const g = location.hash.match(/^#gracz-(\d+)$/); if (g && +g[1] < 128) { sel = +g[1]; show('gracze'); } }
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
   const f = t => new Date(t).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
@@ -550,10 +619,14 @@ function stamp() {
   $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
   document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
 }
-function select(x) { sel = x; focus = null; hlr = null; if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
+function select(x) { sel = x; focus = null; hlr = null;
+  if (!$('v-gracze').hidden) { show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
+  if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
   if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-sel]'); if (s) { select(+s.dataset.sel); return; }
+  const pg = e.target.closest('[data-page]'); if (pg) { sel = +pg.dataset.page; show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
+  if (e.target.closest('[data-glist]')) { sel = null; show('gracze'); render(); return; }
   if (e.target.id === 'wiclear') { forced = {}; render(); return; }
   const g = e.target.closest('.seg'); if (!g) return;
   const r = +g.dataset.r, j = +g.dataset.j, [who, p] = r === 0 ? [j, 1] : leader(occ[r][j]);
@@ -609,7 +682,7 @@ async function load(first) {
   if (D) { // mark segments decided since the last load
     j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
   }
-  D = j;
+  D = j; hist = null;
   if (first) {
     $('zoom').innerHTML = '<button aria-pressed="true" title="Cała tarcza">Cała</button>' + [1,2,3,4,5,6,7,8].map(s => `<button aria-pressed="false" title="Sekcja ${s}">${s}</button>`).join('');
     [...$('zoom').children].forEach((b, i) => b.addEventListener('click', () => zoomTo(i)));
