@@ -22,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build data from Wikipedia
-        run: python3 scripts/build.py
+        # a Wikipedia page that does not fit the draw must not stop the page going out: it keeps the last data.json and reads Wikipedia itself
+        run: python3 scripts/build.py || echo "::warning::build.py failed; the page goes out with the previous data.json"
       - name: Commit data
         id: commit
         run: |
