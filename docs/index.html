@@ -161,6 +161,26 @@ footer a{color:var(--cream)}
 .kcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kcard.pl{border-color:var(--pl)}
 .kcard h3{margin:0;font:800 22px var(--disp);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}.kcard h3 b{color:var(--gold)}
 .kcard .meta{display:block;margin-bottom:6px}.kcard .kn{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}.kcard .kn .out{opacity:.45;text-decoration:line-through}
+.drab{max-width:1800px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.dwrap{overflow-x:auto;margin-top:6px;padding-bottom:8px}
+.dtree{--g:28px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);column-gap:var(--g);min-width:max-content}
+.dcol{display:flex;flex-direction:column}
+.dcol h3{margin:0 0 6px;height:44px;font:800 18px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.04em;color:var(--gold)}.dcol h3 small{display:block;color:var(--muted);font:600 13px var(--disp);letter-spacing:.04em}
+.dbody{flex:1;display:flex;flex-direction:column}
+.bp{flex:1;display:flex;flex-direction:column;position:relative}
+.bm{flex:1;display:flex;align-items:center;position:relative;min-height:70px}
+.dcol:not(:last-child) .bm::after{content:'';position:absolute;right:calc(var(--g) / -2);width:calc(var(--g) / 2);top:50%;border-top:1px solid var(--wire)}
+.dcol:not(:last-child) .bp::after{content:'';position:absolute;right:calc(var(--g) / -2);top:25%;bottom:25%;border-right:1px solid var(--wire)}
+.dcol:not(:first-child) .bm::before{content:'';position:absolute;left:calc(var(--g) / -2);width:calc(var(--g) / 2);top:50%;border-top:1px solid var(--wire)}
+.bx{width:100%;height:62px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 10px;display:grid;grid-template-rows:14px 1fr 1fr;font-size:14px;overflow:hidden}
+.bx .bw{color:var(--muted);font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx .bs{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+.bx .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bx .bs b{font:800 17px var(--disp)}.bx .bs.lo{opacity:.45}.bx .bs.w .link{font-weight:700;color:var(--cream)}.bx .bs.pl .link{color:var(--pl)}
+.bx .gs{color:var(--faint);font-style:italic}.bx .pc{color:var(--muted);font-size:13px}
+.bx.sur{border-color:#f4c54266}.bx.lv{border-color:var(--red)}.bx .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:5px;animation:pulse 2s infinite}
+.bx.on{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}.bx.path{border-style:dashed;border-color:var(--cream)}
+.bx.champ{height:auto;grid-template-rows:none;gap:2px;padding:6px 10px}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -172,7 +192,7 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button><button data-view="zywo" aria-pressed="false">Na żywo</button><button data-view="kraje" aria-pressed="false">Kraje</button></nav>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="drabinka" aria-pressed="false">Drabinka</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button><button data-view="zywo" aria-pressed="false">Na żywo</button><button data-view="kraje" aria-pressed="false">Kraje</button></nav>
 <div class="view" id="v-tarcza">
 <main class="stage">
   <div>
@@ -194,6 +214,11 @@ footer a{color:var(--cream)}
   <div class="panel" id="upsets"></div>
 </section>
 </div>
+<section class="view drab" id="v-drabinka" hidden>
+  <div class="tools"><div class="zoom" id="dsec" role="group" aria-label="Część drabinki"></div></div>
+  <p class="meta" id="dsum"></p>
+  <div class="dwrap"><div class="dtree" id="dtree"></div></div>
+</section>
 <section class="view wyn" id="v-wyniki" hidden>
   <div class="tools"><div class="zoom" id="wr" role="group" aria-label="Runda"></div></div>
   <p class="meta" id="wsum"></p>
@@ -512,6 +537,47 @@ function today() {
     return `<div class="match"${tag}><time>${plTime(m.gmt)}</time><span class="pp">${nm(a, 0)}${nm(b, 1)}</span>${right}${pb}${open ? `<div class="mx">${matchMore(idx)}</div>` : ''}</div>`;
   }).join('');
 }
+// ---- bracket: the classic tree, one part at a time; a place without a known player shows who most likely gets there ----
+let dpart = 0; // 0: whole tree; 1–8: the board's sections of 16 players, up to 1/8; 9: from the quarter-finals
+function bracket() {
+  $('dsec').innerHTML = [['Cała', 0], ...[1, 2, 3, 4, 5, 6, 7, 8].map(k => [k, k]), ['Od ćwierćfinału', 9]]
+    .map(([l, v]) => `<button aria-pressed="${v === dpart}" data-dp="${v}"${v >= 1 && v <= 8 ? ` title="Sekcja ${v}, jak na tarczy"` : ''}>${l}</button>`).join('');
+  const rounds = dpart === 0 ? [0, 1, 2, 3, 4, 5, 6] : dpart === 9 ? [4, 5, 6] : [0, 1, 2, 3];
+  const span = r => dpart >= 1 && dpart <= 8 ? [(dpart - 1) * (8 >> r), dpart * (8 >> r)] : [0, 64 >> r];
+  const inPlay = new Map((live?.matches || []).map(lm => { const {a, idx} = apiMatch(D, lm.home, lm.away);
+    const st = [0, 1].map(k => Math.max(0, Math.round(numOr(lm.sets?.[k]) ?? 0))); return [idx, D.matches[idx]?.p[0] === a ? st : [st[1], st[0]]]; }));
+  const box = (r, i) => {
+    const idx = off(r) + i, m = D.matches[idx], R = RN[r], lv = m.w == null ? inPlay.get(idx) : null;
+    const both = m.p[0] != null && m.p[1] != null, p0 = both && m.w == null ? matchP(m.p[0], m.p[1], R) : null;
+    const side = j => {
+      const x = m.p[j];
+      if (x == null) { const [who, q] = leader(occ[r][2 * i + j]); return `<div class="bs"><span class="nm gs">${who != null ? esc(surname(who)) + '?' : '–'}</span><span class="pc">${who != null ? pct(q) : ''}</span></div>`; }
+      const cls = (m.w == null ? '' : m.w === j ? ' w' : ' lo') + (D.players[x].country === POL ? ' pl' : '');
+      const right = m.w != null ? `<b>${m.score[j]}</b>` : lv ? `<b>${lv[j]}</b>` : p0 != null ? `<span class="pc">${pct(j ? 1 - p0 : p0)}</span>` : '';
+      return `<div class="bs${cls}"><span class="nm">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>${right}</div>`;
+    };
+    const days = (D.rounds[R] || {}).days || [];
+    const when = lv ? '<i class="ldot"></i>teraz gra' : m.day ? dayLabel(dayOf(m.day)) + ' · sesja od ' + plTime(m.gmt) : days.length ? dm(dayOf(days[0])) + (days.length > 1 ? '–' + dm(dayOf(days[days.length - 1])) : '') : '';
+    const up = m.w != null && m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5;
+    const mine = sel != null && m.p.includes(sel), path = sel != null && !mine && m.w == null && idx === off(r) + (sel >> (r + 1)) && reachP(sel, r) > 0;
+    return `<div class="bm"><div class="bx${up ? ' sur' : ''}${lv ? ' lv' : ''}${mine ? ' on' : ''}${path ? ' path' : ''}"><div class="bw">${when}${up ? ' · niespodzianka' : ''}</div>${side(0)}${side(1)}</div></div>`;
+  };
+  const cols = rounds.map((r, c) => {
+    const [a, b] = span(r), R = RN[r], days = (D.rounds[R] || {}).days || [], last = c === rounds.length - 1 && dpart >= 1 && dpart <= 8;
+    const ms = Array.from({length: b - a}, (_, k) => box(r, a + k));
+    const body = ms.length > 1 && !last ? ms.reduce((h, x, k) => h + (k % 2 ? x + '</div>' : '<div class="bp">' + x), '') : ms.join('');
+    return `<div class="dcol"><h3>${RL[R]}<small>${days.length ? dm(dayOf(days[0])) + (days.length > 1 ? '–' + dm(dayOf(days[days.length - 1])) : '') : ''}</small></h3><div class="dbody">${body}</div></div>`;
+  });
+  if (dpart === 0 || dpart === 9) { // the champion, or who most likely becomes one
+    const f = D.matches[off(6)], top = f.w != null ? [[f.p[f.w], 1]] : sorted(occ[7][0]).slice(0, 3);
+    cols.push(`<div class="dcol"><h3>Mistrz<small>3.01</small></h3><div class="dbody"><div class="bm"><div class="bx champ">${top.map(([x, q]) =>
+      `<div class="bs${D.players[x].country === POL ? ' pl' : ''}"><span class="nm">${btn(x)}</span><span class="pc">${q >= 1 ? '' : pct(q)}</span></div>`).join('')}</div></div></div></div>`);
+  }
+  $('dtree').innerHTML = cols.join('');
+  const played = D.matches.filter(m => m.w != null).length;
+  $('dsum').innerHTML = `Rozegrane ${played} ze 127 meczów. Gdzie para nie jest jeszcze znana, stoi gracz, który najpewniej tam dotrze, i jego szansa. Kliknij nazwisko, żeby zaznaczyć drogę gracza${sel != null ? ' (teraz: ' + esc(D.players[sel].name) + '; kliknij je jeszcze raz, żeby zdjąć)' : ''}.` +
+    (dpart >= 1 && dpart <= 8 ? ` Zwycięzca sekcji ${dpart} gra w ćwierćfinale ze zwycięzcą sekcji ${dpart % 2 ? dpart + 1 : dpart - 1}.` : '');
+}
 const openM = new Set(); // finished matches opened in "Dziś"
 function matchMore(idx) { // a finished match: legs in every set, averages, and from the API 180s, checkouts and doubles
   const m = D.matches[idx], [a, b] = m.p;
@@ -559,7 +625,7 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); livev(); countries(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); bracket(); results(); stats(); players(); schedule(); livev(); countries(); wiBar(); stamp(); }
 
 // ---- countries: how many players of each country are still in ----
 const CTRY = {ENG: 'Anglia', NED: 'Holandia', GER: 'Niemcy', SCO: 'Szkocja', AUS: 'Australia', SWE: 'Szwecja', WAL: 'Walia', IRL: 'Irlandia', USA: 'USA', POL: 'Polska',
@@ -625,7 +691,7 @@ async function loadLive() {
   if (!LIVE_URL) return;
   try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); const j = await r.json(); if (j.matches) live = j; liveErr = r.ok ? null : j.error || 'błąd ' + r.status; }
   catch (err) { liveErr = 'brak połączenia'; }
-  if (D) { if (rebuild()) render(); else { livev(); today(); } }
+  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); } }
 }
 function livev() {
   const el = $('v-zywo');
@@ -776,8 +842,9 @@ function show(v) {
   history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : v === 'gracze' && sel != null ? '#gracz-' + sel : '#' + v);
 }
 $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+$('dsec').addEventListener('click', e => { const b = e.target.closest('[data-dp]'); if (b) { dpart = +b.dataset.dp; bracket(); } });
 $('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (['#wyniki', '#statystyki', '#gracze', '#terminarz', '#zywo', '#kraje'].includes(location.hash)) show(location.hash.slice(1));
+if (['#drabinka', '#wyniki', '#statystyki', '#gracze', '#terminarz', '#zywo', '#kraje'].includes(location.hash)) show(location.hash.slice(1));
 { const g = location.hash.match(/^#gracz-(\d+)$/); if (g && +g[1] < 128) { sel = +g[1]; show('gracze'); } }
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
@@ -786,7 +853,9 @@ function stamp() {
   $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
   document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
 }
-function select(x) { sel = x; focus = null; hlr = null;
+function select(x) {
+  if (!$('v-drabinka').hidden) { sel = sel === x ? null : x; focus = null; hlr = null; render(); return; } // the tree marks the player's way in place
+  sel = x; focus = null; hlr = null;
   if (!$('v-gracze').hidden) { show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
   if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
   if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
