@@ -1,0 +1,4 @@
+name = "ms-darts-live"
+main = "live.mjs"
+compatibility_date = "2026-12-01"
+# secret DATASPORTSAPI_KEY: set with `wrangler secret put DATASPORTSAPI_KEY`, never in this file

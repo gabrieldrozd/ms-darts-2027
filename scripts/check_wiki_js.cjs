@@ -35,3 +35,11 @@ if (data) {
   assert.strictEqual(D.decided, base.decided);
   console.log(`merge: match ${idx} rebuilt, pre ${g.pre} vs ${orig.pre}`);
 }
+
+// in-play chance: from 0:0 it equals the pre-match chance; a decided state gives 1 or 0; leading helps
+{ const M = {k: .085, legs: 3, sets: {R1: 3, F: 7}};
+  for (const [fa, fb] of [[95, 88], [88, 95], [90, 90]]) assert.ok(Math.abs(W.liveP(fa, fb, 'R1', M, [0, 0], [0, 0]) - W.matchP(fa, fb, 'R1', M)) < 1e-12, 'live from 0:0');
+  assert.ok(W.liveP(90, 90, 'R1', M, [2, 2], [3, 0]) === 1 && W.liveP(90, 90, 'R1', M, [2, 2], [0, 3]) === 0, 'last set decided');
+  assert.ok(W.liveP(90, 90, 'R1', M, [1, 0], [0, 0]) > .5 && W.liveP(90, 90, 'R1', M, [0, 1], [2, 0]) < .5, 'leading helps');
+  assert.ok(Math.abs(W.liveP(90, 90, 'F', M, [3, 3], [1, 1]) - .5) < 1e-12, 'equal forms, equal score = 50%');
+  console.log('liveP: ok'); }

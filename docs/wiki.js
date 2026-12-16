@@ -91,6 +91,15 @@ const WikiDarts = (() => {
   const binom = (n, k) => { let x = 1; for (let i = 1; i <= k; i++) x = x * (n - k + i) / i; return x; };
   const firstTo = (n, p) => { let s = 0; for (let j = 0; j < n; j++) s += binom(n - 1 + j, j) * p ** n * (1 - p) ** j; return s; };
   const matchP = (fa, fb, r, M) => firstTo(M.sets[r], firstTo(M.legs, 1 / (1 + Math.exp(-M.k * (fa - fb)))));
+  // chance to win n first when a and b are already won (n won by either side = decided)
+  const fromState = (n, a, b, p) => { if (a >= n) return 1; if (b >= n) return 0; let s = 0; for (let j = 0; j < n - b; j++) s += binom(n - a - 1 + j, j) * p ** (n - a) * (1 - p) ** j; return s; };
+  // chance that form fa beats fb from the score in play: sets [a, b] and legs in the current set [c, d]
+  // shortcut: the leg in progress counts as 50:50 for its thrower's edge is not modelled, as in matchP (no throw advantage)
+  const liveP = (fa, fb, r, M, [a, b], [c, d]) => {
+    const leg = 1 / (1 + Math.exp(-M.k * (fa - fb))), set = firstTo(M.legs, leg), S = M.sets[r];
+    const now = fromState(M.legs, c, d, leg);
+    return now * fromState(S, a + 1, b, set) + (1 - now) * fromState(S, a, b + 1, set);
+  };
 
   // data.json plus results Wikipedia has and data.json not yet; null when the page does not fit the draw
   function merge(base, wk, when) {
@@ -126,6 +135,6 @@ const WikiDarts = (() => {
     return D;
   }
 
-  return {parse, merge, key, matchP, off, ROUNDS};
+  return {parse, merge, key, matchP, liveP, off, ROUNDS};
 })();
 if (typeof module !== 'undefined') module.exports = WikiDarts;
