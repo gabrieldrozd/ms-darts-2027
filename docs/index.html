@@ -542,8 +542,14 @@ $('board').addEventListener('pointermove', e => {
   tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 $('board').addEventListener('pointerleave', () => { tip.hidden = true; hl(null); });
-$('card').addEventListener('pointerover', e => { const h = e.target.closest('[data-hr]'); hl(h ? +h.dataset.hr : null); });
-$('card').addEventListener('pointerleave', () => hl(null));
+// mouse: hover a round in the card; touch: tap it to switch the light on or off and show the whole board
+let lastTouch = false;
+$('card').addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; });
+$('card').addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const h = e.target.closest('[data-hr]'); hl(h ? +h.dataset.hr : null); });
+$('card').addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hl(null); });
+$('card').addEventListener('click', e => { const h = e.target.closest('[data-hr]'); if (!h || !lastTouch) return;
+  const r = +h.dataset.hr; hl(hlr === r ? null : r);
+  if (hlr != null) { zoomTo(0); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode;
   for (const x of $('mode').children) x.setAttribute('aria-pressed', String(x === b)); drawBoard(); });
 
