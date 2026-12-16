@@ -1,0 +1,3062 @@
+{
+ "slots": [
+  {
+   "name": "Luke Littler",
+   "seed": 1,
+   "q": false,
+   "country": "ENG",
+   "display": "Luke Littler"
+  },
+  {
+   "name": "Darius Labanauskas",
+   "seed": null,
+   "q": false,
+   "country": "LIT",
+   "display": "Darius Labanauskas"
+  },
+  {
+   "name": "Mario Vandenbogaerde",
+   "seed": null,
+   "q": false,
+   "country": "BEL",
+   "display": "Mario Vandenbogaerde"
+  },
+  {
+   "name": "David Davies",
+   "seed": null,
+   "q": true,
+   "country": "WAL",
+   "display": "David Davies"
+  },
+  {
+   "name": "Joe Cullen",
+   "seed": 32,
+   "q": false,
+   "country": "ENG",
+   "display": "Joe Cullen"
+  },
+  {
+   "name": "Bradley Brooks",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Bradley Brooks"
+  },
+  {
+   "name": "Mensur Suljovic",
+   "seed": null,
+   "q": false,
+   "country": "AUT",
+   "display": "Mensur Suljović"
+  },
+  {
+   "name": "David Cameron",
+   "seed": null,
+   "q": true,
+   "country": "CAN",
+   "display": "David Cameron"
+  },
+  {
+   "name": "Damon Heta",
+   "seed": 16,
+   "q": false,
+   "country": "AUS",
+   "display": "Damon Heta"
+  },
+  {
+   "name": "Steve Lennon",
+   "seed": null,
+   "q": false,
+   "country": "IRL",
+   "display": "Steve Lennon"
+  },
+  {
+   "name": "Raymond van Barneveld",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Raymond van Barneveld"
+  },
+  {
+   "name": "Stefan Bellmont",
+   "seed": null,
+   "q": true,
+   "country": "SUI",
+   "display": "Stefan Bellmont"
+  },
+  {
+   "name": "Rob Cross",
+   "seed": 17,
+   "q": false,
+   "country": "ENG",
+   "display": "Rob Cross"
+  },
+  {
+   "name": "Cor Dekker",
+   "seed": null,
+   "q": false,
+   "country": "NOR",
+   "display": "Cor Dekker"
+  },
+  {
+   "name": "Ian White",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Ian White"
+  },
+  {
+   "name": "Mervyn King",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Mervyn King"
+  },
+  {
+   "name": "Chris Dobey",
+   "seed": 8,
+   "q": false,
+   "country": "ENG",
+   "display": "Chris Dobey"
+  },
+  {
+   "name": "Xiaochen Zong",
+   "seed": null,
+   "q": true,
+   "country": "CHN",
+   "display": "Xiaochen Zong"
+  },
+  {
+   "name": "Andrew Gilding",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Andrew Gilding"
+  },
+  {
+   "name": "Cam Crabtree",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Cam Crabtree"
+  },
+  {
+   "name": "Luke Woodhouse",
+   "seed": 25,
+   "q": false,
+   "country": "ENG",
+   "display": "Luke Woodhouse"
+  },
+  {
+   "name": "Boris Krčmar",
+   "seed": null,
+   "q": true,
+   "country": "CRO",
+   "display": "Boris Krčmar"
+  },
+  {
+   "name": "Martin Lukeman",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Martin Lukeman"
+  },
+  {
+   "name": "Max Hopp",
+   "seed": null,
+   "q": false,
+   "country": "GER",
+   "display": "Max Hopp"
+  },
+  {
+   "name": "Gerwyn Price",
+   "seed": 9,
+   "q": false,
+   "country": "WAL",
+   "display": "Gerwyn Price"
+  },
+  {
+   "name": "Adam Gawlas",
+   "seed": null,
+   "q": true,
+   "country": "CZE",
+   "display": "Adam Gawlas"
+  },
+  {
+   "name": "Lukas Wenig",
+   "seed": null,
+   "q": false,
+   "country": "GER",
+   "display": "Lukas Wenig"
+  },
+  {
+   "name": "Wesley Plaisier",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Wesley Plaisier"
+  },
+  {
+   "name": "Ryan Joyce",
+   "seed": 24,
+   "q": false,
+   "country": "ENG",
+   "display": "Ryan Joyce"
+  },
+  {
+   "name": "Owen Bates",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Owen Bates"
+  },
+  {
+   "name": "Krzysztof Ratajski",
+   "seed": null,
+   "q": false,
+   "country": "POL",
+   "display": "Krzysztof Ratajski"
+  },
+  {
+   "name": "Alexis Toylo",
+   "seed": null,
+   "q": true,
+   "country": "PHI",
+   "display": "Alexis Toylo"
+  },
+  {
+   "name": "Stephen Bunting",
+   "seed": 4,
+   "q": false,
+   "country": "ENG",
+   "display": "Stephen Bunting"
+  },
+  {
+   "name": "Sebastian Bialecki",
+   "seed": null,
+   "q": false,
+   "country": "POL",
+   "display": "Sebastian Białecki"
+  },
+  {
+   "name": "Richard Veenstra",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Richard Veenstra"
+  },
+  {
+   "name": "Nitin Kumar",
+   "seed": null,
+   "q": true,
+   "country": "IND",
+   "display": "Nitin Kumar"
+  },
+  {
+   "name": "Dirk van Duijvenbode",
+   "seed": 29,
+   "q": false,
+   "country": "NED",
+   "display": "Dirk van Duijvenbode"
+  },
+  {
+   "name": "Andy Baetens",
+   "seed": null,
+   "q": true,
+   "country": "BEL",
+   "display": "Andy Baetens"
+  },
+  {
+   "name": "James Hurrell",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "James Hurrell"
+  },
+  {
+   "name": "Stowe Buntz",
+   "seed": null,
+   "q": true,
+   "country": "USA",
+   "display": "Stowe Buntz"
+  },
+  {
+   "name": "Martin Schindler",
+   "seed": 13,
+   "q": false,
+   "country": "GER",
+   "display": "Martin Schindler"
+  },
+  {
+   "name": "Stephen Burton",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Stephen Burton"
+  },
+  {
+   "name": "Keane Barry",
+   "seed": null,
+   "q": false,
+   "country": "IRL",
+   "display": "Keane Barry"
+  },
+  {
+   "name": "Tim Pusey",
+   "seed": null,
+   "q": true,
+   "country": "AUS",
+   "display": "Tim Pusey"
+  },
+  {
+   "name": "Ryan Searle",
+   "seed": 20,
+   "q": false,
+   "country": "ENG",
+   "display": "Ryan Searle"
+  },
+  {
+   "name": "Chris Landman",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Chris Landman"
+  },
+  {
+   "name": "Brendan Dolan",
+   "seed": null,
+   "q": false,
+   "country": "NIR",
+   "display": "Brendan Dolan"
+  },
+  {
+   "name": "Tavis Dudeney",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Tavis Dudeney"
+  },
+  {
+   "name": "Jonny Clayton",
+   "seed": 5,
+   "q": false,
+   "country": "WAL",
+   "display": "Jonny Clayton"
+  },
+  {
+   "name": "Adam Lipscombe",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Adam Lipscombe"
+  },
+  {
+   "name": "Dom Taylor",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Dom Taylor"
+  },
+  {
+   "name": "Oskar Lukasiak",
+   "seed": null,
+   "q": true,
+   "country": "SWE",
+   "display": "Oskar Lukasiak"
+  },
+  {
+   "name": "Michael Smith",
+   "seed": 28,
+   "q": false,
+   "country": "ENG",
+   "display": "Michael Smith"
+  },
+  {
+   "name": "Lisa Ashton",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Lisa Ashton"
+  },
+  {
+   "name": "Niels Zonneveld",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Niels Zonneveld"
+  },
+  {
+   "name": "Haupai Puha",
+   "seed": null,
+   "q": true,
+   "country": "NZL",
+   "display": "Haupai Puha"
+  },
+  {
+   "name": "Ross Smith",
+   "seed": 12,
+   "q": false,
+   "country": "ENG",
+   "display": "Ross Smith"
+  },
+  {
+   "name": "Andreas Harrysson",
+   "seed": null,
+   "q": true,
+   "country": "SWE",
+   "display": "Andreas Harrysson"
+  },
+  {
+   "name": "Thibault Tricole",
+   "seed": null,
+   "q": false,
+   "country": "FRA",
+   "display": "Thibault Tricole"
+  },
+  {
+   "name": "Motomu Sakai",
+   "seed": null,
+   "q": true,
+   "country": "JPN",
+   "display": "Motomu Sakai"
+  },
+  {
+   "name": "Dave Chisnall",
+   "seed": 21,
+   "q": false,
+   "country": "ENG",
+   "display": "Dave Chisnall"
+  },
+  {
+   "name": "Fallon Sherrock",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Fallon Sherrock"
+  },
+  {
+   "name": "Ricardo Pietreczko",
+   "seed": null,
+   "q": false,
+   "country": "GER",
+   "display": "Ricardo Pietreczko"
+  },
+  {
+   "name": "José de Sousa",
+   "seed": null,
+   "q": true,
+   "country": "POR",
+   "display": "José de Sousa"
+  },
+  {
+   "name": "Luke Humphries",
+   "seed": 2,
+   "q": false,
+   "country": "ENG",
+   "display": "Luke Humphries"
+  },
+  {
+   "name": "Ted Evetts",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Ted Evetts"
+  },
+  {
+   "name": "Jeffrey de Graaf",
+   "seed": null,
+   "q": false,
+   "country": "SWE",
+   "display": "Jeffrey de Graaf"
+  },
+  {
+   "name": "Paul Lim",
+   "seed": null,
+   "q": true,
+   "country": "SGP",
+   "display": "Paul Lim"
+  },
+  {
+   "name": "Wessel Nijman",
+   "seed": 31,
+   "q": false,
+   "country": "NED",
+   "display": "Wessel Nijman"
+  },
+  {
+   "name": "Karel Sedlacek",
+   "seed": null,
+   "q": false,
+   "country": "CZE",
+   "display": "Karel Sedláček"
+  },
+  {
+   "name": "Gabriel Clemens",
+   "seed": null,
+   "q": false,
+   "country": "GER",
+   "display": "Gabriel Clemens"
+  },
+  {
+   "name": "Alex Spellman",
+   "seed": null,
+   "q": true,
+   "country": "USA",
+   "display": "Alex Spellman"
+  },
+  {
+   "name": "Nathan Aspinall",
+   "seed": 15,
+   "q": false,
+   "country": "ENG",
+   "display": "Nathan Aspinall"
+  },
+  {
+   "name": "Lourence Ilagan",
+   "seed": null,
+   "q": true,
+   "country": "PHI",
+   "display": "Lourence Ilagan"
+  },
+  {
+   "name": "Mickey Mansell",
+   "seed": null,
+   "q": false,
+   "country": "NIR",
+   "display": "Mickey Mansell"
+  },
+  {
+   "name": "Leonard Gates",
+   "seed": null,
+   "q": true,
+   "country": "USA",
+   "display": "Leonard Gates"
+  },
+  {
+   "name": "Mike De Decker",
+   "seed": 18,
+   "q": false,
+   "country": "BEL",
+   "display": "Mike De Decker"
+  },
+  {
+   "name": "David Munyua",
+   "seed": null,
+   "q": true,
+   "country": "KEN",
+   "display": "David Munyua"
+  },
+  {
+   "name": "Kevin Doets",
+   "seed": null,
+   "q": false,
+   "country": "NED",
+   "display": "Kevin Doets"
+  },
+  {
+   "name": "Matthew Dennant",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Matthew Dennant"
+  },
+  {
+   "name": "James Wade",
+   "seed": 7,
+   "q": false,
+   "country": "ENG",
+   "display": "James Wade"
+  },
+  {
+   "name": "Ryusei Azemoto",
+   "seed": null,
+   "q": true,
+   "country": "JPN",
+   "display": "Ryusei Azemoto"
+  },
+  {
+   "name": "Ricky Evans",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Ricky Evans"
+  },
+  {
+   "name": "Man Lok Leung",
+   "seed": null,
+   "q": true,
+   "country": "HKG",
+   "display": "Man Lok Leung"
+  },
+  {
+   "name": "Cameron Menzies",
+   "seed": 26,
+   "q": false,
+   "country": "SCO",
+   "display": "Cameron Menzies"
+  },
+  {
+   "name": "Charlie Manby",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Charlie Manby"
+  },
+  {
+   "name": "Matt Campbell",
+   "seed": null,
+   "q": false,
+   "country": "CAN",
+   "display": "Matt Campbell"
+  },
+  {
+   "name": "Adam Sevada",
+   "seed": null,
+   "q": true,
+   "country": "USA",
+   "display": "Adam Sevada"
+  },
+  {
+   "name": "Gian van Veen",
+   "seed": 10,
+   "q": false,
+   "country": "NED",
+   "display": "Gian van Veen"
+  },
+  {
+   "name": "Cristo Reyes",
+   "seed": null,
+   "q": true,
+   "country": "ESP",
+   "display": "Cristo Reyes"
+  },
+  {
+   "name": "Alan Soutar",
+   "seed": null,
+   "q": false,
+   "country": "SCO",
+   "display": "Alan Soutar"
+  },
+  {
+   "name": "Teemu Harju",
+   "seed": null,
+   "q": true,
+   "country": "FIN",
+   "display": "Teemu Harju"
+  },
+  {
+   "name": "Dimitri Van den Bergh",
+   "seed": 23,
+   "q": false,
+   "country": "BEL",
+   "display": "Dimitri Van den Bergh"
+  },
+  {
+   "name": "Darren Beveridge",
+   "seed": null,
+   "q": false,
+   "country": null,
+   "display": "Darren Beveridge"
+  },
+  {
+   "name": "Madars Razma",
+   "seed": null,
+   "q": false,
+   "country": "LAT",
+   "display": "Madars Razma"
+  },
+  {
+   "name": "Jamai van den Herik",
+   "seed": null,
+   "q": true,
+   "country": "NED",
+   "display": "Jamai van den Herik"
+  },
+  {
+   "name": "Michael van Gerwen",
+   "seed": 3,
+   "q": false,
+   "country": "NED",
+   "display": "Michael van Gerwen"
+  },
+  {
+   "name": "Mitsuhiko Tatsunami",
+   "seed": null,
+   "q": true,
+   "country": "JPN",
+   "display": "Mitsuhiko Tatsunami"
+  },
+  {
+   "name": "William O'Connor",
+   "seed": null,
+   "q": false,
+   "country": "IRL",
+   "display": "William O'Connor"
+  },
+  {
+   "name": "Krzysztof Kciuk",
+   "seed": null,
+   "q": true,
+   "country": "POL",
+   "display": "Krzysztof Kciuk"
+  },
+  {
+   "name": "Peter Wright",
+   "seed": 30,
+   "q": false,
+   "country": "SCO",
+   "display": "Peter Wright"
+  },
+  {
+   "name": "Noa-Lynn Van Leuven",
+   "seed": null,
+   "q": true,
+   "country": "NED",
+   "display": "Noa-Lynn van Leuven"
+  },
+  {
+   "name": "Kim Huybrechts",
+   "seed": null,
+   "q": false,
+   "country": "BEL",
+   "display": "Kim Huybrechts"
+  },
+  {
+   "name": "Arno Merk",
+   "seed": null,
+   "q": true,
+   "country": "GER",
+   "display": "Arno Merk"
+  },
+  {
+   "name": "Gary Anderson",
+   "seed": 14,
+   "q": false,
+   "country": "SCO",
+   "display": "Gary Anderson"
+  },
+  {
+   "name": "Adam Hunt",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Adam Hunt"
+  },
+  {
+   "name": "Connor Scutt",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Connor Scutt"
+  },
+  {
+   "name": "Simon Whitlock",
+   "seed": null,
+   "q": true,
+   "country": "AUS",
+   "display": "Simon Whitlock"
+  },
+  {
+   "name": "Jermaine Wattimena",
+   "seed": 19,
+   "q": false,
+   "country": "NED",
+   "display": "Jermaine Wattimena"
+  },
+  {
+   "name": "Dominik Gruellich",
+   "seed": null,
+   "q": false,
+   "country": null,
+   "display": "Dominik Gruellich"
+  },
+  {
+   "name": "Scott Williams",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Scott Williams"
+  },
+  {
+   "name": "Paolo Nebrida",
+   "seed": null,
+   "q": true,
+   "country": "PHI",
+   "display": "Paolo Nebrida"
+  },
+  {
+   "name": "Danny Noppert",
+   "seed": 6,
+   "q": false,
+   "country": "NED",
+   "display": "Danny Noppert"
+  },
+  {
+   "name": "Jurjen Van Der Velde",
+   "seed": null,
+   "q": true,
+   "country": "NED",
+   "display": "Jurjen van der Velde"
+  },
+  {
+   "name": "Nick Kenny",
+   "seed": null,
+   "q": false,
+   "country": "WAL",
+   "display": "Nick Kenny"
+  },
+  {
+   "name": "Justin Hood",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Justin Hood"
+  },
+  {
+   "name": "Ritchie Edhouse",
+   "seed": 27,
+   "q": false,
+   "country": "ENG",
+   "display": "Ritchie Edhouse"
+  },
+  {
+   "name": "Jonny Tata",
+   "seed": null,
+   "q": true,
+   "country": "NZL",
+   "display": "Jonny Tata"
+  },
+  {
+   "name": "Ryan Meikle",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Ryan Meikle"
+  },
+  {
+   "name": "Jesús Salate",
+   "seed": null,
+   "q": true,
+   "country": "ARG",
+   "display": "Jesús Salate"
+  },
+  {
+   "name": "Josh Rock",
+   "seed": 11,
+   "q": false,
+   "country": "NIR",
+   "display": "Josh Rock"
+  },
+  {
+   "name": "Gemma Hayter",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Gemma Hayter"
+  },
+  {
+   "name": "Niko Springer",
+   "seed": null,
+   "q": false,
+   "country": "GER",
+   "display": "Niko Springer"
+  },
+  {
+   "name": "Joe Comito",
+   "seed": null,
+   "q": true,
+   "country": "AUS",
+   "display": "Joe Comito"
+  },
+  {
+   "name": "Daryl Gurney",
+   "seed": 22,
+   "q": false,
+   "country": "NIR",
+   "display": "Daryl Gurney"
+  },
+  {
+   "name": "Beau Greaves",
+   "seed": null,
+   "q": true,
+   "country": "ENG",
+   "display": "Beau Greaves"
+  },
+  {
+   "name": "Callan Rydz",
+   "seed": null,
+   "q": false,
+   "country": "ENG",
+   "display": "Callan Rydz"
+  },
+  {
+   "name": "Patrik Kovacs",
+   "seed": null,
+   "q": true,
+   "country": "HUN",
+   "display": "Patrik Kovács"
+  }
+ ],
+ "matches": [
+  {
+   "round": "R1",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Darius Labanauskas"
+   ],
+   "avg": [
+    101.54,
+    95.25
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 1,
+   "p": [
+    "Mario Vandenbogaerde",
+    "David Davies"
+   ],
+   "avg": [
+    87.84,
+    86.5
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 2,
+   "p": [
+    "Joe Cullen",
+    "Bradley Brooks"
+   ],
+   "avg": [
+    99.33,
+    90.09
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 3,
+   "p": [
+    "Mensur Suljovic",
+    "David Cameron"
+   ],
+   "avg": [
+    94.92,
+    92.93
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 4,
+   "p": [
+    "Damon Heta",
+    "Steve Lennon"
+   ],
+   "avg": [
+    91.56,
+    83.87
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 5,
+   "p": [
+    "Raymond van Barneveld",
+    "Stefan Bellmont"
+   ],
+   "avg": [
+    92.5,
+    91.36
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 6,
+   "p": [
+    "Rob Cross",
+    "Cor Dekker"
+   ],
+   "avg": [
+    90.84,
+    82.05
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 7,
+   "p": [
+    "Ian White",
+    "Mervyn King"
+   ],
+   "avg": [
+    81.13,
+    81.54
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 8,
+   "p": [
+    "Chris Dobey",
+    "Xiaochen Zong"
+   ],
+   "avg": [
+    92.81,
+    84.61
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 9,
+   "p": [
+    "Andrew Gilding",
+    "Cam Crabtree"
+   ],
+   "avg": [
+    97.89,
+    90.26
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 10,
+   "p": [
+    "Luke Woodhouse",
+    "Boris Krčmar"
+   ],
+   "avg": [
+    90.22,
+    85.26
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 11,
+   "p": [
+    "Martin Lukeman",
+    "Max Hopp"
+   ],
+   "avg": [
+    85.31,
+    88.32
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 12,
+   "p": [
+    "Gerwyn Price",
+    "Adam Gawlas"
+   ],
+   "avg": [
+    96.44,
+    79.1
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 13,
+   "p": [
+    "Lukas Wenig",
+    "Wesley Plaisier"
+   ],
+   "avg": [
+    88.62,
+    92.5
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 14,
+   "p": [
+    "Ryan Joyce",
+    "Owen Bates"
+   ],
+   "avg": [
+    95.27,
+    83.64
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 15,
+   "p": [
+    "Krzysztof Ratajski",
+    "Alexis Toylo"
+   ],
+   "avg": [
+    97.67,
+    91.03
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 16,
+   "p": [
+    "Stephen Bunting",
+    "Sebastian Bialecki"
+   ],
+   "avg": [
+    96.39,
+    86.58
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 17,
+   "p": [
+    "Richard Veenstra",
+    "Nitin Kumar"
+   ],
+   "avg": [
+    92.74,
+    87.3
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 18,
+   "p": [
+    "Dirk van Duijvenbode",
+    "Andy Baetens"
+   ],
+   "avg": [
+    98.54,
+    92.5
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 19,
+   "p": [
+    "James Hurrell",
+    "Stowe Buntz"
+   ],
+   "avg": [
+    88.78,
+    89.03
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 20,
+   "p": [
+    "Martin Schindler",
+    "Stephen Burton"
+   ],
+   "avg": [
+    99.14,
+    86.43
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 21,
+   "p": [
+    "Keane Barry",
+    "Tim Pusey"
+   ],
+   "avg": [
+    92.84,
+    89.12
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 22,
+   "p": [
+    "Ryan Searle",
+    "Chris Landman"
+   ],
+   "avg": [
+    93.29,
+    85.59
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 23,
+   "p": [
+    "Brendan Dolan",
+    "Tavis Dudeney"
+   ],
+   "avg": [
+    89.96,
+    89.86
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 24,
+   "p": [
+    "Jonny Clayton",
+    "Adam Lipscombe"
+   ],
+   "avg": [
+    92.53,
+    87.6
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 25,
+   "p": [
+    "Dom Taylor",
+    "Oskar Lukasiak"
+   ],
+   "avg": [
+    85.89,
+    79.56
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 26,
+   "p": [
+    "Michael Smith",
+    "Lisa Ashton"
+   ],
+   "avg": [
+    91.19,
+    77.13
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 27,
+   "p": [
+    "Niels Zonneveld",
+    "Haupai Puha"
+   ],
+   "avg": [
+    92.68,
+    86.41
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 28,
+   "p": [
+    "Ross Smith",
+    "Andreas Harrysson"
+   ],
+   "avg": [
+    96.89,
+    93.85
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 29,
+   "p": [
+    "Thibault Tricole",
+    "Motomu Sakai"
+   ],
+   "avg": [
+    83.11,
+    87.38
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 30,
+   "p": [
+    "Dave Chisnall",
+    "Fallon Sherrock"
+   ],
+   "avg": [
+    89.66,
+    84.83
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 31,
+   "p": [
+    "Ricardo Pietreczko",
+    "José de Sousa"
+   ],
+   "avg": [
+    90.86,
+    90.46
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 32,
+   "p": [
+    "Luke Humphries",
+    "Ted Evetts"
+   ],
+   "avg": [
+    98.58,
+    85.66
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 33,
+   "p": [
+    "Jeffrey de Graaf",
+    "Paul Lim"
+   ],
+   "avg": [
+    86.88,
+    86.52
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 34,
+   "p": [
+    "Wessel Nijman",
+    "Karel Sedlacek"
+   ],
+   "avg": [
+    100.91,
+    90.88
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 35,
+   "p": [
+    "Gabriel Clemens",
+    "Alex Spellman"
+   ],
+   "avg": [
+    90.93,
+    83.58
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 36,
+   "p": [
+    "Nathan Aspinall",
+    "Lourence Ilagan"
+   ],
+   "avg": [
+    94.01,
+    90.62
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 37,
+   "p": [
+    "Mickey Mansell",
+    "Leonard Gates"
+   ],
+   "avg": [
+    83.0,
+    87.05
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 38,
+   "p": [
+    "Mike De Decker",
+    "David Munyua"
+   ],
+   "avg": [
+    83.83,
+    80.78
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 39,
+   "p": [
+    "Kevin Doets",
+    "Matthew Dennant"
+   ],
+   "avg": [
+    92.11,
+    86.75
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 40,
+   "p": [
+    "James Wade",
+    "Ryusei Azemoto"
+   ],
+   "avg": [
+    94.75,
+    84.42
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 41,
+   "p": [
+    "Ricky Evans",
+    "Man Lok Leung"
+   ],
+   "avg": [
+    92.26,
+    89.65
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 42,
+   "p": [
+    "Cameron Menzies",
+    "Charlie Manby"
+   ],
+   "avg": [
+    91.99,
+    90.62
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 43,
+   "p": [
+    "Matt Campbell",
+    "Adam Sevada"
+   ],
+   "avg": [
+    90.46,
+    88.29
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 44,
+   "p": [
+    "Gian van Veen",
+    "Cristo Reyes"
+   ],
+   "avg": [
+    98.91,
+    96.16
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 45,
+   "p": [
+    "Alan Soutar",
+    "Teemu Harju"
+   ],
+   "avg": [
+    90.9,
+    82.61
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 46,
+   "p": [
+    "Dimitri Van den Bergh",
+    "Darren Beveridge"
+   ],
+   "avg": [
+    80.64,
+    91.62
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 47,
+   "p": [
+    "Madars Razma",
+    "Jamai van den Herik"
+   ],
+   "avg": [
+    89.07,
+    81.33
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 48,
+   "p": [
+    "Michael van Gerwen",
+    "Mitsuhiko Tatsunami"
+   ],
+   "avg": [
+    90.82,
+    84.4
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 49,
+   "p": [
+    "William O'Connor",
+    "Krzysztof Kciuk"
+   ],
+   "avg": [
+    102.36,
+    85.34
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 50,
+   "p": [
+    "Peter Wright",
+    "Noa-Lynn Van Leuven"
+   ],
+   "avg": [
+    83.51,
+    82.87
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 51,
+   "p": [
+    "Kim Huybrechts",
+    "Arno Merk"
+   ],
+   "avg": [
+    86.24,
+    89.73
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 52,
+   "p": [
+    "Gary Anderson",
+    "Adam Hunt"
+   ],
+   "avg": [
+    95.2,
+    94.47
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 53,
+   "p": [
+    "Connor Scutt",
+    "Simon Whitlock"
+   ],
+   "avg": [
+    90.7,
+    85.82
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 54,
+   "p": [
+    "Jermaine Wattimena",
+    "Dominik Gruellich"
+   ],
+   "avg": [
+    87.28,
+    81.67
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 55,
+   "p": [
+    "Scott Williams",
+    "Paolo Nebrida"
+   ],
+   "avg": [
+    99.25,
+    95.66
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 56,
+   "p": [
+    "Danny Noppert",
+    "Jurjen Van Der Velde"
+   ],
+   "avg": [
+    96.62,
+    89.27
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 57,
+   "p": [
+    "Nick Kenny",
+    "Justin Hood"
+   ],
+   "avg": [
+    92.95,
+    99.59
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 58,
+   "p": [
+    "Ritchie Edhouse",
+    "Jonny Tata"
+   ],
+   "avg": [
+    86.96,
+    89.63
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 59,
+   "p": [
+    "Ryan Meikle",
+    "Jesús Salate"
+   ],
+   "avg": [
+    89.14,
+    80.85
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 60,
+   "p": [
+    "Josh Rock",
+    "Gemma Hayter"
+   ],
+   "avg": [
+    90.18,
+    80.73
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 61,
+   "p": [
+    "Niko Springer",
+    "Joe Comito"
+   ],
+   "avg": [
+    86.95,
+    85.47
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R1",
+   "i": 62,
+   "p": [
+    "Daryl Gurney",
+    "Beau Greaves"
+   ],
+   "avg": [
+    89.77,
+    91.55
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R1",
+   "i": 63,
+   "p": [
+    "Callan Rydz",
+    "Patrik Kovacs"
+   ],
+   "avg": [
+    88.39,
+    84.93
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "David Davies"
+   ],
+   "avg": [
+    97.15,
+    95.53
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 1,
+   "p": [
+    "Joe Cullen",
+    "Mensur Suljovic"
+   ],
+   "avg": [
+    86.53,
+    81.95
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 2,
+   "p": [
+    "Damon Heta",
+    "Stefan Bellmont"
+   ],
+   "avg": [
+    91.23,
+    88.32
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 3,
+   "p": [
+    "Rob Cross",
+    "Ian White"
+   ],
+   "avg": [
+    91.71,
+    85.78
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 4,
+   "p": [
+    "Chris Dobey",
+    "Andrew Gilding"
+   ],
+   "avg": [
+    94.92,
+    99.01
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 5,
+   "p": [
+    "Luke Woodhouse",
+    "Max Hopp"
+   ],
+   "avg": [
+    92.48,
+    84.78
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 6,
+   "p": [
+    "Gerwyn Price",
+    "Wesley Plaisier"
+   ],
+   "avg": [
+    95.83,
+    94.28
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 7,
+   "p": [
+    "Ryan Joyce",
+    "Krzysztof Ratajski"
+   ],
+   "avg": [
+    86.75,
+    93.91
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 8,
+   "p": [
+    "Stephen Bunting",
+    "Nitin Kumar"
+   ],
+   "avg": [
+    94.11,
+    75.18
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 9,
+   "p": [
+    "Dirk van Duijvenbode",
+    "James Hurrell"
+   ],
+   "avg": [
+    92.67,
+    92.83
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 10,
+   "p": [
+    "Martin Schindler",
+    "Keane Barry"
+   ],
+   "avg": [
+    96.16,
+    94.21
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 11,
+   "p": [
+    "Ryan Searle",
+    "Brendan Dolan"
+   ],
+   "avg": [
+    98.67,
+    88.45
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 12,
+   "p": [
+    "Jonny Clayton",
+    "Dom Taylor"
+   ],
+   "avg": [
+    null,
+    null
+   ],
+   "score": [
+    null,
+    null
+   ],
+   "winner": null
+  },
+  {
+   "round": "R2",
+   "i": 13,
+   "p": [
+    "Michael Smith",
+    "Niels Zonneveld"
+   ],
+   "avg": [
+    97.93,
+    94.52
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 14,
+   "p": [
+    "Andreas Harrysson",
+    "Motomu Sakai"
+   ],
+   "avg": [
+    88.06,
+    88.29
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 15,
+   "p": [
+    "Dave Chisnall",
+    "Ricardo Pietreczko"
+   ],
+   "avg": [
+    88.15,
+    88.58
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 16,
+   "p": [
+    "Luke Humphries",
+    "Paul Lim"
+   ],
+   "avg": [
+    97.21,
+    85.24
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 17,
+   "p": [
+    "Wessel Nijman",
+    "Gabriel Clemens"
+   ],
+   "avg": [
+    91.96,
+    89.86
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 18,
+   "p": [
+    "Nathan Aspinall",
+    "Leonard Gates"
+   ],
+   "avg": [
+    91.76,
+    88.0
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 19,
+   "p": [
+    "David Munyua",
+    "Kevin Doets"
+   ],
+   "avg": [
+    83.6,
+    90.12
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 20,
+   "p": [
+    "James Wade",
+    "Ricky Evans"
+   ],
+   "avg": [
+    92.51,
+    88.19
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 21,
+   "p": [
+    "Charlie Manby",
+    "Adam Sevada"
+   ],
+   "avg": [
+    90.88,
+    79.04
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 22,
+   "p": [
+    "Gian van Veen",
+    "Alan Soutar"
+   ],
+   "avg": [
+    108.28,
+    95.15
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 23,
+   "p": [
+    "Darren Beveridge",
+    "Madars Razma"
+   ],
+   "avg": [
+    90.66,
+    97.1
+   ],
+   "score": [
+    1,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 24,
+   "p": [
+    "Michael van Gerwen",
+    "William O'Connor"
+   ],
+   "avg": [
+    100.2,
+    93.5
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 25,
+   "p": [
+    "Peter Wright",
+    "Arno Merk"
+   ],
+   "avg": [
+    79.2,
+    92.17
+   ],
+   "score": [
+    0,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 26,
+   "p": [
+    "Gary Anderson",
+    "Connor Scutt"
+   ],
+   "avg": [
+    105.41,
+    97.84
+   ],
+   "score": [
+    3,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 27,
+   "p": [
+    "Jermaine Wattimena",
+    "Scott Williams"
+   ],
+   "avg": [
+    95.91,
+    92.69
+   ],
+   "score": [
+    3,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 28,
+   "p": [
+    "Danny Noppert",
+    "Justin Hood"
+   ],
+   "avg": [
+    102.27,
+    103.01
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 29,
+   "p": [
+    "Jonny Tata",
+    "Ryan Meikle"
+   ],
+   "avg": [
+    86.51,
+    85.54
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R2",
+   "i": 30,
+   "p": [
+    "Josh Rock",
+    "Joe Comito"
+   ],
+   "avg": [
+    101.32,
+    90.22
+   ],
+   "score": [
+    3,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R2",
+   "i": 31,
+   "p": [
+    "Daryl Gurney",
+    "Callan Rydz"
+   ],
+   "avg": [
+    93.21,
+    96.59
+   ],
+   "score": [
+    2,
+    3
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Mensur Suljovic"
+   ],
+   "avg": [
+    107.09,
+    96.21
+   ],
+   "score": [
+    4,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 1,
+   "p": [
+    "Damon Heta",
+    "Rob Cross"
+   ],
+   "avg": [
+    92.54,
+    94.11
+   ],
+   "score": [
+    0,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 2,
+   "p": [
+    "Andrew Gilding",
+    "Luke Woodhouse"
+   ],
+   "avg": [
+    86.48,
+    95.66
+   ],
+   "score": [
+    1,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 3,
+   "p": [
+    "Wesley Plaisier",
+    "Krzysztof Ratajski"
+   ],
+   "avg": [
+    95.8,
+    98.43
+   ],
+   "score": [
+    3,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 4,
+   "p": [
+    "Stephen Bunting",
+    "James Hurrell"
+   ],
+   "avg": [
+    91.43,
+    98.48
+   ],
+   "score": [
+    3,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 5,
+   "p": [
+    "Martin Schindler",
+    "Ryan Searle"
+   ],
+   "avg": [
+    89.89,
+    102.29
+   ],
+   "score": [
+    0,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 6,
+   "p": [
+    "Jonny Clayton",
+    "Niels Zonneveld"
+   ],
+   "avg": [
+    98.44,
+    99.36
+   ],
+   "score": [
+    4,
+    3
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 7,
+   "p": [
+    "Andreas Harrysson",
+    "Ricardo Pietreczko"
+   ],
+   "avg": [
+    96.11,
+    88.6
+   ],
+   "score": [
+    4,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 8,
+   "p": [
+    "Luke Humphries",
+    "Gabriel Clemens"
+   ],
+   "avg": [
+    100.14,
+    101.49
+   ],
+   "score": [
+    4,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 9,
+   "p": [
+    "Nathan Aspinall",
+    "Kevin Doets"
+   ],
+   "avg": [
+    94.97,
+    97.48
+   ],
+   "score": [
+    3,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 10,
+   "p": [
+    "Ricky Evans",
+    "Charlie Manby"
+   ],
+   "avg": [
+    83.34,
+    89.5
+   ],
+   "score": [
+    2,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R3",
+   "i": 11,
+   "p": [
+    "Gian van Veen",
+    "Madars Razma"
+   ],
+   "avg": [
+    97.91,
+    89.4
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 12,
+   "p": [
+    "Michael van Gerwen",
+    "Arno Merk"
+   ],
+   "avg": [
+    99.7,
+    90.88
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 13,
+   "p": [
+    "Gary Anderson",
+    "Jermaine Wattimena"
+   ],
+   "avg": [
+    102.24,
+    95.26
+   ],
+   "score": [
+    4,
+    3
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 14,
+   "p": [
+    "Justin Hood",
+    "Ryan Meikle"
+   ],
+   "avg": [
+    94.68,
+    95.4
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R3",
+   "i": 15,
+   "p": [
+    "Josh Rock",
+    "Callan Rydz"
+   ],
+   "avg": [
+    98.98,
+    93.39
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R4",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Rob Cross"
+   ],
+   "avg": [
+    106.58,
+    98.92
+   ],
+   "score": [
+    4,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R4",
+   "i": 1,
+   "p": [
+    "Luke Woodhouse",
+    "Krzysztof Ratajski"
+   ],
+   "avg": [
+    91.4,
+    96.68
+   ],
+   "score": [
+    2,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R4",
+   "i": 2,
+   "p": [
+    "James Hurrell",
+    "Ryan Searle"
+   ],
+   "avg": [
+    89.51,
+    100.57
+   ],
+   "score": [
+    0,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R4",
+   "i": 3,
+   "p": [
+    "Jonny Clayton",
+    "Andreas Harrysson"
+   ],
+   "avg": [
+    92.79,
+    91.47
+   ],
+   "score": [
+    4,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R4",
+   "i": 4,
+   "p": [
+    "Luke Humphries",
+    "Kevin Doets"
+   ],
+   "avg": [
+    103.07,
+    92.33
+   ],
+   "score": [
+    4,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "R4",
+   "i": 5,
+   "p": [
+    "Charlie Manby",
+    "Gian van Veen"
+   ],
+   "avg": [
+    94.74,
+    98.48
+   ],
+   "score": [
+    1,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R4",
+   "i": 6,
+   "p": [
+    "Michael van Gerwen",
+    "Gary Anderson"
+   ],
+   "avg": [
+    99.81,
+    99.1
+   ],
+   "score": [
+    1,
+    4
+   ],
+   "winner": 1
+  },
+  {
+   "round": "R4",
+   "i": 7,
+   "p": [
+    "Justin Hood",
+    "Josh Rock"
+   ],
+   "avg": [
+    101.18,
+    96.31
+   ],
+   "score": [
+    4,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "QF",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Krzysztof Ratajski"
+   ],
+   "avg": [
+    100.04,
+    96.75
+   ],
+   "score": [
+    5,
+    0
+   ],
+   "winner": 0
+  },
+  {
+   "round": "QF",
+   "i": 1,
+   "p": [
+    "Ryan Searle",
+    "Jonny Clayton"
+   ],
+   "avg": [
+    91.32,
+    93.67
+   ],
+   "score": [
+    5,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "QF",
+   "i": 2,
+   "p": [
+    "Luke Humphries",
+    "Gian van Veen"
+   ],
+   "avg": [
+    101.12,
+    105.41
+   ],
+   "score": [
+    1,
+    5
+   ],
+   "winner": 1
+  },
+  {
+   "round": "QF",
+   "i": 3,
+   "p": [
+    "Gary Anderson",
+    "Justin Hood"
+   ],
+   "avg": [
+    99.44,
+    93.43
+   ],
+   "score": [
+    5,
+    2
+   ],
+   "winner": 0
+  },
+  {
+   "round": "SF",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Ryan Searle"
+   ],
+   "avg": [
+    105.35,
+    93.31
+   ],
+   "score": [
+    6,
+    1
+   ],
+   "winner": 0
+  },
+  {
+   "round": "SF",
+   "i": 1,
+   "p": [
+    "Gian van Veen",
+    "Gary Anderson"
+   ],
+   "avg": [
+    102.99,
+    102.91
+   ],
+   "score": [
+    6,
+    3
+   ],
+   "winner": 0
+  },
+  {
+   "round": "F",
+   "i": 0,
+   "p": [
+    "Luke Littler",
+    "Gian van Veen"
+   ],
+   "avg": [
+    106.02,
+    99.94
+   ],
+   "score": [
+    7,
+    1
+   ],
+   "winner": 0
+  }
+ ],
+ "schedule": []
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MŚ w darta 2027 · tarcza</title>
+<meta name="description" content="Drabinka mistrzostw świata PDC 2027 narysowana jako tarcza do darta: wyniki, szanse awansu, terminarz i Polacy, odświeżane co kilka minut.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c0b;--panel:#121514;--line:#262a28;--wire:#585d61;--cream:#efe4c8;--muted:#9a937f;--faint:#5f5a4f;--red:#c8232c;--green:#13804a;--gold:#f4c542;--pl:#ff5560;--disp:"Barlow Condensed",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(1200px 700px at 30% 0%,#17201b 0%,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:end;justify-content:space-between;padding:18px clamp(14px,3vw,36px) 10px;max-width:1500px;margin:auto}
+.brand b{display:block;font:800 clamp(34px,6vw,58px)/.95 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.brand b em{font-style:normal;color:var(--red)}
+.brand span{color:var(--muted);font:500 17px var(--disp);letter-spacing:.04em}
+.live{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #13804a99;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #13804a00}100%{box-shadow:0 0 0 0 #13804a00}}
+.poles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;max-width:1500px;margin:6px auto 0;padding:0 clamp(14px,3vw,36px)}
+.pole{background:linear-gradient(90deg,#fff1 0 6px,transparent 6px),var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 18px;text-align:left;position:relative;overflow:hidden}
+.pole::before{content:"";position:absolute;left:0;top:0;bottom:50%;width:6px;background:#f4f1ea}.pole::after{content:"";position:absolute;left:0;top:50%;bottom:0;width:6px;background:var(--pl)}
+.pole b{font:700 21px/1.1 var(--disp);display:block}
+.pole small{color:var(--muted);font-size:14px;display:block}
+.pole .pc{font:800 26px/1 var(--disp);color:var(--gold);float:right;margin-left:8px}
+.pole.out .pc{color:var(--faint)}
+.derby{grid-column:1/-1;color:var(--muted);font-size:14px;margin:0}
+.derby b{color:var(--cream)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1500px;margin:14px auto 0;padding:0 clamp(14px,3vw,36px)}
+@media(min-width:1000px){.stage{grid-template-columns:minmax(0,1fr) 400px}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.zoom{display:flex;flex-wrap:wrap;gap:4px}
+.zoom button,.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:40px;height:40px;padding:0 10px;font:600 16px var(--disp)}
+.zoom button[aria-pressed=true],.tbtn[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+#q{flex:1 1 160px;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px}
+.wibar[hidden]{display:none}.wibar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4c54214;border:1px solid #f4c54255;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}
+.wibar button{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:2px 10px}
+.boardbox{position:relative;aspect-ratio:1;max-height:calc(100vh - 40px);margin:auto}
+#board{width:100%;height:100%;display:block;touch-action:manipulation}
+#board text{font-family:var(--disp);pointer-events:none}
+.seg{stroke:var(--wire);stroke-width:.7;cursor:pointer;transition:fill .5s}
+.seg:hover{stroke:var(--cream);stroke-width:1.4}
+.nm{font-weight:600;fill:var(--cream)}
+.nm.ink{fill:#16130e}.nm.out{opacity:.42;text-decoration:line-through}.nm.ink .sd{fill:#6d6350}
+.nm.pl{fill:var(--pl)}.nm.ink.pl{fill:#c3101c}
+.nm.on{fill:var(--gold);font-weight:800}.nm.ink.on{fill:#7a5200}
+.sd{fill:var(--muted);font-weight:500}
+.lbl{fill:#fff;font-weight:700}
+.lbl.dim{fill:var(--cream);opacity:.85}
+.path{stroke:var(--gold)!important;stroke-width:3!important;filter:url(#glow)}
+.flash{animation:flash 1.6s 2}
+@keyframes flash{50%{fill:var(--gold)}}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.side .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:12px}
+.card h2{font:800 34px/1 var(--disp);margin:0 0 4px;text-transform:uppercase}
+.card h3{font:700 15px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.meta{color:var(--muted);font-size:14px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font:600 14px var(--disp);margin-right:6px;color:var(--cream)}
+.steps{display:grid;gap:5px}
+.st{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:5px;background:#ffffff10;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:5px;transition:width .6s}
+.st b{font:700 16px var(--disp);text-align:right}
+.st.done b{color:var(--green)}
+.opp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:14px;align-items:baseline}
+.opp span:nth-child(3n+2),.opp span:nth-child(3n){font:600 15px var(--disp);text-align:right}
+.games{display:grid;gap:4px;font-size:14px}
+.games div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+.w{color:var(--green);font-weight:700}.l{color:var(--pl);font-weight:700}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;max-width:1500px;margin:22px auto;padding:0 clamp(14px,3vw,36px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.panel h2{font:800 26px/1 var(--disp);text-transform:uppercase;margin:0 0 10px}
+.panel h2 small{display:block;font:500 14px Barlow;color:var(--muted);text-transform:none;margin-top:4px}
+.match{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.match time{font:700 16px var(--disp);color:var(--gold)}
+.match .pp{display:grid}
+.match .sc{font:800 22px var(--disp);text-align:right}
+.match .pb{grid-column:2/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}
+.match .pb i{background:var(--green)}.match .pb i+i{background:var(--red)}
+.race{display:grid;gap:6px}
+.race .st{grid-template-columns:130px minmax(0,1fr) 56px}
+.up{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
+.up b{font:700 18px var(--disp)}
+.up .meta{display:block}
+.link{background:none;border:0;padding:0;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-align:left}
+footer{max-width:1500px;margin:10px auto 40px;padding:0 clamp(14px,3vw,36px);color:var(--muted);font-size:13px}
+footer a{color:var(--cream)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;max-width:260px}
+.tip b{font:700 15px var(--disp);display:block}
+@media(max-width:700px){.poles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px}.pole{flex:0 0 82%;scroll-snap-align:start}.derby{flex:0 0 100%;order:9;display:none}.zoom{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.zoom button{min-width:38px;padding:0 6px}.tools{flex-wrap:wrap}}
+.derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Mistrzostwa świata <em>PDC</em> 2027</b><span>Alexandra Palace · 11 grudnia – 3 stycznia · drabinka jako tarcza</span></div>
+  <div class="live"><i class="dot"></i><span id="upd">wczytuję dane…</span></div>
+</header>
+<section class="poles" id="poles" aria-label="Polacy"></section>
+<p class="derbym" id="derbym"></p>
+<main class="stage">
+  <div>
+    <div class="tools">
+      <div class="zoom" id="zoom" role="group" aria-label="Powiększenie tarczy"></div>
+      <input id="q" type="search" placeholder="Szukaj gracza" list="names" aria-label="Szukaj gracza"><datalist id="names"></datalist>
+      <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button>
+    </div>
+    <div class="wibar" id="wibar" hidden></div>
+    <div class="boardbox"><svg id="board" viewBox="-520 -520 1040 1040" role="img" aria-label="Drabinka mistrzostw świata jako tarcza: 128 graczy na brzegu, mistrz w środku"></svg></div>
+    <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span></p>
+  </div>
+  <aside class="side"><div class="card" id="card" aria-live="polite"></div></aside>
+</main>
+<section class="row">
+  <div class="panel" id="today"></div>
+  <div class="panel" id="race"></div>
+  <div class="panel" id="upsets"></div>
+</section>
+<footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Godziny po polsku. <span id="foot"></span></footer>
+<div class="tip" id="tip" hidden></div>
+<script>
+{
+const RN = ['R1','R2','R3','R4','QF','SF','F'];
+const RL = {R1:'1/64',R2:'1/32',R3:'1/16',R4:'1/8',QF:'ćwierćfinał',SF:'półfinał',F:'finał'};
+const RING = ['start','1/32','1/16','1/8','ćwierćfinał','półfinał','finał','mistrz'];
+const IN = {R1:'w 1/64',R2:'w 1/32',R3:'w 1/16',R4:'w 1/8',QF:'w ćwierćfinale',SF:'w półfinale',F:'w finale'};
+const RAD = [[345,505],[300,340],[258,296],[216,254],[172,212],[128,168],[84,124],[0,72]];
+const POL = 'POL';
+const MONTHS = {January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+const DOW = ['nd','pn','wt','śr','cz','pt','sb'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const off = r => { let o = 0; for (let k = 0; k < r; k++) o += 64 >> k; return o; };
+const pct = p => p >= .995 && p < 1 ? '>99%' : p > 0 && p < .005 ? '<1%' : Math.round(p * 100) + '%';
+
+let D = null, forced = {}, sel = null, focus = null, zoomed = 0, wi = false, occ = null;
+
+// ---- model (same maths as scripts/model.py) ----
+const binom = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const firstTo = (n, p) => { let s = 0; for (let j = 0; j < n; j++) s += binom(n - 1 + j, j) * p ** n * (1 - p) ** j; return s; };
+const memo = new Map();
+function matchP(a, b, r) {
+  const key = a + ',' + b + ',' + r;
+  if (!memo.has(key)) {
+    const M = D.model, leg = 1 / (1 + Math.exp(-M.k * (D.players[a].form - D.players[b].form)));
+    memo.set(key, firstTo(M.sets[r], firstTo(M.legs, leg)));
+  }
+  return memo.get(key);
+}
+function compute() {
+  memo.clear();
+  const rings = [D.players.map((_, i) => new Map([[i, 1]]))];
+  for (let r = 0; r < 7; r++) {
+    const cur = rings[r], nxt = [];
+    for (let i = 0; i < cur.length / 2; i++) {
+      const idx = off(r) + i, m = D.matches[idx], a = cur[2 * i], b = cur[2 * i + 1];
+      let fixed = m.w != null && m.p[m.w] != null ? m.p[m.w] : null;
+      if (fixed == null && forced[idx] != null) {
+        if ((a.get(forced[idx]) || b.get(forced[idx]))) fixed = forced[idx]; else delete forced[idx];
+      }
+      const win = new Map();
+      if (fixed != null) win.set(fixed, 1);
+      else for (const [x, px] of a) for (const [y, py] of b) {
+        const p = matchP(x, y, RN[r]);
+        win.set(x, (win.get(x) || 0) + px * py * p);
+        win.set(y, (win.get(y) || 0) + px * py * (1 - p));
+      }
+      nxt.push(win);
+    }
+    rings.push(nxt);
+  }
+  occ = rings;
+}
+const reachP = (x, r) => occ[r][x >> r].get(x) || 0;
+const leader = dist => { let best = [null, 0]; for (const e of dist) if (e[1] > best[1]) best = e; return best; };
+const sorted = dist => [...dist].sort((a, b) => b[1] - a[1]);
+
+// ---- names, dates ----
+const short = i => { const n = D.players[i].name.split(' '); return n.length > 1 ? n[0][0] + '. ' + n.slice(1).join(' ') : n[0]; };
+const surname = i => D.players[i].name.split(' ').slice(1).join(' ') || D.players[i].name;
+function dayOf(s) { const [d, mo, y] = s.split(' '); return new Date(Date.UTC(+y, MONTHS[mo], +d)); }
+function plTime(gmt) { const [h, m] = gmt.split(':').map(Number); return String((h + 1) % 24).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
+const dm = dt => dt.getUTCDate() + '.' + String(dt.getUTCMonth() + 1).padStart(2, '0');
+const dayLabel = dt => (dt.getTime() === todayKey() ? 'dziś' : DOW[dt.getUTCDay()]) + ' ' + dm(dt);
+function todayKey() { const t = new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Warsaw'})); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); }
+function whenOf(idx) {
+  const m = D.matches[idx];
+  if (m.day) return dayLabel(dayOf(m.day)) + ' · sesja od ' + plTime(m.gmt) + ', mecz ' + m.order;
+  const days = (D.rounds[m.r] || {}).days || [];
+  if (!days.length) return '';
+  const a = dayOf(days[0]), b = dayOf(days[days.length - 1]);
+  return days.length > 1 ? dm(a) + '–' + dm(b) : dayLabel(a);
+}
+
+// ---- board ----
+const ang = f => (f * 360 - 90) * Math.PI / 180;
+const pt = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+function sector(r0, r1, f0, f1) {
+  const a0 = ang(f0), a1 = ang(f1), big = f1 - f0 > .5 ? 1 : 0;
+  if (f1 - f0 >= 1) return `M${-r1},0A${r1},${r1} 0 1 1 ${r1},0A${r1},${r1} 0 1 1 ${-r1},0Z` + (r0 ? `M${-r0},0A${r0},${r0} 0 1 0 ${r0},0A${r0},${r0} 0 1 0 ${-r0},0Z` : '');
+  const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
+  return `M${x0},${y0}A${r1},${r1} 0 ${big} 1 ${x1},${y1}L${x2},${y2}` + (r0 ? `A${r0},${r0} 0 ${big} 0 ${x3},${y3}Z` : 'Z');
+}
+function onPath(r, j) { return sel != null && (sel >> r) === j && reachP(sel, r) > 0; }
+function drawBoard() {
+  const svg = $('board'), out = [];
+  out.push('<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '<radialGradient id="rim"><stop offset="85%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#050505"/></radialGradient></defs>');
+  out.push('<circle r="518" fill="url(#rim)" stroke="#2c2c2c" stroke-width="2"/>');
+  for (let r = 7; r >= 1; r--) {
+    const segs = occ[r], n = segs.length, [r0, r1] = RAD[r];
+    segs.forEach((dist, j) => {
+      const [who, p] = leader(dist);
+      const done = p >= 1, fake = done && isForced(r, j);
+      const fill = done ? (j % 2 ? '#b3222a' : '#127a45') : (j % 2 ? '#1b1a18' : '#111211');
+      const cls = 'seg' + (onPath(r, j) ? ' path' : '') + (justDone.has(r + ':' + j) ? ' flash' : '');
+      out.push(`<path class="${cls}" d="${sector(r0, r1, j / n, (j + 1) / n)}" fill="${fill}"${fake ? ' fill-opacity=".55" stroke-dasharray="4 3"' : ''} data-r="${r}" data-j="${j}"/>`);
+      if (!done && p > 0 && r < 7) { // gold arc: how sure the leader is to stand here
+        const f0 = (j + (1 - p) / 2) / n, f1 = (j + 1 - (1 - p) / 2) / n, rr = r0 + 5, [ax, ay] = pt(rr, ang(f0)), [bx, by] = pt(rr, ang(f1));
+        out.push(`<path d="M${ax.toFixed(1)},${ay.toFixed(1)}A${rr},${rr} 0 ${f1 - f0 > .5 ? 1 : 0} 1 ${bx.toFixed(1)},${by.toFixed(1)}" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" opacity="${(.35 + p * .65).toFixed(2)}" pointer-events="none"/>`);
+      }
+      const mid = (j + .5) / n, rm = (r0 + r1) / 2;
+      let label = null;
+      if (r === 7) label = who == null ? '' : (done ? surname(who) : surname(who) + ' ' + pct(p));
+      else if (r >= 4 && who != null) label = done ? surname(who) : surname(who) + ' ' + pct(p);
+      else if (onPath(r, j) && !done) label = pct(reachP(sel, r));
+      if (label) {
+        if (onPath(r, j) && r >= 1 && r < 7 && !done) label = (r >= 4 ? surname(sel) + ' ' : '') + pct(reachP(sel, r));
+        const fs = r === 7 ? 19 : r >= 4 ? 13 : 10;
+        if (r === 7) out.push(`<text class="lbl" text-anchor="middle" dy="6" font-size="${fs}">${esc(label)}</text>`);
+        else {
+          let deg = mid * 360; const flip = deg > 90 && deg < 270; const rot = flip ? deg + 180 : deg;
+          const [x, y] = pt(rm, ang(mid));
+          out.push(`<text class="lbl${done ? '' : ' dim'}" text-anchor="middle" dy="4" font-size="${fs}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">${esc(label)}</text>`);
+        }
+      }
+    });
+  }
+  // section dividers, under the labels
+  for (let q = 0; q < 8; q++) { const [x0, y0] = pt(76, ang(q / 8)), [x, y] = pt(518, ang(q / 8)); out.push(`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" stroke="#000" stroke-width="${q % 2 ? 1.5 : 3}" pointer-events="none"/>`); }
+  // outer band: 128 names
+  for (let i = 0; i < 128; i++) {
+    const [r0, r1] = RAD[0], f0 = i / 128, f1 = (i + 1) / 128, P = D.players[i];
+    const lost = isOut(i);
+    out.push(`<path class="seg${sel === i ? ' path' : ''}" d="${sector(r0, r1, f0, f1)}" fill="${i % 2 ? '#e8dcbf' : '#111211'}" data-r="0" data-j="${i}"/>`);
+    const mid = (i + .5) / 128, deg = mid * 360 - 90, flip = deg > 90 && deg < 270;
+    const [x, y] = pt(r0 + 8, ang(mid));
+    const cls = 'nm' + (i % 2 ? ' ink' : '') + (lost ? ' out' : '') + (P.country === POL ? ' pl' : '') + (sel === i ? ' on' : '');
+    out.push(`<text class="${cls}" font-size="12.5" dy="4" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(flip ? deg + 180 : deg).toFixed(1)})" text-anchor="${flip ? 'end' : 'start'}">${P.seed ? `<tspan class="sd">${P.seed} </tspan>` : ''}${esc(short(i))}</text>`);
+  }
+  svg.innerHTML = out.join('');
+  justDone.clear();
+}
+function mix(a, b, t) { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+function isForced(r, j) { const idx = off(r - 1) + j; const m = D.matches[idx]; return m && m.w == null && forced[idx] != null; }
+function isOut(i) { for (let r = 0; r < 7; r++) { const m = D.matches[off(r) + (i >> (r + 1))]; if (m.w == null) return false; if (m.p[m.w] !== i) return true; } return false; }
+
+// ---- zoom ----
+const VB_ALL = [-520, -520, 1040, 1040];
+function vbSection(s) { // section s = 16 slots; box around the wedge from radius 150 to the rim
+  const xs = [], ys = [];
+  for (let t = 0; t <= 8; t++) for (const rr of [150, 515]) { const [x, y] = pt(rr, ang((s + t / 8) / 8)); xs.push(x); ys.push(y); }
+  const x0 = Math.min(...xs) - 10, y0 = Math.min(...ys) - 10, w = Math.max(...xs) - x0 + 10, h = Math.max(...ys) - y0 + 10, sz = Math.max(w, h);
+  return [x0 - (sz - w) / 2, y0 - (sz - h) / 2, sz, sz];
+}
+let vbNow = VB_ALL.slice();
+function zoomTo(z) {
+  zoomed = z; const goal = z ? vbSection(z - 1) : VB_ALL, from = vbNow.slice(), t0 = performance.now();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = now => { const t = reduce ? 1 : Math.min(1, (now - t0) / 450), e = 1 - (1 - t) ** 3;
+    vbNow = from.map((v, i) => v + (goal[i] - v) * e); $('board').setAttribute('viewBox', vbNow.join(' ')); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  [...$('zoom').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === z)));
+}
+
+// ---- side card ----
+function card() {
+  const el = $('card');
+  if (sel != null) return el.innerHTML = playerCard(sel);
+  if (focus) return el.innerHTML = slotCard(focus.r, focus.j);
+  const top = sorted(occ[7][0]).slice(0, 6);
+  el.innerHTML = `<h2>Kliknij gracza</h2><p class="meta">Kliknij nazwisko na brzegu tarczy, żeby zobaczyć jego drogę do środka i szanse na każdą rundę. Kliknij puste pole, żeby zobaczyć, kto najpewniej do niego dotrze.</p>
+  <h3>Faworyci do tytułu</h3><div class="steps">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
+}
+const btn = x => `<button class="link" data-sel="${x}">${esc(D.players[x].name)}</button>`;
+const bar = (label, p, done) => `<div class="st${done ? ' done' : ''}"><span>${label}</span><span class="bar"><i style="width:${(p * 100).toFixed(1)}%"></i></span><b>${done ? 'awans' : pct(p)}</b></div>`;
+function playerCard(x) {
+  const P = D.players[x], flag = P.country;
+  const form = P.n ? `forma ${P.form.toFixed(1).replace('.', ',')} · średnia z ${P.n} ${P.n === 1 ? 'meczu' : 'meczów'} (2026 i MŚ)` : `brak meczów TV w 2026 · forma szacunkowa ${P.form.toFixed(1).replace('.', ',')}`;
+  let html = `<h2>${esc(P.name)}</h2><p class="meta"><span class="chip">${esc(flag)}</span>${P.seed ? 'rozstawienie ' + P.seed : 'nierozstawiony'} · ${form}</p>`;
+  // status and steps
+  const steps = [];
+  for (let r = 1; r <= 7; r++) { const p = reachP(x, r); const real = realReach(x, r); steps.push(bar(RING[r], p, real)); }
+  const outAt = lostAt(x);
+  html += outAt ? `<p><span class="l">Odpadł</span> ${IN[outAt.r]}: ${esc(D.players[outAt.opp].name)} ${outAt.score}</p>` : '';
+  html += `<h3>Szansa dojścia</h3><div class="steps">${steps.join('')}</div>`;
+  // next match
+  const nx = nextMatch(x);
+  if (nx) {
+    const sib = occ[nx.r][(x >> nx.r) ^ 1], cands = sorted(sib).slice(0, 5);
+    const pin = reachP(x, nx.r);
+    html += `<h3>Następny mecz · ${RL[RN[nx.r]]}</h3><p class="meta">${esc(whenOf(nx.idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</p>`;
+    html += `<div class="opp"><span class="meta">rywal</span><span class="meta">szansa, że to on</span><span class="meta">wygrana ${esc(surname(x))}</span>` +
+      cands.map(([y, q]) => `<span>${btn(y)}</span><span>${pct(q)}</span><span>${pct(matchP(x, y, RN[nx.r]))}</span>`).join('') + '</div>';
+  }
+  const games = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null && m.p.includes(x));
+  if (games.length) html += `<h3>Mecze na MŚ</h3><div class="games">${games.map(({m}) => { const me = m.p.indexOf(x), o = m.p[1 - me];
+    return `<div><span>${RL[m.r]} · ${btn(o)}</span><span class="${m.w === me ? 'w' : 'l'}">${m.score[me]}:${m.score[1 - me]}</span><span class="meta">${m.avg[me] ? 'średnia ' + String(m.avg[me]).replace('.', ',') : ''}</span></div>`; }).join('')}</div>`;
+  return html;
+}
+function slotCard(r, j) {
+  const list = sorted(occ[r][j]).slice(0, 10), m = r >= 1 ? D.matches[off(r - 1) + j] : null;
+  const label = r === 7 ? 'mistrz świata' : 'miejsce w rundzie ' + RING[r];
+  return `<h2>${esc(label)}</h2><p class="meta">${r < 7 ? 'Kto najpewniej tu stanie' : 'Kto najpewniej wygra turniej'}${m && m.w == null ? ' · ' + esc(whenOf(off(r - 1) + j)) : ''}</p>
+    <div class="race">${list.map(([x, p]) => bar(btn(x), p, p >= 1)).join('')}</div>`;
+}
+function realReach(x, r) { // reached round r through real results only
+  for (let k = 0; k < r; k++) { const m = D.matches[off(k) + (x >> (k + 1))]; if (m.w == null || m.p[m.w] !== x) return false; }
+  return true;
+}
+function lostAt(x) {
+  for (let k = 0; k < 7; k++) { const m = D.matches[off(k) + (x >> (k + 1))]; if (m.w == null) return null;
+    if (m.p[m.w] !== x) { const me = m.p.indexOf(x); return {r: RN[k], opp: m.p[1 - me], score: m.score[me] + ':' + m.score[1 - me]}; } }
+  return null;
+}
+function nextMatch(x) {
+  for (let r = 0; r < 7; r++) { const idx = off(r) + (x >> (r + 1)), m = D.matches[idx];
+    if (reachP(x, r) <= 0) return null;
+    if (m.w == null && forced[idx] == null) return {r, idx}; }
+  return null;
+}
+
+// ---- Poles ----
+function poles() {
+  const ps = D.players.map((p, i) => i).filter(i => D.players[i].country === POL).sort((a, b) => reachP(b, 7) - reachP(a, 7) || reachP(b, 1) - reachP(a, 1));
+  const parts = ps.map(x => {
+    const nx = nextMatch(x);
+    let line = '', big = '';
+    if (lostAt(x)) { const l = lostAt(x); line = `odpadł ${IN[l.r]} · ${esc(surname(l.opp))} ${l.score}`; big = '–'; }
+    else if (nx) { const sib = occ[nx.r][(x >> nx.r) ^ 1], [y, q] = leader(sib), pin = reachP(x, nx.r);
+      const opp = q >= 1 ? surname(y) : 'rywal ' + sorted(sib).slice(0, 2).map(([z]) => surname(z)).join(' / ');
+      const pw = [...sib].reduce((s, [z, qz]) => s + qz * matchP(x, z, RN[nx.r]), 0);
+      line = `${RL[RN[nx.r]]} · ${esc(opp)} · ${esc(whenOf(nx.idx))}${pin < 1 ? ' · jeśli dojdzie' : ''}`; big = pct(pw); }
+    return `<button class="pole${lostAt(x) ? ' out' : ''}" data-sel="${x}"><span class="pc" title="szansa na wygranie następnego meczu">${big}</span><b>${esc(D.players[x].name)}</b><small>${line}</small><small>tytuł: ${pct(reachP(x, 7))}</small></button>`;
+  });
+  const meets = [];
+  for (let a = 0; a < ps.length; a++) for (let b = a + 1; b < ps.length; b++) {
+    const x = ps[a], y = ps[b]; let r = 0; while ((x >> (r + 1)) !== (y >> (r + 1))) r++;
+    const p = reachP(x, r) * reachP(y, r);
+    if (p >= .005) meets.push(`<b>${esc(surname(x))} – ${esc(surname(y))}</b> ${IN[RN[r]]}: ${pct(p)}`);
+  }
+  const dl = meets.length ? `Szansa na polskie derby: ${meets.join(' · ')}` : '';
+  $('poles').innerHTML = parts.join('') + (dl ? `<p class="derby">${dl}</p>` : '');
+  $('derbym').innerHTML = dl;
+}
+
+// ---- today, race, upsets ----
+function today() {
+  const tk = todayKey(), byDay = new Map();
+  D.matches.forEach((m, idx) => { if (m.day) { const k = dayOf(m.day).getTime(); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(idx); } });
+  const days = [...byDay.keys()].sort((a, b) => a - b);
+  let k = days.find(d => d >= tk), title = 'Dziś na Ally Pally';
+  if (k == null) k = days[days.length - 1];
+  if (k !== tk) title = 'Najbliższy dzień gry';
+  const list = (byDay.get(k) || []).sort((a, b) => (D.matches[a].gmt + D.matches[a].order).localeCompare(D.matches[b].gmt + D.matches[b].order));
+  $('today').innerHTML = `<h2>${title}<small>${k != null ? dayLabel(new Date(k)) : ''} · godziny to początek sesji</small></h2>` + list.map(idx => {
+    const m = D.matches[idx], [a, b] = m.p;
+    const nm = (x, j) => `<span class="${m.w === j ? 'w' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>`;
+    const right = m.w != null ? `<span class="sc">${m.score[0]}:${m.score[1]}</span>` : `<span class="sc" style="font-size:16px;color:var(--muted)">${pct(matchP(a, b, m.r))}</span>`;
+    const pb = m.w == null ? `<span class="pb"><i style="width:${matchP(a, b, m.r) * 100}%"></i><i style="flex:1"></i></span>` : '';
+    return `<div class="match"><time>${plTime(m.gmt)}</time><span class="pp">${nm(a, 0)}${nm(b, 1)}</span>${right}${pb}</div>`;
+  }).join('');
+}
+function race() {
+  const top = sorted(occ[7][0]).slice(0, 10), hist = D.history || [];
+  let chart = '';
+  if (hist.length > 1) {
+    const ids = top.slice(0, 5).map(([x]) => x), W = 320, H = 120, cols = ['#f4c542', '#13a35a', '#e5484d', '#6cb6ff', '#efe4c8'];
+    const mx = Math.max(.05, ...hist.flatMap(h => ids.map(x => h.top[x] || 0)));
+    const X = i => 6 + i * (W - 12) / (hist.length - 1), Y = p => H - 6 - p / mx * (H - 12);
+    chart = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin:6px 0 10px" role="img" aria-label="Szanse na tytuł w czasie">` +
+      ids.map((x, c) => `<polyline fill="none" stroke="${cols[c]}" stroke-width="2.5" points="${hist.map((h, i) => X(i).toFixed(1) + ',' + Y(h.top[x] || 0).toFixed(1)).join(' ')}"/>`).join('') + '</svg>' +
+      `<p class="legend">${ids.map((x, c) => `<span><i style="background:${cols[c]}"></i>${esc(surname(x))}</span>`).join('')}</p>`;
+  }
+  $('race').innerHTML = `<h2>Wyścig o tytuł<small>${Object.keys(forced).length ? 'scenariusz „co jeśli”' : hist.length > 1 ? 'szanse po każdej zmianie wyników' : 'wykres zacznie się rysować po kolejnych wynikach'}</small></h2>${chart}<div class="race">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
+}
+function upsets() {
+  const ups = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.pre != null).map(({m, idx}) => ({m, idx, p: m.w === 0 ? m.pre : 1 - m.pre}));
+  ups.sort((a, b) => a.p - b.p);
+  const lastDay = ups.filter(u => u.m.day).map(u => dayOf(u.m.day).getTime()).reduce((a, b) => Math.max(a, b), 0);
+  const ofDay = ups.find(u => u.m.day && dayOf(u.m.day).getTime() === lastDay);
+  const row = (u, tag) => { const w = u.m.p[u.m.w], l = u.m.p[1 - u.m.w];
+    return `<div class="up">${tag ? '<span class="chip" style="border-color:var(--gold);color:var(--gold)">' + tag + '</span>' : ''}<b>${btn(w)}</b> pokonał ${btn(l)} ${u.m.score[u.m.w]}:${u.m.score[1 - u.m.w]}<span class="meta">${RL[u.m.r]} · szansa przed meczem ${pct(u.p)}</span></div>`; };
+  $('upsets').innerHTML = `<h2>Niespodzianki<small>zwycięzcy z najmniejszą szansą przed meczem</small></h2>` +
+    (ofDay && ofDay.p < .5 ? row(ofDay, 'dnia') : '') + ups.filter(u => u !== ofDay && u.p < .5).slice(0, 5).map(u => row(u)).join('');
+}
+
+// ---- what if ----
+function wiBar() {
+  const n = Object.keys(forced).length, b = $('wibar');
+  b.hidden = !wi && !n;
+  const pl = n === 1 ? 'wymyślony wynik' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'wymyślone wyniki' : 'wymyślonych wyników';
+  b.innerHTML = wi ? `<span><b>Co jeśli:</b> kliknij gracza na tarczy, żeby przepchnąć go o rundę dalej.${n ? ' Masz ' + n + ' ' + pl + '.' : ''}</span>${n ? '<button id="wiclear">wyczyść</button>' : ''}`
+    : n ? `<span>Pokazuję scenariusz, w którym masz ${n} ${pl}.</span><button id="wiclear">wyczyść</button>` : '';
+}
+
+// ---- render & events ----
+const justDone = new Set();
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); wiBar();
+  const u = new Date(D.updated); $('upd').textContent = 'dane z Wikipedii · ' + u.toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
+}
+function select(x) { sel = x; focus = null; render();
+  if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-sel]'); if (s) { select(+s.dataset.sel); return; }
+  if (e.target.id === 'wiclear') { forced = {}; render(); return; }
+  const g = e.target.closest('.seg'); if (!g) return;
+  const r = +g.dataset.r, j = +g.dataset.j, [who, p] = r === 0 ? [j, 1] : leader(occ[r][j]);
+  if (wi && r < 7 && p >= 1) {
+    const idx = off(r) + (j >> 1), m = D.matches[idx];
+    if (m.w == null) { if (forced[idx] === who) delete forced[idx]; else forced[idx] = who; render(); }
+    return;
+  }
+  if (p >= 1) select(who); else { focus = {r, j}; sel = null; render(); }
+});
+$('wi').addEventListener('click', () => { wi = !wi; $('wi').setAttribute('aria-pressed', String(wi)); wiBar(); });
+$('q').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(); const i = D.players.findIndex(p => p.name.toLowerCase() === v || p.name.toLowerCase().includes(v)); if (i >= 0) { select(i); e.target.value = ''; } });
+const tip = $('tip');
+$('board').addEventListener('pointermove', e => {
+  const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; return; }
+  const r = +g.dataset.r, j = +g.dataset.j;
+  const list = r === 0 ? [[j, 1]] : sorted(occ[r][j]).slice(0, 3);
+  tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
+  tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+$('board').addEventListener('pointerleave', () => tip.hidden = true);
+
+async function load(first) {
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
+    const j = await res.json();
+    if (!first && j.updated === D.updated) return;
+    if (D) { // mark segments decided since the last load
+      j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
+    }
+    D = j;
+    if (first) {
+      $('zoom').innerHTML = '<button aria-pressed="true" title="Cała tarcza">Cała</button>' + [1,2,3,4,5,6,7,8].map(s => `<button aria-pressed="false" title="Sekcja ${s}">${s}</button>`).join('');
+      [...$('zoom').children].forEach((b, i) => b.addEventListener('click', () => zoomTo(i)));
+      $('names').innerHTML = D.players.map(p => `<option value="${esc(p.name)}">`).join('');
+      $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
+    }
+    render();
+  } catch (err) { $('upd').textContent = 'nie udało się wczytać danych, spróbuję za minutę'; }
+}
+load(true);
+setInterval(() => load(false), 60000);
+}
+</script>
+</body>
+</html>
