@@ -54,7 +54,7 @@ def get(path, **params):
 
 
 def short(fx):
-    h, a, s = fx.get("homeTeam", {}), fx.get("awayTeam", {}), fx.get("status", {})
+    h, a, s = fx.get("home") or {}, fx.get("away") or {}, fx.get("status") or {}
     hs, as_ = fx.get("homeScore", {}), fx.get("awayScore", {})
     return f"{fx.get('id')}  {fx.get('startTime', '')[:16]}  {h.get('name')} {hs.get('current', '')}:{as_.get('current', '')} {a.get('name')}  [{s.get('type')}]"
 
@@ -63,7 +63,7 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or ["?"])[0], sys.argv[2:]
     if cmd == "find":
         for hit in get("search", q="PDC World Championship").get("data", []):
-            print(hit.get("type"), hit.get("id"), hit.get("name"), (hit.get("category") or {}).get("name", ""))
+            print(hit.get("type"), hit.get("id"), hit.get("name"), hit.get("category"))
     elif cmd == "day":
         for fx in get("fixtures", date=args[0], league=args[1]).get("data", []):
             print(short(fx))
