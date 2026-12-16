@@ -53,6 +53,7 @@ button{cursor:pointer}
 .sd{fill:var(--muted);font-weight:500}
 .lbl{fill:#fff;font-weight:700}
 .lbl.dim{fill:var(--cream);opacity:.85}
+.lbl.pol{fill:#ff8a93}.nm.fade{opacity:.3}
 .path{stroke:var(--gold)!important;stroke-width:3!important;filter:url(#glow)}
 .flash{animation:flash 1.6s 2}
 @keyframes flash{50%{fill:var(--gold)}}
@@ -134,6 +135,7 @@ footer a{color:var(--cream)}
 <main class="stage">
   <div>
     <div class="tools">
+      <div class="zoom" id="mode" role="group" aria-label="Tryb tarczy"><button data-mode="fav" aria-pressed="true" title="Szanse: kto najpewniej stanie w każdym polu">Faworyci</button><button data-mode="res" aria-pressed="false" title="Tylko rozegrane mecze, bez szans">Wyniki</button><button data-mode="pol" aria-pressed="false" title="Drogi polskich zawodników">Polacy</button></div>
       <div class="zoom" id="zoom" role="group" aria-label="Powiększenie tarczy"></div>
       <input id="q" type="search" placeholder="Szukaj gracza" list="names" aria-label="Szukaj gracza"><datalist id="names"></datalist>
       <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button>
@@ -236,6 +238,17 @@ function sector(r0, r1, f0, f1) {
   const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
   return `M${x0},${y0}A${r1},${r1} 0 ${big} 1 ${x1},${y1}L${x2},${y2}` + (r0 ? `A${r0},${r0} 0 ${big} 0 ${x3},${y3}Z` : 'Z');
 }
+let mode = 'fav', hlr = null; // board mode (fav: chances, res: results only, pol: Poles' paths); hlr: match round whose opponents are lit up
+const poleBest = (r, j) => { let best = [null, 0]; D.players.forEach((P, x) => { if (P.country === POL && (x >> r) === j && reachP(x, r) > best[1]) best = [x, reachP(x, r)]; }); return best; };
+function hlSvg() { // the part of the draw the selected player's opponents in match round hlr come from
+  if (sel == null || hlr == null) return '';
+  const size = 1 << hlr, b = (sel >> hlr) ^ 1;
+  const f0 = b * size / 128, f1 = (b + 1) * size / 128; // the rest of the rim goes dark, the block gets a white frame
+  let o = `<path d="${sector(RAD[0][0], 518, f1, f0 + 1)}" fill="#000" fill-opacity=".62"/><path d="${sector(RAD[0][0], 518, f0, f1)}" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+  if (hlr >= 1) o += `<path d="${sector(RAD[hlr][0], RAD[hlr][1], b / (128 >> hlr), (b + 1) / (128 >> hlr))}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="3" stroke-dasharray="6 4"/>`;
+  return o;
+}
+function hl(rr) { if (rr === hlr) return; hlr = rr; const g = $('board').querySelector('#hl'); if (g) g.innerHTML = hlSvg(); }
 function onPath(r, j) { return sel != null && (sel >> r) === j && reachP(sel, r) > 0; }
 function drawBoard() {
   const svg = $('board'), out = [];
@@ -249,24 +262,28 @@ function drawBoard() {
       const done = p >= 1, fake = done && isForced(r, j);
       const fill = done ? (j % 2 ? '#b3222a' : '#127a45') : (j % 2 ? '#1b1a18' : '#111211');
       const cls = 'seg' + (onPath(r, j) ? ' path' : '') + (justDone.has(r + ':' + j) ? ' flash' : '');
-      out.push(`<path class="${cls}" d="${sector(r0, r1, j / n, (j + 1) / n)}" fill="${fill}"${fake ? ' fill-opacity=".55" stroke-dasharray="4 3"' : ''} data-r="${r}" data-j="${j}"/>`);
-      if (!done && p > 0 && r < 7) { // gold arc: how sure the leader is to stand here
+      const [pw, pp] = mode === 'pol' ? poleBest(r, j) : [null, 0], faded = mode === 'pol' && !pp && !onPath(r, j);
+      out.push(`<path class="${cls}" d="${sector(r0, r1, j / n, (j + 1) / n)}" fill="${fill}"${fake ? ' fill-opacity=".55" stroke-dasharray="4 3"' : ''}${faded ? ' opacity=".28"' : ''} data-r="${r}" data-j="${j}"/>`);
+      if (mode === 'fav' && !done && p > 0 && r < 7) { // gold arc: how sure the leader is to stand here
         const f0 = (j + (1 - p) / 2) / n, f1 = (j + 1 - (1 - p) / 2) / n, rr = r0 + 5, [ax, ay] = pt(rr, ang(f0)), [bx, by] = pt(rr, ang(f1));
         out.push(`<path d="M${ax.toFixed(1)},${ay.toFixed(1)}A${rr},${rr} 0 ${f1 - f0 > .5 ? 1 : 0} 1 ${bx.toFixed(1)},${by.toFixed(1)}" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" opacity="${(.35 + p * .65).toFixed(2)}" pointer-events="none"/>`);
       }
       const mid = (j + .5) / n, rm = (r0 + r1) / 2;
-      let label = null;
-      if (r === 7) label = who == null ? '' : (done ? surname(who) : surname(who) + ' ' + pct(p));
+      let label = null, pol = false;
+      if (mode === 'res') label = done && (r >= 4) ? surname(who) : null;
+      else if (mode === 'pol' && pp && !onPath(r, j)) { label = done ? (r >= 4 ? surname(pw) : null) : (r >= 4 ? surname(pw) + ' ' : '') + pct(pp); pol = !done; }
+      else if (mode === 'pol' && !onPath(r, j)) label = null;
+      else if (r === 7) label = who == null ? '' : (done ? surname(who) : surname(who) + ' ' + pct(p));
       else if (r >= 4 && who != null) label = done ? surname(who) : surname(who) + ' ' + pct(p);
       else if (onPath(r, j) && !done) label = pct(reachP(sel, r));
       if (label) {
-        if (onPath(r, j) && r >= 1 && r < 7 && !done) label = (r >= 4 ? surname(sel) + ' ' : '') + pct(reachP(sel, r));
+        if (mode !== 'res' && onPath(r, j) && r >= 1 && r < 7 && !done) label = (r >= 4 ? surname(sel) + ' ' : '') + pct(reachP(sel, r));
         const fs = r === 7 ? 19 : r >= 4 ? 13 : 10;
         if (r === 7) out.push(`<text class="lbl" text-anchor="middle" dy="6" font-size="${fs}">${esc(label)}</text>`);
         else {
           let deg = mid * 360; const flip = deg > 90 && deg < 270; const rot = flip ? deg + 180 : deg;
           const [x, y] = pt(rm, ang(mid));
-          out.push(`<text class="lbl${done ? '' : ' dim'}" text-anchor="middle" dy="4" font-size="${fs}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">${esc(label)}</text>`);
+          out.push(`<text class="lbl${pol ? ' pol' : done ? '' : ' dim'}" text-anchor="middle" dy="4" font-size="${fs}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})">${esc(label)}</text>`);
         }
       }
     });
@@ -278,13 +295,14 @@ function drawBoard() {
   for (let i = 0; i < 128; i++) {
     const [r0, r1] = RAD[0], f0 = i / 128, f1 = (i + 1) / 128, P = D.players[i];
     const lost = isOut(i);
-    out.push(`<path class="seg${sel === i ? ' path' : ''}" d="${sector(r0, r1, f0, f1)}" fill="${i % 2 ? '#e8dcbf' : '#111211'}" data-r="0" data-j="${i}"/>`);
+    out.push(`<path class="seg${sel === i ? ' path' : ''}" d="${sector(r0, r1, f0, f1)}" fill="${i % 2 ? '#e8dcbf' : '#111211'}"${mode === 'pol' && P.country !== POL && sel !== i ? ' opacity=".28"' : ''} data-r="0" data-j="${i}"/>`);
     if (mt[i] && mt[i].p > 0) out.push(`<path d="${sector(RAD[0][0], 518, i / 128, (i + 1) / 128)}" fill="#3d8ee8" fill-opacity="${(.12 + .63 * Math.sqrt(mt[i].p / mx)).toFixed(2)}" pointer-events="none"/>`);
     const mid = (i + .5) / 128, deg = mid * 360 - 90, flip = deg > 90 && deg < 270;
     const [x, y] = pt(r0 + 8, ang(mid));
-    const cls = 'nm' + (i % 2 ? ' ink' : '') + (lost ? ' out' : '') + (P.country === POL ? ' pl' : '') + (sel === i ? ' on' : '');
+    const cls = 'nm' + (i % 2 ? ' ink' : '') + (lost ? ' out' : '') + (P.country === POL ? ' pl' : '') + (sel === i ? ' on' : '') + (mode === 'pol' && P.country !== POL && sel !== i ? ' fade' : '');
     out.push(`<text class="${cls}" font-size="12.5" dy="4" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(flip ? deg + 180 : deg).toFixed(1)})" text-anchor="${flip ? 'end' : 'start'}">${P.seed ? `<tspan class="sd">${P.seed} </tspan>` : ''}${esc(short(i))}</text>`);
   }
+  out.push(`<g id="hl" pointer-events="none">${hlSvg()}</g>`);
   svg.innerHTML = out.join('');
   justDone.clear();
 }
@@ -345,7 +363,7 @@ function playerCard(x) {
       const pin = reachP(x, r); if (pin < .001) break;
       const idx = off(r) + (x >> (r + 1)), all = sorted(occ[r][(x >> r) ^ 1]).filter(([, q]) => q > 0), k = r === nx.r ? 5 : 3;
       const rows = list => list.map(([y, q]) => `<span>${btn(y)}</span><span class="n">${pct(q)}</span><span class="n">${pct(matchP(x, y, RN[r]))}</span>`).join('');
-      html += `<p class="wr"><b>${RL[RN[r]]}</b><span class="meta">${esc(whenOf(idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</span></p>` + rows(all.slice(0, k)) +
+      html += `<p class="wr" data-hr="${r}" title="Najedź, żeby zobaczyć na tarczy, skąd przyjdzie rywal"><b>${RL[RN[r]]}</b><span class="meta">${esc(whenOf(idx))}${pin < 1 ? ' · jeśli dojdzie (' + pct(pin) + ')' : ''}</span></p>` + rows(all.slice(0, k)) +
         (all.length > k ? `<details class="more"><summary>pozostali możliwi rywale: ${all.length - k}</summary><div class="opp">${rows(all.slice(k))}</div></details>` : '');
     }
     html += '</div>';
@@ -498,7 +516,7 @@ function stamp() {
   $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
   document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
 }
-function select(x) { sel = x; focus = null; if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
+function select(x) { sel = x; focus = null; hlr = null; if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
   if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-sel]'); if (s) { select(+s.dataset.sel); return; }
@@ -516,13 +534,18 @@ $('wi').addEventListener('click', () => { wi = !wi; $('wi').setAttribute('aria-p
 $('q').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(); const i = D.players.findIndex(p => p.name.toLowerCase() === v || p.name.toLowerCase().includes(v)); if (i >= 0) { select(i); e.target.value = ''; } });
 const tip = $('tip');
 $('board').addEventListener('pointermove', e => {
-  const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; return; }
+  const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; hl(null); return; }
   const r = +g.dataset.r, j = +g.dataset.j;
+  hl(sel != null && r >= 1 && onPath(r, j) ? r - 1 : null);
   const list = r === 0 ? [[j, 1]] : sorted(occ[r][j]).slice(0, 3);
   tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` + (sel != null && meet(sel, j) && meet(sel, j).p >= .005 ? `<span class="meta">spotkanie z ${esc(surname(sel))} ${IN[RN[meet(sel, j).r]]}: ${pct(meet(sel, j).p)}</span>` : '') : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
   tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
-$('board').addEventListener('pointerleave', () => tip.hidden = true);
+$('board').addEventListener('pointerleave', () => { tip.hidden = true; hl(null); });
+$('card').addEventListener('pointerover', e => { const h = e.target.closest('[data-hr]'); hl(h ? +h.dataset.hr : null); });
+$('card').addEventListener('pointerleave', () => hl(null));
+$('mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode;
+  for (const x of $('mode').children) x.setAttribute('aria-pressed', String(x === b)); drawBoard(); });
 
 // ---- data: data.json from GitHub, plus results this page reads from Wikipedia itself every minute ----
 let base = null, wk = null, rev = null, wkWhen = null;
