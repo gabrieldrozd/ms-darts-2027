@@ -660,7 +660,7 @@ setInterval(() => { const el = $('lage'); if (el && live?.t) { const s = Math.ma
 const LIVE_URL = 'https://ms-darts-live.drozdgabriel.workers.dev/live'; // our Worker only; never taken from the address (a foreign source could inject markup)
 let live = null, liveErr = null;
 const nameKey = n => WikiDarts.key(n).split(/\s+/).sort().join(' '); // API writes some names surname first (Borbély András)
-const last = n => WikiDarts.key(n || '').split(/\s+/).pop(); // first names differ between sources (Robert / Rob Owen), surnames do not
+const last = n => WikiDarts.key(n || '').split(/\s+/).filter(t => !/^\p{L}\.?$/u.test(t)).pop(); // first names differ between sources (Robert / Rob Owen) or come as an initial (Kist C.), surnames do not
 function apiMatch(data, home, away) { // the API's two players in our draw: a, b = their numbers, idx = their match (-1 if none)
   const ids = new Map(data.players.map((P, x) => [nameKey(P.name), x])), pair = [last(home), last(away)].sort().join();
   let a = ids.get(nameKey(home || '')), b = ids.get(nameKey(away || ''));
@@ -808,8 +808,8 @@ function stats() {
     `<div class="srow"><span class="big">${num(v.a)}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
   $('splayer').innerHTML = '<h2>Średnia w turnieju<small>średnia ze wszystkich meczów gracza na tych MŚ</small></h2>' + (![...per.values()].some(e => e.n > 1) ? '<p class="meta">Na razie każdy zagrał najwyżej jeden mecz, więc ta lista jest taka sama jak najwyższe średnie. Rozjedzie się po pierwszych meczach 1/32.</p>' : '') + [...per].filter(() => [...per.values()].some(e => e.n > 1)).sort((a, b) => b[1].s / b[1].n - a[1].s / a[1].n).slice(0, 10).map(([x, e]) =>
     `<div class="srow"><span class="big">${num(e.s / e.n)}</span><span>${btn(x)}</span><span class="meta">${e.n} ${e.n === 1 ? 'mecz' : e.n < 5 ? 'mecze' : 'meczów'}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
-  const meczy = n => n + ' ' + (n === 1 ? 'mecz' : n < 5 ? 'mecze' : 'meczów');
-  const cover = `<p class="meta">Liczone z ${meczy(sm.length)} z ${ms.length} rozegranych; statystyki z DataSportsAPI.</p>`;
+  const meczy = n => n + ' ' + (n === 1 ? 'mecz' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'mecze' : 'meczów');
+  const cover = `<p class="meta">Liczone z ${sm.length} ${sm.length === 1 ? 'meczu' : 'meczów'} z ${ms.length} rozegranych; statystyki z DataSportsAPI.</p>`;
   $('s180').innerHTML = '<h2>Najwięcej 180<small>suma maksów gracza w turnieju</small></h2>' + cover + [...t180].filter(([, e]) => e.n).sort((p, q) => q[1].n - p[1].n || p[1].m - q[1].m).slice(0, 10).map(([x, e]) =>
     `<div class="srow"><span class="big">${e.n}</span><span>${btn(x)}</span><span class="meta">${meczy(e.m)}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
   $('sco').innerHTML = '<h2>Najwyższe checkouty<small>najwyższe zamknięcie lega gracza w jednym meczu</small></h2>' + cover + cos.sort((p, q) => q.c - p.c).slice(0, 10).map(v =>
