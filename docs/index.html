@@ -101,7 +101,7 @@ footer a{color:var(--cream)}
 .tip b{font:700 15px var(--disp);display:block}
 @media(max-width:700px){.poles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px}.pole{flex:0 0 82%;scroll-snap-align:start}.derby{flex:0 0 100%;order:9;display:none}.zoom{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.zoom button{min-width:38px;padding:0 6px}.tools{flex-wrap:wrap}}
 .views{display:flex;gap:4px 18px;max-width:1500px;margin:14px auto 0;padding:0 clamp(14px,3vw,36px);overflow-x:auto;border-bottom:1px solid var(--line)}
-.views button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 2px;min-height:44px;font:700 20px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.views button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 2px;min-height:44px;font:700 20px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .views button[aria-pressed=true]{color:var(--cream);border-bottom-color:var(--red)}
 .view[hidden]{display:none}
 .wyn{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
@@ -133,6 +133,11 @@ footer a{color:var(--cream)}
 .gchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}
 .gchip b{font:700 18px var(--disp)}.gchip .pc{font:800 19px var(--disp);color:var(--gold)}.gchip small{grid-column:1/-1;color:var(--muted);font-size:13px}.gchip.out{opacity:.45}.gchip.pl b{color:var(--pl)}
 .hchart{width:100%;height:auto;display:block}.hchart text{font:600 12px var(--disp);fill:var(--muted)}.hchart .v{fill:var(--gold);font-size:14px}
+.term{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.tday{margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.tday h2{font:800 28px/1 var(--disp);text-transform:uppercase;margin:0}
+.tday .chip.plc{border-color:var(--pl);color:var(--pl)}
+.tsess{color:var(--muted);font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 0}
+.tnext{display:grid;gap:6px;margin-top:8px}.tnext div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -144,7 +149,7 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button></nav>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button></nav>
 <div class="view" id="v-tarcza">
 <main class="stage">
   <div>
@@ -176,6 +181,7 @@ footer a{color:var(--cream)}
   <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
 </section>
 <section class="view gp" id="v-gracze" hidden></section>
+<section class="view term" id="v-terminarz" hidden></section>
 <footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
 <div class="tip" id="tip" hidden></div>
 <script src="wiki.js"></script>
@@ -481,17 +487,18 @@ function today() {
   }).join('');
 }
 function race() {
-  const top = sorted(occ[7][0]).slice(0, 10), hist = D.history || [];
+  const top = sorted(occ[7][0]).slice(0, 10), ids0 = top.slice(0, 5).map(([x]) => x);
+  const hist = titleHistory().map(pt => ({top: Object.fromEntries(ids0.map(x => [x, pt.c.get(x) || 0]))})); // replayed day by day in the browser
   let chart = '';
   if (hist.length > 1) {
-    const ids = top.slice(0, 5).map(([x]) => x), W = 320, H = 120, cols = ['#f4c542', '#13a35a', '#e5484d', '#6cb6ff', '#efe4c8'];
+    const ids = ids0, W = 320, H = 120, cols = ['#f4c542', '#13a35a', '#e5484d', '#6cb6ff', '#efe4c8'];
     const mx = Math.max(.05, ...hist.flatMap(h => ids.map(x => h.top[x] || 0)));
     const X = i => 6 + i * (W - 12) / (hist.length - 1), Y = p => H - 6 - p / mx * (H - 12);
     chart = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin:6px 0 10px" role="img" aria-label="Szanse na tytuł w czasie">` +
       ids.map((x, c) => `<polyline fill="none" stroke="${cols[c]}" stroke-width="2.5" points="${hist.map((h, i) => X(i).toFixed(1) + ',' + Y(h.top[x] || 0).toFixed(1)).join(' ')}"/>`).join('') + '</svg>' +
       `<p class="legend">${ids.map((x, c) => `<span><i style="background:${cols[c]}"></i>${esc(surname(x))}</span>`).join('')}</p>`;
   }
-  $('race').innerHTML = `<h2>Wyścig o tytuł<small>${Object.keys(forced).length ? 'scenariusz „co jeśli”' : hist.length > 1 ? 'szanse po każdej zmianie wyników' : 'wykres zacznie się rysować po kolejnych wynikach'}</small></h2>${chart}<div class="race">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
+  $('race').innerHTML = `<h2>Wyścig o tytuł<small>${Object.keys(forced).length ? 'scenariusz „co jeśli”' : hist.length > 1 ? 'szanse po każdym dniu gry, od startu' : 'wykres zacznie się rysować po pierwszym dniu gry'}</small></h2>${chart}<div class="race">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
 }
 function upsets() {
   const ups = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.pre != null).map(({m, idx}) => ({m, idx, p: m.w === 0 ? m.pre : 1 - m.pre}));
@@ -515,7 +522,30 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); wiBar(); stamp(); }
+
+// ---- schedule: every day with its sessions; days still without pairings come as round dates ----
+function schedule() {
+  const tk = todayKey(), byDay = new Map();
+  D.matches.forEach((m, idx) => { if (m.day) { const k = dayOf(m.day).getTime(); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(idx); } });
+  const days = [...byDay.keys()].sort((a, b) => a - b), past = days.filter(k => k < tk), coming = days.filter(k => k >= tk);
+  const day = k => {
+    const list = byDay.get(k).sort((a, b) => (D.matches[a].gmt + String(D.matches[a].order).padStart(2, '0')).localeCompare(D.matches[b].gmt + String(D.matches[b].order).padStart(2, '0')));
+    const poles = [...new Set(list.flatMap(idx => D.matches[idx].p.filter(x => x != null && D.players[x].country === POL)))];
+    const sess = [...new Set(list.map(idx => D.matches[idx].gmt))];
+    return `<div class="tday"><h2>${dayLabel(new Date(k))}</h2>${poles.map(x => `<span class="chip plc">gra ${esc(surname(x))}</span>`).join('')}</div>` +
+      sess.map(g => `<p class="tsess">sesja od ${plTime(g)}</p><div class="rlist">${list.filter(idx => D.matches[idx].gmt === g).map(resRow).join('')}</div>`).join('');
+  };
+  // rounds with days but no known pairings yet
+  const later = RN.filter(R => (D.rounds[R] || {}).days?.length && !D.matches.some(m => m.r === R && m.day)).map(R => {
+    const ds = D.rounds[R].days.map(dayOf), span = ds.length > 1 ? dm(ds[0]) + '–' + dm(ds[ds.length - 1]) : dayLabel(ds[0]);
+    const pl = D.players.map((_, x) => x).filter(x => D.players[x].country === POL && reachP(x, RN.indexOf(R)) > 0).sort((a, b) => reachP(b, RN.indexOf(R)) - reachP(a, RN.indexOf(R)));
+    return `<div><b>${RL[R]}</b> · ${span}${pl.length ? ' · ' + pl.map(x => `${esc(surname(x))} ${pct(reachP(x, RN.indexOf(R)))}`).join(', ') + ' szansy, że zagra' : ''}</div>`;
+  });
+  $('v-terminarz').innerHTML = `<p class="meta">Godziny to początek sesji po polsku; w sesji mecze idą po kolei. Polacy są wyróżnieni na czerwono.</p>` +
+    (past.length ? `<details><summary class="meta" style="cursor:pointer;margin-top:10px">wcześniejsze dni: ${past.length}</summary>${past.map(day).join('')}</details>` : '') +
+    coming.map(day).join('') + (later.length ? `<div class="tday"><h2>Kolejne rundy</h2></div><p class="meta">Pary i godziny meczów pojawią się, gdy wyjdą z wcześniejszych rund.</p><div class="tnext">${later.join('')}</div>` : '');
+}
 
 // ---- players: everyone, or one player's page ----
 function players() {
@@ -605,12 +635,13 @@ function resRow(idx) { // one match as a card: when, players with averages, legs
 // ---- views ----
 function show(v) {
   for (const b of $('views').children) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+  const on = $('views').querySelector(`[data-view="${v}"]`); $('views').scrollLeft = on.offsetLeft - ($('views').clientWidth - on.offsetWidth) / 2; // active tab in sight on phones
   for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== 'v-' + v;
   history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : v === 'gracze' && sel != null ? '#gracz-' + sel : '#' + v);
 }
 $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 $('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (['#wyniki', '#statystyki', '#gracze'].includes(location.hash)) show(location.hash.slice(1));
+if (['#wyniki', '#statystyki', '#gracze', '#terminarz'].includes(location.hash)) show(location.hash.slice(1));
 { const g = location.hash.match(/^#gracz-(\d+)$/); if (g && +g[1] < 128) { sel = +g[1]; show('gracze'); } }
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
