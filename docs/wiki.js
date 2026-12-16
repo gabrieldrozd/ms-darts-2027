@@ -94,7 +94,7 @@ const WikiDarts = (() => {
   // chance to win n first when a and b are already won (n won by either side = decided)
   const fromState = (n, a, b, p) => { if (a >= n) return 1; if (b >= n) return 0; let s = 0; for (let j = 0; j < n - b; j++) s += binom(n - a - 1 + j, j) * p ** (n - a) * (1 - p) ** j; return s; };
   // chance that form fa beats fb from the score in play: sets [a, b] and legs in the current set [c, d]
-  // shortcut: the leg in progress counts as 50:50 for its thrower's edge is not modelled, as in matchP (no throw advantage)
+  // shortcut: the leg in progress counts like any other leg (from the forms); points left and who throws are not used, as in matchP
   const liveP = (fa, fb, r, M, [a, b], [c, d]) => {
     const leg = 1 / (1 + Math.exp(-M.k * (fa - fb))), set = firstTo(M.legs, leg), S = M.sets[r];
     const now = fromState(M.legs, c, d, leg);

@@ -5,7 +5,7 @@ const TTL = 55_000;
 let last = { t: 0, body: null };
 
 const slim = fx => ({
-  id: fx.id, home: fx.home?.name, away: fx.away?.name, start: fx.startTime, status: fx.status?.description,
+  home: fx.home?.name, away: fx.away?.name,
   sets: [fx.homeScore?.current ?? 0, fx.awayScore?.current ?? 0],
   legs: [fx.homeScore?.periods || {}, fx.awayScore?.periods || {}], // legs won in each set: {period1: 3, period2: 1, ...}
   point: [fx.homeScore?.point ?? null, fx.awayScore?.point ?? null], // points still needed in the current leg
