@@ -548,8 +548,13 @@ async function loadLive() {
 }
 function livev() {
   const el = $('v-zywo'), ids = new Map(D.players.map((P, x) => [nameKey(P.name), x]));
+  const last = n => WikiDarts.key(n || '').split(/\s+/).pop(); // first names differ between sources (Robert / Rob Owen), surnames do not
   const rows = (live?.matches || []).map(lm => {
-    const a = ids.get(nameKey(lm.home || '')), b = ids.get(nameKey(lm.away || ''));
+    let a = ids.get(nameKey(lm.home || '')), b = ids.get(nameKey(lm.away || ''));
+    if (a == null || b == null) { // fall back to the open match whose two surnames are the API's two surnames
+      const m = D.matches.find(m => m.w == null && m.p[0] != null && m.p[1] != null && m.p.map(x => last(D.players[x].name)).sort().join() === [last(lm.home), last(lm.away)].sort().join());
+      if (m) [a, b] = last(D.players[m.p[0]].name) === last(lm.home) ? m.p : [m.p[1], m.p[0]];
+    }
     const idx = D.matches.findIndex(m => a != null && b != null && m.p.includes(a) && m.p.includes(b));
     return {lm, a, b, idx};
   });
