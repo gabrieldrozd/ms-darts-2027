@@ -119,6 +119,13 @@ footer a{color:var(--cream)}
 .res .pre{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .res .pre .pb{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}.res .pre .pb i{background:var(--green)}.res .pre .pb i+i{background:var(--red)}
 @media(max-width:520px){.res{grid-template-columns:minmax(0,1fr) auto}.res .sets{grid-column:1/-1;grid-row:3}}
+.stats{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font:800 34px/1.05 var(--disp);color:var(--gold)}.tile span{color:var(--muted);font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:18px}
+.srow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 10px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
+.srow .big{font:800 22px var(--disp);color:var(--gold)}.srow .meta{grid-column:2}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -130,7 +137,7 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button></nav>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button></nav>
 <div class="view" id="v-tarcza">
 <main class="stage">
   <div>
@@ -156,6 +163,10 @@ footer a{color:var(--cream)}
   <div class="tools"><div class="zoom" id="wr" role="group" aria-label="Runda"></div></div>
   <p class="meta" id="wsum"></p>
   <div class="rlist" id="wlist"></div>
+</section>
+<section class="view stats" id="v-statystyki" hidden>
+  <div class="tiles" id="stiles"></div>
+  <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
 </section>
 <footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
 <div class="tip" id="tip" hidden></div>
@@ -471,7 +482,30 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); wiBar(); stamp(); }
+
+// ---- tournament statistics (Wikipedia; 180s and checkouts come with the API) ----
+const num = v => v.toFixed(2).replace('.', ',');
+function stats() {
+  const ms = D.matches.filter(m => m.w != null);
+  const avgs = ms.flatMap(m => [0, 1].filter(j => m.avg[j]).map(j => ({x: m.p[j], o: m.p[1 - j], a: m.avg[j], m, j})));
+  const ups = ms.filter(m => m.pre != null).map(m => ({m, p: m.w === 0 ? m.pre : 1 - m.pre})).filter(u => u.p < .5).sort((a, b) => a.p - b.p);
+  const last = ms.filter(m => Math.min(...m.score) === D.model.sets[m.r] - 1).sort((a, b) => (b.day ? dayOf(b.day) : 0) - (a.day ? dayOf(a.day) : 0));
+  const per = new Map(); avgs.forEach(v => { const e = per.get(v.x) || {s: 0, n: 0}; e.s += v.a; e.n++; per.set(v.x, e); });
+  const mean = avgs.length ? avgs.reduce((s, v) => s + v.a, 0) / avgs.length : 0;
+  const tiles = [[ms.length, 'rozegrane mecze'], [mean ? num(mean) : '–', 'średnia wszystkich meczów'], [avgs.filter(v => v.a >= 100).length, 'średnie 100 i więcej'],
+    [ups.length, 'niespodzianki'], [last.length, 'mecze do ostatniego seta'], [ms.filter(m => Math.min(...m.score) === 0).length, 'mecze bez straty seta']];
+  $('stiles').innerHTML = tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+  const res = m => `${RL[m.r]} · ${m.score[0]}:${m.score[1]}`;
+  $('savg').innerHTML = '<h2>Najwyższe średnie<small>średnia trzech lotek w jednym meczu</small></h2>' + avgs.sort((a, b) => b.a - a.a).slice(0, 10).map(v =>
+    `<div class="srow"><span class="big">${num(v.a)}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
+  $('splayer').innerHTML = '<h2>Średnia w turnieju<small>średnia ze wszystkich meczów gracza na tych MŚ</small></h2>' + (![...per.values()].some(e => e.n > 1) ? '<p class="meta">Na razie każdy zagrał najwyżej jeden mecz, więc ta lista jest taka sama jak najwyższe średnie. Rozjedzie się po pierwszych meczach 1/32.</p>' : '') + [...per].filter(() => [...per.values()].some(e => e.n > 1)).sort((a, b) => b[1].s / b[1].n - a[1].s / a[1].n).slice(0, 10).map(([x, e]) =>
+    `<div class="srow"><span class="big">${num(e.s / e.n)}</span><span>${btn(x)}</span><span class="meta">${e.n} ${e.n === 1 ? 'mecz' : e.n < 5 ? 'mecze' : 'meczów'}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
+  $('slast').innerHTML = '<h2>Do ostatniego seta<small>mecze, w których przegrany był o jednego seta od wygranej</small></h2>' + (last.length ? last.slice(0, 10).map(m => { const w = m.p[m.w], l = m.p[1 - m.w];
+    return `<div class="srow"><span class="big">${m.score[m.w]}:${m.score[1 - m.w]}</span><span>${btn(w)} <span class="meta">pokonał</span> ${btn(l)}</span><span class="meta">${RL[m.r]}${m.sets && m.sets.length ? ' · sety ' + m.sets.map(([a, b]) => m.w === 0 ? a + ':' + b : b + ':' + a).join(' ') : ''}</span></div>`; }).join('') : '<p class="meta">Jeszcze nie było takiego meczu.</p>');
+  $('sups').innerHTML = '<h2>Niespodzianki<small>wszystkie wygrane gracza, który przed meczem miał mniej niż 50%</small></h2>' + (ups.length ? ups.map(({m, p}) =>
+    `<div class="srow"><span class="big">${pct(p)}</span><span>${btn(m.p[m.w])} <span class="meta">pokonał</span> ${btn(m.p[1 - m.w])}</span><span class="meta">${res(m)} · szansa zwycięzcy przed meczem</span></div>`).join('') : '<p class="meta">Na razie bez niespodzianek.</p>');
+}
 
 // ---- results of a round ----
 let wround = null; // chosen round index; null = the first round with matches still to play
@@ -508,7 +542,7 @@ function show(v) {
 }
 $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 $('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (location.hash === '#wyniki') show('wyniki');
+if (['#wyniki', '#statystyki'].includes(location.hash)) show(location.hash.slice(1));
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
   const f = t => new Date(t).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
