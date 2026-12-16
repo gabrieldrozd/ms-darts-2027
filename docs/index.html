@@ -149,6 +149,11 @@ footer a{color:var(--cream)}
 .lsb .thr{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #13804a44}
 .lchance{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}.lchance .pb{flex:1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:#ffffff10}.lchance .pb i{background:var(--green)}.lchance .pb i+i{background:var(--red)}
 .views .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:3px;animation:pulse 2s infinite}
+.kraje{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.kcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kcard.pl{border-color:var(--pl)}
+.kcard h3{margin:0;font:800 22px var(--disp);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}.kcard h3 b{color:var(--gold)}
+.kcard .meta{display:block;margin-bottom:6px}.kcard .kn{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}.kcard .kn .out{opacity:.45;text-decoration:line-through}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -160,7 +165,7 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button><button data-view="zywo" aria-pressed="false">Na żywo</button></nav>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button><button data-view="zywo" aria-pressed="false">Na żywo</button><button data-view="kraje" aria-pressed="false">Kraje</button></nav>
 <div class="view" id="v-tarcza">
 <main class="stage">
   <div>
@@ -194,6 +199,7 @@ footer a{color:var(--cream)}
 <section class="view gp" id="v-gracze" hidden></section>
 <section class="view term" id="v-terminarz" hidden></section>
 <section class="view live-v" id="v-zywo" hidden></section>
+<section class="view kraje" id="v-kraje" hidden></section>
 <footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
 <div class="tip" id="tip" hidden></div>
 <script src="wiki.js"></script>
@@ -534,7 +540,22 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); livev(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); livev(); countries(); wiBar(); stamp(); }
+
+// ---- countries: how many players of each country are still in ----
+const CTRY = {ENG: 'Anglia', NED: 'Holandia', GER: 'Niemcy', SCO: 'Szkocja', AUS: 'Australia', SWE: 'Szwecja', WAL: 'Walia', IRL: 'Irlandia', USA: 'USA', POL: 'Polska',
+  CZE: 'Czechy', BEL: 'Belgia', JPN: 'Japonia', CAN: 'Kanada', NIR: 'Irlandia Północna', HKG: 'Hongkong', AUT: 'Austria', NOR: 'Norwegia', MAC: 'Makau', TUR: 'Turcja',
+  CHN: 'Chiny', LTU: 'Litwa', ARG: 'Argentyna', ESP: 'Hiszpania', KEN: 'Kenia', PHI: 'Filipiny', PHL: 'Filipiny', HUN: 'Węgry', LVA: 'Łotwa', RSA: 'RPA', NZL: 'Nowa Zelandia', POR: 'Portugalia', IND: 'Indie'};
+function countries() {
+  const by = new Map();
+  D.players.forEach((P, x) => { const c = CTRY[P.country] || P.country; if (!by.has(c)) by.set(c, []); by.get(c).push(x); }); // PHI and PHL are the same country on Wikipedia
+  const rows = [...by].map(([c, xs]) => ({c, xs: xs.sort((a, b) => isOut(a) - isOut(b) || reachP(b, 7) - reachP(a, 7)), live: xs.filter(x => !isOut(x)).length}))
+    .sort((a, b) => b.live - a.live || b.xs.length - a.xs.length || a.c.localeCompare(b.c, 'pl'));
+  const alive = rows.filter(r => r.live).length;
+  $('v-kraje').innerHTML = `<p class="meta">${rows.length} ${rows.length % 10 >= 2 && rows.length % 10 <= 4 && (rows.length % 100 < 12 || rows.length % 100 > 14) ? 'kraje' : 'krajów'} na starcie, w grze jeszcze ${alive}. Kraje od największej liczby graczy, którzy jeszcze grają.</p><div class="kgrid">` +
+    rows.map(r => `<div class="kcard${r.c === 'Polska' ? ' pl' : ''}"><h3>${esc(r.c)} <b>${r.live}/${r.xs.length}</b></h3><span class="meta">gra jeszcze ${r.live} z ${r.xs.length}</span>` +
+      `<div class="kn">${r.xs.map(x => `<span class="${isOut(x) ? 'out' : ''}">${btn(x)}</span>`).join('')}</div></div>`).join('') + '</div>';
+}
 
 // ---- live: scores in play from DataSportsAPI, through our Cloudflare Worker (the key stays there) ----
 const LIVE_URL = 'https://ms-darts-live.drozdgabriel.workers.dev/live'; // our Worker only; never taken from the address (a foreign source could inject markup)
@@ -702,7 +723,7 @@ function show(v) {
 }
 $('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
 $('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (['#wyniki', '#statystyki', '#gracze', '#terminarz', '#zywo'].includes(location.hash)) show(location.hash.slice(1));
+if (['#wyniki', '#statystyki', '#gracze', '#terminarz', '#zywo', '#kraje'].includes(location.hash)) show(location.hash.slice(1));
 { const g = location.hash.match(/^#gracz-(\d+)$/); if (g && +g[1] < 128) { sel = +g[1]; show('gracze'); } }
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
