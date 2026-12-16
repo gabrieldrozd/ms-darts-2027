@@ -8,7 +8,7 @@ const store = new Map(), writes = [];
 const env = { DATASPORTSAPI_KEY: key, LIVE: { get: async k => store.get(k) ?? null, put: async (k, v) => { writes.push(k); store.set(k, v); } } };
 const t0 = Date.now();
 await refresh(env, t0);
-await refresh(env, t0 + 1000); // a second later the score is usually the same: no second write
+await refresh(env, t0 + 60e3); // every run writes, so t is the time of the last check
 const r = await worker.fetch(new Request('https://x/live'), env);
 console.log(r.status, 'writes:', writes.length, (await r.text()).slice(0, 900));
 console.log('other path:', (await worker.fetch(new Request('https://x/other'), env)).status);

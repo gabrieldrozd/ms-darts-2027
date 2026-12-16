@@ -601,7 +601,7 @@ function livev() {
   const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : null;
   const apiErr = live?.error ? 'ostatnie pytanie do API nie powiodło się (' + esc(live.error) + ')' : '';
   let html = `<p class="meta lupd">${when ? `Wynik z API sprawdzony o <b>${when}</b> (<span id="lage"></span>)` : 'Brak danych z API'}${liveErr ? ' · ' + esc(liveErr) : ''}${apiErr ? ' · ' + apiErr : ''}. ` +
-    `Funkcja pyta API co minutę od 12:00 do 2:59, najwyżej 5 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
+    `Funkcja pyta API co minutę od 12:00 do 2:59: o wyniki i o statystyki najwyżej 4 meczów naraz, czyli najwyżej 5 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
   if (!LIVE_URL) html += '<p>Połączenie z wynikami na żywo jeszcze nie działa.</p>';
   else if (!rows.length) {
     const tk = Date.now(), next = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w == null && m.day && m.p[0] != null && m.p[1] != null)

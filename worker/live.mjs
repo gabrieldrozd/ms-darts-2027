@@ -1,10 +1,10 @@
 // Live darts scores and match statistics for the page. The DataSportsAPI key stays here (a Worker secret).
 // Only the scheduled run asks the API, once a minute (crons in wrangler.toml): one live-score call plus one statistics call per
-// live World Championship match, at most MAX_MATCHES, so at most 5 calls a minute against the plan's limit of 20, whatever
-// the number of viewers. Viewers read the last result from KV.
+// live World Championship match for at most MAX_MATCHES of them, so at most 5 calls a minute against the plan's limit of 20,
+// whatever the number of viewers. Viewers read the last result from KV; every run writes it, so `t` is the time of the last check
+// (the crons give 900 runs a day, under the free plan's 1000 KV writes a day).
 const LEAGUE = 195852; // PDC World Championship in DataSportsAPI
-const MAX_MATCHES = 4;
-const HEARTBEAT = 15 * 60e3; // rewrite an unchanged result this often, so the page can tell a quiet spell from a stalled one
+const MAX_MATCHES = 4; // matches that get statistics; every live match gets its score
 const API = 'https://api.datasportsapi.com/v2/';
 
 const slim = fx => ({
@@ -33,18 +33,16 @@ export async function refresh(env, now = Date.now()) {
   let body;
   try {
     const live = (await api(env, 'livescores?sport=darts')).data || [];
-    const matches = live.filter(fx => fx.league?.id === LEAGUE).slice(0, MAX_MATCHES).map(slim);
-    for (const m of matches) {
-      try { m.stats = slimStats((await api(env, `fixtures/${m.id}/statistics`)).data); } catch { m.stats = null; }
+    const matches = live.filter(fx => fx.league?.id === LEAGUE).map(slim);
+    for (const [i, m] of matches.entries()) {
+      if (i < MAX_MATCHES) try { m.stats = slimStats((await api(env, `fixtures/${m.id}/statistics`)).data); } catch { m.stats = null; }
       delete m.id;
     }
     body = { t: new Date(now).toISOString(), matches };
   } catch (e) {
     body = { ...(prev || { t: null, matches: [] }), error: String(e.message || e) };
   }
-  // KV allows 1000 writes a day on the free plan: write only on a change or on the heartbeat
-  const same = prev && JSON.stringify(prev.matches) === JSON.stringify(body.matches) && prev.error === body.error;
-  if (!same || now - Date.parse(prev.t || 0) > HEARTBEAT) await env.LIVE.put('live', JSON.stringify(body));
+  await env.LIVE.put('live', JSON.stringify(body));
   return body;
 }
 
