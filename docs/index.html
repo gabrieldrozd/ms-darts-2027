@@ -537,7 +537,7 @@ const justDone = new Set();
 function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); livev(); wiBar(); stamp(); }
 
 // ---- live: scores in play from DataSportsAPI, through our Cloudflare Worker (the key stays there) ----
-const LIVE_URL = ''; // our Worker only, set once it is deployed; never taken from the address (a foreign source could inject markup)
+const LIVE_URL = 'https://ms-darts-live.drozdgabriel.workers.dev/live'; // our Worker only; never taken from the address (a foreign source could inject markup)
 let live = null, liveErr = null;
 const nameKey = n => WikiDarts.key(n).split(/\s+/).sort().join(' '); // API writes some names surname first (Borbély András)
 async function loadLive() {
