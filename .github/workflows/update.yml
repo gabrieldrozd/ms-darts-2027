@@ -1,8 +1,8 @@
 name: update
 on:
   schedule:
-    - cron: "*/10 10-23 * * *"   # UTC; sessions start 12:30 and 19:00 GMT
-    - cron: "*/10 0 * * *"
+    - cron: "3-59/10 10-23 * * *"   # UTC; sessions start 12:30 and 19:00 GMT; off the full hour, when GitHub delays and drops runs
+    - cron: "3-59/10 0 * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -39,12 +39,9 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/configure-pages@v5
-      - if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
-        id: deploy
+      - id: deploy
         uses: actions/deploy-pages@v4

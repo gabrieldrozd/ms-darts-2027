@@ -11,6 +11,7 @@ import model, wiki
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data.json"
+STATUS = ROOT / "docs" / "status.json"  # time of the last successful check; deployed, never committed
 TOP = 16  # players kept in each history snapshot of title chances
 
 
@@ -85,6 +86,7 @@ def with_history(new):
 if __name__ == "__main__":
     src = Path(sys.argv[1]).read_text() if len(sys.argv) > 1 else wiki.fetch(2027)
     data = with_history(build(src))
+    STATUS.write_text(json.dumps({"checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}))
     if data is None:
         print("no change")
     else:
