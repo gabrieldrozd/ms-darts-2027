@@ -537,7 +537,7 @@ const justDone = new Set();
 function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); stats(); players(); schedule(); livev(); wiBar(); stamp(); }
 
 // ---- live: scores in play from DataSportsAPI, through our Cloudflare Worker (the key stays there) ----
-const LIVE_URL = new URLSearchParams(location.search).get('live') || ''; // ?live= overrides for testing; default set once the Worker is deployed
+const LIVE_URL = ''; // our Worker only, set once it is deployed; never taken from the address (a foreign source could inject markup)
 let live = null, liveErr = null;
 const nameKey = n => WikiDarts.key(n).split(/\s+/).sort().join(' '); // API writes some names surname first (Borbély András)
 async function loadLive() {
@@ -564,12 +564,15 @@ function livev() {
       .filter(o => o.t + 6 * 3600e3 > tk).sort((x, y) => x.t - y.t)[0];
     html += `<p>Teraz nie trwa żaden mecz mistrzostw.</p>` + (next ? `<p class="meta">Najbliższy: ${esc(whenOf(next.idx))}</p><div class="rlist">${resRow(next.idx)}</div>` : '');
   } else html += '<div class="lgrid">' + rows.map(({lm, a, b, idx}) => {
-    const m = D.matches[idx], R = m ? m.r : 'R1', [sa, sb] = lm.sets, n = sa + sb + 1;
-    const legNow = [lm.legs[0]['period' + n] ?? 0, lm.legs[1]['period' + n] ?? 0];
-    const past = Array.from({length: n - 1}, (_, i) => `${lm.legs[0]['period' + (i + 1)] ?? 0}:${lm.legs[1]['period' + (i + 1)] ?? 0}`).join(' · ');
+    // every number from outside goes through num0 before it reaches the markup
+    const num0 = v => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0, leg = (j, k) => num0(lm.legs?.[j]?.['period' + k]);
+    const sets = [num0(lm.sets?.[0]), num0(lm.sets?.[1])], pts = [0, 1].map(j => lm.point?.[j] == null ? '' : num0(lm.point[j]));
+    const m = D.matches[idx], R = m ? m.r : 'R1', n = Math.min(sets[0] + sets[1] + 1, 13);
+    const legNow = [leg(0, n), leg(1, n)];
+    const past = Array.from({length: n - 1}, (_, i) => `${leg(0, i + 1)}:${leg(1, i + 1)}`).join(' · ');
     const nm = (x, raw) => x != null ? `<span class="nmx${D.players[x].country === POL ? ' pl' : ''}">${btn(x)}</span>` : `<span class="nmx">${esc(raw)}</span>`;
-    const side = (j, x, raw) => `<span>${lm.serving === (j ? 'away' : 'home') ? '<i class="thr" title="rzuca"></i>' : ''}</span>${nm(x, raw)}<span class="st">${lm.sets[j]}</span><span class="lg">${legNow[j]}</span><span class="pt">${lm.point[j] ?? ''}</span>`;
-    const p = a != null && b != null ? WikiDarts.liveP(D.players[a].form, D.players[b].form, R, D.model, lm.sets, legNow) : null;
+    const side = (j, x, raw) => `<span>${lm.serving === (j ? 'away' : 'home') ? '<i class="thr" title="rzuca"></i>' : ''}</span>${nm(x, raw)}<span class="st">${sets[j]}</span><span class="lg">${legNow[j]}</span><span class="pt">${pts[j]}</span>`;
+    const p = a != null && b != null ? WikiDarts.liveP(D.players[a].form, D.players[b].form, R, D.model, sets, legNow) : null;
     return `<div class="lcard"><div class="rw">${m ? RL[R] + ' · ' + esc(whenOf(idx)) : 'mistrzostwa świata'}${past ? ' · sety ' + past : ''}</div>` +
       `<div class="lsb"><span></span><span></span><span class="hd">sety</span><span class="hd">legi</span><span class="hd">zostało</span>${side(0, a, lm.home)}${side(1, b, lm.away)}</div>` +
       (p != null ? `<div class="lchance"><span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span></div><div class="rw">szansa na wygraną teraz · przed meczem ${pct(matchP(a, b, R))} : ${pct(1 - matchP(a, b, R))}</div>` : '') + '</div>';
