@@ -71,6 +71,7 @@ def build(src):
 
 
 def with_history(new):
+    new = json.loads(json.dumps(new))  # tuples → lists, so it compares equal to the file read back
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     hist = old.get("history", [])
     if not hist or hist[-1]["decided"] != new["decided"]:
