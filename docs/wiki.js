@@ -64,7 +64,27 @@ const WikiDarts = (() => {
       const w = a[2] != null && b[2] != null && a[2] !== b[2] ? (a[2] > b[2] ? 0 : 1) : null;
       matches.push({p: [a[0], b[0]], avg: [a[1], b[1]], score: [a[2], b[2]], w});
     } });
-    return {slots, matches};
+    return {slots, matches, schedule: schedule(wt)};
+  }
+
+  function schedule(wt) { // the ==Schedule== tables: day, session (GMT), order, players, averages, score, legs per set
+    const out = [], sec = wt.slice(wt.indexOf('==Schedule=='), wt.indexOf('==Draw=='));
+    let day = null, session = null, rnd = null, order = 0, m;
+    for (const line of sec.split('\n')) {
+      if ((m = line.match(/\|title=\w+, (\d{1,2} \w+ \d{4})\}\}/))) day = m[1];
+      else if ((m = line.match(/\|\+.*?(\d{2}:\d{2})/))) { session = m[1]; order = 0; }
+      else if ((m = line.match(/^\|\s*'''(\d+)'''\s*\|\|(.*)/))) {
+        let cells = m[2].split('||').map(c => c.trim()), r;
+        if (cells.length && (r = cells[0].match(/^(?:rowspan="\d+"\s*\|\s*)?(\d|QF|SF|F)$/))) { rnd = /^\d$/.test(r[1]) ? 'R' + r[1] : r[1]; cells = cells.slice(1); }
+        if (cells.length < 3) continue;
+        const pl = c => { const a = cleanName(c).match(/(\d{2,3}\.\d{2})\s*$/); return [cleanName(c.replace(/\s*\d{2,3}\.\d{2}\s*$/, '')) || null, a ? parseFloat(a[1]) : null]; };
+        const [[n1, a1], [n2, a2]] = [pl(cells[0]), pl(cells[2])], sc = cells[1].match(/dart score\|(\d+)\|(\d+)/);
+        const sets = [...cells.slice(3).join(' ').matchAll(/dart score\|(\d+)\|(\d+)/g)].map(x => [+x[1], +x[2]]);
+        order++;
+        out.push({no: +m[1], round: rnd, day, gmt: session, order, p: [n1, n2], avg: [a1, a2], score: sc ? [+sc[1], +sc[2]] : null, sets});
+      }
+    }
+    return out;
   }
 
   // chance that form a beats form b in round r (same maths as scripts/model.py)
@@ -93,6 +113,15 @@ const WikiDarts = (() => {
       if (r < 6) D.matches[off(r + 1) + (i >> 1)].p[i & 1] = p[w.w];
       added++;
     }
+    // schedule: day, session and legs per set for every match whose players are known (as scripts/build.py does)
+    const sched = new Map(wk.schedule.filter(e => e.p[0] && e.p[1]).map(e => [e.p.map(key).sort().join('|'), e]));
+    for (const g of D.matches) {
+      if (g.p[0] == null || g.p[1] == null) continue;
+      const e = sched.get(g.p.map(x => key(D.players[x].name)).sort().join('|'));
+      if (e && (g.day !== e.day || g.gmt !== e.gmt || g.order !== e.order || JSON.stringify(g.sets) !== JSON.stringify(e.sets)))
+        Object.assign(g, {no: e.no, day: e.day, gmt: e.gmt, order: e.order, sets: e.sets});
+    }
+    for (const e of wk.schedule) { const r = (D.rounds[e.round] ||= {days: [], sessions: []}); if (e.day && !r.days.includes(e.day)) r.days.push(e.day); }
     if (added) { D.decided += added; D.updated = when; D.live = added; }
     return D;
   }

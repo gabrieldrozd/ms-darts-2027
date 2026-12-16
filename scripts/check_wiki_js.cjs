@@ -10,11 +10,15 @@ const py = JSON.parse(execFileSync('python3', ['scripts/wiki.py', year, file], {
 const js = W.parse(wt);
 assert.deepStrictEqual(js.slots, py.slots.map(s => s.name), 'first-round names');
 py.matches.forEach((m, i) => assert.deepStrictEqual(js.matches[i], {p: m.p, avg: m.avg, score: m.score, w: m.winner}, `match ${i}`));
-console.log(`parser: ${year} same as Python, ${js.matches.filter(m => m.w != null).length} results`);
+assert.deepStrictEqual(js.schedule, py.schedule, 'schedule');
+console.log(`parser: ${year} same as Python, ${js.matches.filter(m => m.w != null).length} results, ${js.schedule.length} scheduled`);
 
 if (data) {
   const base = JSON.parse(fs.readFileSync(data, 'utf8'));
-  assert.strictEqual(W.merge(base, js, 'x').live, undefined, 'nothing new when data.json is current');
+  const same = W.merge(base, js, 'x');
+  assert.strictEqual(same.live, undefined, 'nothing new when data.json is current');
+  assert.deepStrictEqual(same.matches, base.matches, 'schedule fields agree with data.json');
+  assert.deepStrictEqual(same.rounds, base.rounds, 'round days agree with data.json');
   // take one decided first-round match out of data.json, as if GitHub had not seen it yet
   const idx = base.matches.findIndex((m, i) => i < 64 && m.w != null && m.avg.every(Boolean) && base.matches[64 + (i >> 1)].w == null);
   const orig = base.matches[idx], old = structuredClone(base), M = base.model;

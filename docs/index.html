@@ -99,6 +99,25 @@ footer a{color:var(--cream)}
 .tip{position:fixed;z-index:9;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;max-width:260px}
 .tip b{font:700 15px var(--disp);display:block}
 @media(max-width:700px){.poles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px}.pole{flex:0 0 82%;scroll-snap-align:start}.derby{flex:0 0 100%;order:9;display:none}.zoom{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.zoom button{min-width:38px;padding:0 6px}.tools{flex-wrap:wrap}}
+.views{display:flex;gap:4px 18px;max-width:1500px;margin:14px auto 0;padding:0 clamp(14px,3vw,36px);overflow-x:auto;border-bottom:1px solid var(--line)}
+.views button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 2px;min-height:44px;font:700 20px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.views button[aria-pressed=true]{color:var(--cream);border-bottom-color:var(--red)}
+.view[hidden]{display:none}
+.wyn{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.wyn .zoom button{min-width:64px}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:10px;margin-top:10px}
+.res{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center}
+.res.sur{border-color:#f4c54266}
+.res .rw{grid-column:1/-1;color:var(--muted);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.res .rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:16px}
+.res .rp .w{font-weight:700;color:var(--cream)}.res .rp .lo{color:var(--muted)}
+.res .rp .pl .link{color:var(--pl)}
+.res .av{font:600 15px var(--disp);color:var(--muted);text-align:right}.res .av.hi{color:var(--gold)}
+.res .sets{display:flex;gap:3px}.res .sets span{display:grid;font:600 14px/1.45 var(--disp);color:var(--muted);text-align:center;min-width:16px}.res .sets b{color:var(--cream)}.res .sets i{font-style:normal}
+.res .sc{font:800 30px/1 var(--disp);text-align:right;min-width:52px}
+.res .pre{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.res .pre .pb{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}.res .pre .pb i{background:var(--green)}.res .pre .pb i+i{background:var(--red)}
+@media(max-width:520px){.res{grid-template-columns:minmax(0,1fr) auto}.res .sets{grid-column:1/-1;grid-row:3}}
 .derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -110,6 +129,8 @@ footer a{color:var(--cream)}
 </header>
 <section class="poles" id="poles" aria-label="Polacy"></section>
 <p class="derbym" id="derbym"></p>
+<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button></nav>
+<div class="view" id="v-tarcza">
 <main class="stage">
   <div>
     <div class="tools">
@@ -127,6 +148,12 @@ footer a{color:var(--cream)}
   <div class="panel" id="today"></div>
   <div class="panel" id="race"></div>
   <div class="panel" id="upsets"></div>
+</section>
+</div>
+<section class="view wyn" id="v-wyniki" hidden>
+  <div class="tools"><div class="zoom" id="wr" role="group" aria-label="Runda"></div></div>
+  <p class="meta" id="wsum"></p>
+  <div class="rlist" id="wlist"></div>
 </section>
 <footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
 <div class="tip" id="tip" hidden></div>
@@ -426,7 +453,44 @@ function wiBar() {
 
 // ---- render & events ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); wiBar(); stamp(); }
+function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); results(); wiBar(); stamp(); }
+
+// ---- results of a round ----
+let wround = null; // chosen round index; null = the first round with matches still to play
+function results() {
+  const r = wround ?? Math.max(0, RN.findIndex((_, k) => D.matches.slice(off(k), off(k + 1)).some(m => m.w == null)));
+  $('wr').innerHTML = RN.map((R, k) => `<button aria-pressed="${k === r}" data-wr="${k}">${RL[R]}</button>`).join('');
+  const ms = D.matches.slice(off(r), off(r + 1)).map((m, i) => ({m, idx: off(r) + i}));
+  const when = m => m.day ? dayOf(m.day).getTime() + +m.gmt.replace(':', '') * 1000 + m.order : Infinity; // hhmm·1000 ms stays inside the day
+  ms.sort((a, b) => when(a.m) - when(b.m) || a.idx - b.idx);
+  const done = ms.filter(({m}) => m.w != null), ups = done.filter(({m}) => m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5);
+  $('wsum').textContent = `${RL[RN[r]]}: rozegrane ${done.length} z ${ms.length}` + (ups.length ? ` · niespodzianki: ${ups.length}` : '');
+  $('wlist').innerHTML = ms.map(({m, idx}) => {
+    const [a, b] = m.p, up = ups.some(u => u.idx === idx);
+    const who = (x, j) => x == null ? '<span class="lo">jeszcze nie wiadomo</span><span></span>' :
+      `<span class="${m.w == null ? '' : m.w === j ? 'w' : 'lo'}${D.players[x].country === POL ? ' pl' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>` +
+      `<span class="av${m.avg[j] >= 100 ? ' hi' : ''}">${m.avg[j] ? String(m.avg[j]).replace('.', ',') : ''}</span>`;
+    const sets = (m.sets || []).map(([x, y]) => `<span>${x > y ? '<b>' + x + '</b>' : '<i>' + x + '</i>'}${y > x ? '<b>' + y + '</b>' : '<i>' + y + '</i>'}</span>`).join('');
+    const sc = m.w != null ? `${m.score[0]}:${m.score[1]}` : '';
+    let pre = '';
+    if (m.w != null && m.pre != null) { const fav = m.pre >= .5 ? 0 : 1, pf = fav ? 1 - m.pre : m.pre;
+      pre = `przed meczem faworytem był ${esc(surname(m.p[fav]))} (${pct(pf)})` + (up ? ' <span class="chip" style="border-color:var(--gold);color:var(--gold)">niespodzianka</span>' : ''); }
+    else if (m.w == null && a != null && b != null) { const p = matchP(a, b, m.r);
+      pre = `<span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span>`; }
+    return `<div class="res${up ? ' sur' : ''}"><div class="rw">${esc(whenOf(idx)) || 'termin jeszcze nieznany'}</div>` +
+      `<div class="rp">${who(a, 0)}${who(b, 1)}</div><div class="sets">${sets}</div><div class="sc">${sc}</div>` + (pre ? `<div class="pre">${pre}</div>` : '') + '</div>';
+  }).join('');
+}
+
+// ---- views ----
+function show(v) {
+  for (const b of $('views').children) b.setAttribute('aria-pressed', String(b.dataset.view === v));
+  for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== 'v-' + v;
+  history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : '#' + v);
+}
+$('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
+$('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
+if (location.hash === '#wyniki') show('wyniki');
 let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
 function stamp() {
   const f = t => new Date(t).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
@@ -434,7 +498,7 @@ function stamp() {
   $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
   document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
 }
-function select(x) { sel = x; focus = null; render();
+function select(x) { sel = x; focus = null; if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
   if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-sel]'); if (s) { select(+s.dataset.sel); return; }
