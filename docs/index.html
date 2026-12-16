@@ -89,6 +89,10 @@ button{cursor:pointer}
 .match .sc{font:800 22px var(--disp);text-align:right}
 .match .pb{grid-column:2/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}
 .match .pb i{background:var(--green)}.match .pb i+i{background:var(--red)}
+.match[data-m]{cursor:pointer}.match[data-m]:hover{background:#ffffff08}
+.match[data-m] .sc::after{content:'▾';display:inline-block;margin-left:6px;font-size:13px;color:var(--muted);transition:transform .15s}
+.match[aria-expanded="true"] .sc::after{transform:rotate(180deg)}
+.match .mx{grid-column:1/-1;display:grid;gap:6px;padding:6px 0 2px}.match .mx p{margin:0}
 .race{display:grid;gap:6px}
 .race .st{grid-template-columns:130px minmax(0,1fr) 56px}
 .up{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
@@ -504,8 +508,20 @@ function today() {
     const nm = (x, j) => `<span class="${m.w === j ? 'w' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>`;
     const right = m.w != null ? `<span class="sc">${m.score[0]}:${m.score[1]}</span>` : `<span class="sc" style="font-size:16px;color:var(--muted)">${pct(matchP(a, b, m.r))}</span>`;
     const pb = m.w == null ? `<span class="pb"><i style="width:${matchP(a, b, m.r) * 100}%"></i><i style="flex:1"></i></span>` : '';
-    return `<div class="match"><time>${plTime(m.gmt)}</time><span class="pp">${nm(a, 0)}${nm(b, 1)}</span>${right}${pb}</div>`;
+    const open = m.w != null && openM.has(idx), tag = m.w != null ? ` data-m="${idx}" role="button" tabindex="0" aria-expanded="${open}" title="Kliknij, żeby zobaczyć przebieg meczu"` : '';
+    return `<div class="match"${tag}><time>${plTime(m.gmt)}</time><span class="pp">${nm(a, 0)}${nm(b, 1)}</span>${right}${pb}${open ? `<div class="mx">${matchMore(idx)}</div>` : ''}</div>`;
   }).join('');
+}
+const openM = new Set(); // finished matches opened in "Dziś"
+function matchMore(idx) { // a finished match: legs in every set, averages, and from the API 180s, checkouts and doubles
+  const m = D.matches[idx], [a, b] = m.p;
+  const d = (live?.done || []).find(d => apiMatch(D, d.home, d.away).idx === idx);
+  let st = d?.stats && typeof d.stats === 'object' ? d.stats : null;
+  if (st && apiMatch(D, d.home, d.away).a !== a) st = Object.fromEntries(Object.entries(st).map(([k, v]) => [k, Array.isArray(v) ? [v[1], v[0]] : v]));
+  if (!st && m.avg[0] && m.avg[1]) st = {threeDartAverage: m.avg};
+  const sets = (m.sets || []).map(([x, y]) => `${x}:${y}`).join(' · ');
+  const note = [m.api ? 'wynik z API, Wikipedia jeszcze go nie ma' : '', d?.stats ? '' : 'statystyki z API pojawiają się kilka minut po meczu'].filter(Boolean).join(' · ');
+  return (sets ? `<p class="meta">Legi w setach: ${sets}</p>` : '') + (st ? liveStats(st, a, b) : '') + (note ? `<p class="meta">${note}</p>` : '');
 }
 function race() {
   const top = sorted(occ[7][0]).slice(0, 10), ids0 = top.slice(0, 5).map(([x]) => x);
@@ -578,30 +594,48 @@ setInterval(() => { const el = $('lage'); if (el && live?.t) { const s = Math.ma
 const LIVE_URL = 'https://ms-darts-live.drozdgabriel.workers.dev/live'; // our Worker only; never taken from the address (a foreign source could inject markup)
 let live = null, liveErr = null;
 const nameKey = n => WikiDarts.key(n).split(/\s+/).sort().join(' '); // API writes some names surname first (Borbély András)
+const last = n => WikiDarts.key(n || '').split(/\s+/).pop(); // first names differ between sources (Robert / Rob Owen), surnames do not
+function apiMatch(data, home, away) { // the API's two players in our draw: a, b = their numbers, idx = their match (-1 if none)
+  const ids = new Map(data.players.map((P, x) => [nameKey(P.name), x])), pair = [last(home), last(away)].sort().join();
+  let a = ids.get(nameKey(home || '')), b = ids.get(nameKey(away || ''));
+  const idx = data.matches.findIndex(m => a != null && b != null ? m.p.includes(a) && m.p.includes(b) :
+    m.p[0] != null && m.p[1] != null && m.p.map(x => last(data.players[x].name)).sort().join() === pair);
+  if (idx >= 0 && (a == null || b == null)) { const m = data.matches[idx]; [a, b] = last(data.players[m.p[0]].name) === last(home) ? m.p : [m.p[1], m.p[0]]; }
+  return {a, b, idx};
+}
+const numOr = v => v != null && v !== '' && Number.isFinite(+v) ? +v : null; // a number from outside, or null
+function withApi(j) { // finished matches the API has and Wikipedia not yet; once Wikipedia has a result, its own wins
+  let out = j;
+  for (const d of live?.done || []) {
+    const {a, idx} = apiMatch(out, d.home, d.away), m0 = out.matches[idx];
+    if (!m0 || m0.w != null || m0.p[0] == null || m0.p[1] == null) continue;
+    const hs = [numOr(d.sets?.[0]), numOr(d.sets?.[1])], first = out.model.sets[m0.r];
+    if (hs.includes(null) || Math.max(...hs) !== first || Math.min(...hs) >= first) continue; // only a complete score (not a retirement)
+    if (out === j) out = structuredClone(j);
+    const m = out.matches[idx], o = v => m.p[0] === a ? v : [v[1], v[0]];
+    const av = [0, 1].map(k => { const x = numOr(d.stats?.threeDartAverage?.[k]); return x > 30 && x < 140 ? Math.round(x * 100) / 100 : null; });
+    WikiDarts.apply(out, idx, m.p, o(hs), o(av));
+    if (!(m.sets || []).length) m.sets = Array.from({length: hs[0] + hs[1]}, (_, k) => o([0, 1].map(s => numOr(d.legs?.[s]?.['period' + (k + 1)]) ?? 0)));
+    m.api = true; out.decided++;
+    const end = Date.parse(d.end); if (end > Date.parse(out.updated)) out.updated = new Date(end).toISOString();
+  }
+  return out;
+}
 async function loadLive() {
   if (!LIVE_URL) return;
   try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); const j = await r.json(); if (j.matches) live = j; liveErr = r.ok ? null : j.error || 'błąd ' + r.status; }
   catch (err) { liveErr = 'brak połączenia'; }
-  if (D) { livev(); }
+  if (D) { if (rebuild()) render(); else { livev(); today(); } }
 }
 function livev() {
-  const el = $('v-zywo'), ids = new Map(D.players.map((P, x) => [nameKey(P.name), x]));
-  const last = n => WikiDarts.key(n || '').split(/\s+/).pop(); // first names differ between sources (Robert / Rob Owen), surnames do not
-  const rows = (live?.matches || []).map(lm => {
-    let a = ids.get(nameKey(lm.home || '')), b = ids.get(nameKey(lm.away || ''));
-    if (a == null || b == null) { // fall back to the open match whose two surnames are the API's two surnames
-      const m = D.matches.find(m => m.w == null && m.p[0] != null && m.p[1] != null && m.p.map(x => last(D.players[x].name)).sort().join() === [last(lm.home), last(lm.away)].sort().join());
-      if (m) [a, b] = last(D.players[m.p[0]].name) === last(lm.home) ? m.p : [m.p[1], m.p[0]];
-    }
-    const idx = D.matches.findIndex(m => a != null && b != null && m.p.includes(a) && m.p.includes(b));
-    return {lm, a, b, idx};
-  });
+  const el = $('v-zywo');
+  const rows = (live?.matches || []).map(lm => ({lm, ...apiMatch(D, lm.home, lm.away)}));
   const dot = rows.length ? '<i class="ldot"></i>' : '';
   $('views').querySelector('[data-view="zywo"]').innerHTML = 'Na żywo' + dot;
   const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : null;
   const apiErr = live?.error ? 'ostatnie pytanie do API nie powiodło się (' + esc(live.error) + ')' : '';
   let html = `<p class="meta lupd">${when ? `Wynik z API sprawdzony o <b>${when}</b> (<span id="lage"></span>)` : 'Brak danych z API'}${liveErr ? ' · ' + esc(liveErr) : ''}${apiErr ? ' · ' + apiErr : ''}. ` +
-    `Funkcja pyta API co minutę od 12:00 do 2:59: o wyniki i o statystyki najwyżej 4 meczów naraz, czyli najwyżej 5 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
+    `Funkcja pyta API co minutę od 12:00 do 2:59: o wyniki trwających meczów, statystyki najwyżej 4 z nich, mecze dnia i statystyki jednego zakończonego meczu, czyli najwyżej 7 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Wynik zakończonego meczu trafia do drabinki i szans od razu, zanim wpisze go Wikipedia. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
   if (!LIVE_URL) html += '<p>Połączenie z wynikami na żywo jeszcze nie działa.</p>';
   else if (!rows.length) {
     const tk = Date.now(), next = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w == null && m.day && m.p[0] != null && m.p[1] != null)
@@ -761,6 +795,7 @@ document.addEventListener('click', e => {
   const pg = e.target.closest('[data-page]'); if (pg) { sel = +pg.dataset.page; show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
   if (e.target.closest('[data-glist]')) { sel = null; show('gracze'); render(); return; }
   if (e.target.id === 'wiclear') { forced = {}; render(); return; }
+  const mt = e.target.closest('[data-m]'); if (mt) { const i = +mt.dataset.m; openM.has(i) ? openM.delete(i) : openM.add(i); today(); return; }
   const g = e.target.closest('.seg'); if (!g) return;
   const r = +g.dataset.r, j = +g.dataset.j, [who, p] = r === 0 ? [j, 1] : leader(occ[r][j]);
   if (wi && r < 7 && p >= 1) {
@@ -770,6 +805,7 @@ document.addEventListener('click', e => {
   }
   if (p >= 1) select(who); else { focus = {r, j}; sel = null; render(); }
 });
+$('today').addEventListener('keydown', e => { const mt = e.target.closest('[data-m]'); if (mt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mt.click(); } });
 $('wi').addEventListener('click', () => { wi = !wi; $('wi').setAttribute('aria-pressed', String(wi)); wiBar(); });
 $('q').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(); const i = D.players.findIndex(p => p.name.toLowerCase() === v || p.name.toLowerCase().includes(v)); if (i >= 0) { select(i); e.target.value = ''; } });
 const tip = $('tip');
@@ -805,17 +841,21 @@ async function wiki() { // newest revision id first; the page text only when it 
   }
   seen(new Date().toISOString());
 }
+function rebuild() { // data.json, then Wikipedia's newer results, then the API's finished matches; false when nothing changed
+  const j = withApi((wk && WikiDarts.merge(base, wk, wkWhen)) || base);
+  if (D && JSON.stringify(j.matches) === JSON.stringify(D.matches)) return false;
+  if (D) { // mark segments decided since the last load
+    j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
+  }
+  D = j; hist = null;
+  return true;
+}
 async function load(first) {
   try { const s = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'}); if (s.ok) seen((await s.json()).checked); } catch (err) { /* no status file locally */ }
   try { const j = await (await fetch('data.json?t=' + Date.now(), {cache: 'no-store'})).json(); if (!base || j.updated !== base.updated) base = j; }
   catch (err) { if (!base) { $('upd').textContent = 'nie udało się wczytać danych, spróbuję za minutę'; return; } }
   try { await wiki(); } catch (err) { console.warn('Wikipedia:', err.message); } // GitHub's data.json still holds
-  const j = (wk && WikiDarts.merge(base, wk, wkWhen)) || base;
-  if (D && JSON.stringify(j.matches) === JSON.stringify(D.matches)) { stamp(); return; }
-  if (D) { // mark segments decided since the last load
-    j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
-  }
-  D = j; hist = null;
+  if (!rebuild()) { stamp(); return; }
   if (first) {
     $('zoom').innerHTML = '<button aria-pressed="true" title="Cała tarcza">Cała</button>' + [1,2,3,4,5,6,7,8].map(s => `<button aria-pressed="false" title="Sekcja ${s}">${s}</button>`).join('');
     [...$('zoom').children].forEach((b, i) => b.addEventListener('click', () => zoomTo(i)));

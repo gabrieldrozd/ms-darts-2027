@@ -101,6 +101,20 @@ const WikiDarts = (() => {
     return now * fromState(S, a + 1, b, set) + (1 - now) * fromState(S, a, b + 1, set);
   };
 
+  // one result into the draw: chance before the match, averages into each player's form, the winner into the next round
+  function apply(D, idx, p, score, avg) {
+    const g = D.matches[idx], M = D.model, w = score[0] > score[1] ? 0 : 1;
+    let r = 0; while (idx >= off(r + 1)) r++;
+    g.pre = Math.round(matchP(D.players[p[0]].form, D.players[p[1]].form, g.r, M) * 1e4) / 1e4;
+    p.forEach((x, j) => { // the match's averages join each player's form, unless data.json counted them already
+      const a = avg[j]; if (!a || (g.avg && g.avg[j])) return;
+      const pl = D.players[x], sum = pl.form * (pl.n + M.m) - M.m * M.prior + a;
+      pl.n += 1; pl.form = (sum + M.m * M.prior) / (pl.n + M.m);
+    });
+    Object.assign(g, {p, score, w, avg});
+    if (r < 6) D.matches[off(r + 1) + ((idx - off(r)) >> 1)].p[(idx - off(r)) & 1] = p[w];
+  }
+
   // data.json plus results Wikipedia has and data.json not yet; null when the page does not fit the draw
   function merge(base, wk, when) {
     if (wk.slots.length !== 128 || wk.slots.some((n, i) => key(n) !== key(base.players[i].name))) return null;
@@ -112,14 +126,7 @@ const WikiDarts = (() => {
       const p = w.p.map(n => ids.get(key(n)));
       if (p.some(x => x == null) || g.p.some((x, j) => x != null && x !== p[j])) continue;
       if (r > 0 && p.some((x, j) => { const c = D.matches[off(r - 1) + 2 * i + j]; return c.w == null || c.p[c.w] !== x; })) continue;
-      g.pre = Math.round(matchP(D.players[p[0]].form, D.players[p[1]].form, g.r, M) * 1e4) / 1e4;
-      p.forEach((x, j) => { // the match's averages join each player's form, unless data.json counted them already
-        const a = w.avg[j]; if (!a || (g.avg && g.avg[j])) return;
-        const pl = D.players[x], sum = pl.form * (pl.n + M.m) - M.m * M.prior + a;
-        pl.n += 1; pl.form = (sum + M.m * M.prior) / (pl.n + M.m);
-      });
-      Object.assign(g, {p, score: w.score, w: w.w, avg: w.avg});
-      if (r < 6) D.matches[off(r + 1) + (i >> 1)].p[i & 1] = p[w.w];
+      apply(D, idx, p, w.score, w.avg);
       added++;
     }
     // schedule: day, session and legs per set for every match whose players are known (as scripts/build.py does)
@@ -135,6 +142,6 @@ const WikiDarts = (() => {
     return D;
   }
 
-  return {parse, merge, key, matchP, liveP, off, ROUNDS};
+  return {parse, merge, apply, key, matchP, liveP, off, ROUNDS};
 })();
 if (typeof module !== 'undefined') module.exports = WikiDarts;

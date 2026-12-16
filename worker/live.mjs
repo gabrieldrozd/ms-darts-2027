@@ -1,7 +1,8 @@
 // Live darts scores and match statistics for the page. The DataSportsAPI key stays here (a Worker secret).
 // Only the scheduled run asks the API, once a minute (crons in wrangler.toml): one live-score call plus one statistics call per
-// live World Championship match for at most MAX_MATCHES of them, so at most 5 calls a minute against the plan's limit of 20,
-// whatever the number of viewers. Viewers read the last result from KV; every run writes it, so `t` is the time of the last check
+// live World Championship match for at most MAX_MATCHES of them, one call for the day's fixtures and one statistics call for a
+// finished match that has none yet, so at most 7 calls a minute against the plan's limit of 20, whatever the number of viewers.
+// Viewers read the last result from KV; every run writes it, so `t` is the time of the last check
 // (the crons give 900 runs a day, under the free plan's 1000 KV writes a day).
 const LEAGUE = 195852; // PDC World Championship in DataSportsAPI
 const MAX_MATCHES = 4; // matches that get statistics; every live match gets its score
@@ -22,10 +23,26 @@ const slimStats = d => { // {key: [home, away]}; checkouts as [[hits, attempts],
   return out;
 };
 
+// a finished match: the final score lets the page fill the bracket before Wikipedia does; kept for the whole tournament
+const slimDone = fx => ({ id: fx.id, home: fx.home?.name, away: fx.away?.name, end: fx.endTime,
+  sets: [fx.homeScore?.current ?? 0, fx.awayScore?.current ?? 0], legs: [fx.homeScore?.periods || {}, fx.awayScore?.periods || {}], stats: null });
+
 async function api(env, path) {
   const r = await fetch(API + path, { headers: { Authorization: 'Bearer ' + env.DATASPORTSAPI_KEY } });
   if (!r.ok) throw new Error('api ' + r.status);
   return r.json();
+}
+
+async function finished(env, now, done) {
+  try {
+    const day = new Date(now - 3 * 3600e3).toISOString().slice(0, 10); // the evening session ends after midnight UTC
+    const have = new Set(done.map(d => d.id));
+    for (const fx of (await api(env, `fixtures?date=${day}&league=${LEAGUE}`)).data || [])
+      if (fx.status?.type === 'finished' && !have.has(fx.id)) done.push(slimDone(fx));
+    const todo = done.find(d => !d.stats); // one statistics call a run; a failed one is tried again next minute
+    if (todo) try { todo.stats = slimStats((await api(env, `fixtures/${todo.id}/statistics`)).data); } catch { /* next run */ }
+  } catch { /* keep what we had; the live scores still count */ }
+  return done;
 }
 
 export async function refresh(env, now = Date.now()) {
@@ -38,7 +55,7 @@ export async function refresh(env, now = Date.now()) {
       if (i < MAX_MATCHES) try { m.stats = slimStats((await api(env, `fixtures/${m.id}/statistics`)).data); } catch { m.stats = null; }
       delete m.id;
     }
-    body = { t: new Date(now).toISOString(), matches };
+    body = { t: new Date(now).toISOString(), matches, done: await finished(env, now, prev?.done || []) };
   } catch (e) {
     body = { ...(prev || { t: null, matches: [] }), error: String(e.message || e) };
   }
