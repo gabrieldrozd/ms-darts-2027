@@ -3,45 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MŚ w darta 2027 · tarcza</title>
-<meta name="claude:search" content="Drabinka mistrzostw świata w darta narysowana jako tarcza: 128 graczy na brzegu, mistrz w środku. Klikasz gracza i widzisz jego drogę, szanse na każdą rundę, terminarz i polskich zawodników; tryb co jeśli przelicza drabinkę. Ciemna, telewizyjna oprawa w kolorach tarczy.">
-<meta name="description" content="Drabinka mistrzostw świata PDC 2027 narysowana jako tarcza do darta: wyniki, szanse awansu, terminarz i Polacy, odświeżane co minutę.">
+<title>MŚ w darcie 2027</title>
+<meta name="description" content="Mistrzostwa świata PDC 2027: dzisiejsze mecze i wyniki na żywo, drabinka jako tarcza, szanse na tytuł, statystyki i droga każdego gracza, odświeżane co minutę.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0c0b;--panel:#121514;--line:#262a28;--wire:#585d61;--cream:#efe4c8;--muted:#9a937f;--faint:#5f5a4f;--red:#c8232c;--green:#13804a;--gold:#f4c542;--pl:#ff5560;--disp:"Barlow Condensed",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{color-scheme:dark}
-body{margin:0;background:radial-gradient(1200px 700px at 30% 0%,#17201b 0%,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{color-scheme:dark;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1200px 700px at 30% 0%,#17201b 0%,var(--bg) 60%) fixed,var(--bg);color:var(--cream);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:end;justify-content:space-between;padding:18px clamp(14px,3vw,36px) 10px;max-width:1500px;margin:auto}
-.brand b{display:block;font:800 clamp(34px,6vw,58px)/.95 var(--disp);letter-spacing:.01em;text-transform:uppercase}
-.brand b em{font-style:normal;color:var(--red)}
-.brand span{color:var(--muted);font:500 17px var(--disp);letter-spacing:.04em}
-.live{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #13804a99;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px #13804a00}100%{box-shadow:0 0 0 0 #13804a00}}
-.poles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;max-width:1500px;margin:6px auto 0;padding:0 clamp(14px,3vw,36px)}
-.pole{background:linear-gradient(90deg,#fff1 0 6px,transparent 6px),var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 18px;text-align:left;position:relative;overflow:hidden}
-.pole::before{content:"";position:absolute;left:0;top:0;bottom:50%;width:6px;background:#f4f1ea}.pole::after{content:"";position:absolute;left:0;top:50%;bottom:0;width:6px;background:var(--pl)}
-.pole b{font:700 21px/1.1 var(--disp);display:block}
-.pole small{color:var(--muted);font-size:14px;display:block}
-.pole .pc{font:800 26px/1 var(--disp);color:var(--gold);float:right;margin-left:8px}
-.pole.out .pc{color:var(--faint)}
-.derby{grid-column:1/-1;color:var(--muted);font-size:14px;margin:0}
-.derby b{color:var(--cream)}
-.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:1500px;margin:14px auto 0;padding:0 clamp(14px,3vw,36px)}
+h2{font:800 34px/1.05 var(--disp);margin:26px 0 6px}
+h2 small{display:block;font:400 15px/1.45 Barlow;color:var(--muted);margin-top:5px}
+h3{font:600 17px/1.4 Barlow;color:var(--muted);margin:18px 0 4px}
+.meta{color:var(--muted);font-size:15px}
+.link{text-decoration:underline dotted;text-underline-offset:3px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font:600 15px var(--disp);margin-right:6px}
+.plm{display:inline-block;width:15px;height:11px;margin-right:8px;background:linear-gradient(#f4f1ea 50%,#d8333d 50%);border-radius:2px;vertical-align:1px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.dot.stale{background:var(--faint)}
+.ldot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c8232c99}70%{box-shadow:0 0 0 8px #c8232c00}100%{box-shadow:0 0 0 0 #c8232c00}}
+/* header and menu: a bar on top, on phones the four sections at the bottom */
+.hd{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:28px;height:64px;padding:0 clamp(16px,3vw,36px);background:#0a0c0bf2;border-bottom:1px solid var(--line)}
+.logo{font:800 27px/1 var(--disp);white-space:nowrap;text-decoration:none}.logo b{color:var(--gold)}
+#nav{display:flex;gap:4px;align-self:stretch}
+#nav a{display:flex;align-items:center;position:relative;border-bottom:3px solid transparent;padding:3px 14px 0;font-weight:600;font-size:18px;color:var(--muted);text-decoration:none}
+#nav svg{display:none}#nav a:hover{color:var(--cream)}#nav [aria-current=page]{color:var(--cream);border-color:var(--gold)}
+#nav .air::after{content:"";position:absolute;top:18px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2s infinite}
+#q{margin-left:auto;width:230px;height:42px;background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:0 18px;font-size:16px}
+.fresh{color:var(--muted);font-size:14px;display:flex;gap:8px;align-items:center;margin:0}.fresh.ph{display:none}
+.view,.bar2,footer{max-width:1500px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.bar2:empty{display:none}[hidden]{display:none!important}
+#sub{display:flex;gap:6px;padding-top:18px;overflow-x:auto;scrollbar-width:none}
+#sub a{flex:none;display:flex;align-items:center;height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);font-weight:600;font-size:16px;color:var(--muted);text-decoration:none}
+#sub [aria-current=page]{background:var(--cream);color:#14120d;border-color:var(--cream)}
+#msg{padding-top:26px}
+.wibar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#f4c54214;border:1px solid #f4c54255;border-radius:10px;padding:8px 14px;margin:14px 0 0;font-size:15px}
+.wibar button{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;min-height:40px;padding:0 14px}
+/* one match, the same everywhere */
+.mr{border-top:1px solid var(--line)}.mrs{border-bottom:1px solid var(--line)}
+.mh{display:block;width:100%;background:none;border:0;padding:10px 2px;text-align:left}button.mh:hover{background:#ffffff08}
+.pl2{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:1px 12px;align-items:baseline}
+.pn{font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn small{margin-left:7px;font-size:14px;font-weight:400;color:var(--muted)}.pn.tbd{font-weight:400;color:var(--muted)}
+.pl2>b{font:700 22px/1.25 var(--disp);text-align:right}.pl2>.los{color:var(--muted);font-weight:400}.pl2>b.win{color:var(--gold)}
+.lgs{display:flex;gap:8px;color:var(--muted);font:500 17px var(--disp)}.lgs i{font-style:normal;width:9px;text-align:center}.lgs .b{color:var(--cream)}
+.wn,.upn{display:block;font-size:15px;color:var(--muted)}.wn{margin-bottom:2px}.upn{margin-top:3px;color:var(--gold)}.upn.on{color:#ff7a80}
+.mx{padding:2px 2px 12px;display:grid;gap:8px}.mx p{margin:0}.go{display:flex;flex-wrap:wrap;gap:0 22px}.go .link{min-height:40px;display:flex;align-items:center;font-weight:600}
+.hr{display:flex;justify-content:space-between;gap:12px}.hr span{font-weight:400;font-size:15px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:44px;align-items:start;border-bottom:1px solid var(--line)}
+.lstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,auto) minmax(64px,auto);align-content:start;gap:3px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.lstats .hd1{color:var(--muted);font:600 15px var(--disp);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lstats b{font:700 18px var(--disp);text-align:right;white-space:nowrap}
+/* start */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin:14px 0 50px}
+#s-board{margin-top:26px;text-align:center}.cap{margin:4px 0 0;color:var(--muted);font-size:15px}
+.pr,.tr2{border-top:1px solid var(--line);text-decoration:none;align-items:center;padding:10px 2px}.pr:hover,.tr2:hover,a.srow:hover{background:#ffffff08}
+.pr{display:flex;justify-content:space-between;gap:12px;min-height:56px}.pr b{display:block;font-size:18px;font-weight:600}.pr span{color:var(--muted);font-size:16px}.pr:not(.los) b{color:var(--cream)}.pr.los b{font-weight:400}
+.pr strong{font:700 26px/1 var(--disp);color:var(--gold);text-align:right;white-space:nowrap}.pr strong small{display:block;font:400 14px Barlow;color:var(--muted)}
+.tr2{display:grid;grid-template-columns:minmax(0,1fr) 34% 52px;gap:12px;min-height:44px;padding:4px 2px;font-weight:600;font-size:17px}.tr2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr2 i{height:8px;background:#ffffff12;border-radius:4px}.tr2 u{display:block;height:100%;background:var(--gold);border-radius:4px}.tr2 b{font:700 20px var(--disp);text-align:right}.tr2 .sw{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:9px;vertical-align:4px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px;margin-top:10px}
+.lcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.lcard>div:first-child{display:grid;gap:10px;align-content:start}.lcard .rw{color:var(--muted);font-size:15px}.lcard p{margin:4px 0 0}
+@media(min-width:900px){.lcard:only-child{grid-template-columns:5fr 6fr;gap:44px}.lcard:only-child .lstats{border:0;padding:0}}
+.lsb{display:grid;grid-template-columns:14px minmax(0,1fr) 44px 40px 62px;gap:6px 8px;align-items:center}
+.lsb .hd1{color:var(--muted);font:600 15px var(--disp);text-align:center}
+.lsb .nmx{font-weight:600;font-size:20px;line-height:1.25}
+.lsb .st1{font:800 36px/1 var(--disp);text-align:center;color:var(--gold)}.lsb .lg{font:700 26px/1 var(--disp);text-align:center}.lsb .pt{font:600 20px var(--disp);text-align:center;color:var(--muted)}
+.lsb .thr{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #13804a44}
+.pbar{display:flex;gap:10px;align-items:center;font:600 18px var(--disp)}.pbar span{flex:1;height:8px;border-radius:4px;overflow:hidden;background:#ffffff1c}.pbar i{display:block;height:100%;background:var(--gold)}
+/* matches */
+.days{display:flex;gap:6px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none;position:relative}
+.days button{flex:none;min-width:62px;height:64px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:none;position:relative;display:grid;align-content:center;justify-items:center}
+.days b{font:700 20px/1.1 var(--disp)}.days small{font-size:14px;color:var(--muted)}.days .emp{border-style:dashed}.days .emp b{color:var(--muted)}
+.days [aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:#14120d}.days [aria-pressed=true] b{color:#14120d}.days [aria-pressed=true] small{color:#5c5341}.days .plm{position:absolute;right:5px;top:6px;margin:0;width:10px;height:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-bottom:40px}#rlist{margin-bottom:40px}
+/* board */
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:12px}
 @media(min-width:1000px){.stage{grid-template-columns:minmax(0,1fr) 400px}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.zoom{display:flex;flex-wrap:wrap;gap:4px}
-.zoom button,.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:40px;height:40px;padding:0 10px;font:600 16px var(--disp)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
+.zoom{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.zoom button,.tbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:44px;height:44px;padding:0 12px;font:600 17px var(--disp);text-decoration:none}
 .zoom button[aria-pressed=true],.tbtn[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
-#q{flex:1 1 160px;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px}
-.wibar[hidden]{display:none}.wibar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f4c54214;border:1px solid #f4c54255;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:14px}
-.wibar button{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:6px;padding:2px 10px}
-.boardbox{position:relative;aspect-ratio:1;max-height:calc(100vh - 40px);margin:auto}
+.opt summary{min-height:44px;display:flex;align-items:center;color:var(--muted);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.opt[open]{flex-basis:100%}.opt>div{display:flex;flex-wrap:wrap;gap:8px}
+.boardbox{position:relative;aspect-ratio:1;max-height:calc(100vh - 90px);margin:auto}#s-board .boardbox{max-height:calc(100vh - 150px)}
 #board{width:100%;height:100%;display:block;touch-action:manipulation}
 #board text{font-family:var(--disp);pointer-events:none}
 .seg{stroke:var(--wire);stroke-width:.7;cursor:pointer;transition:fill .5s}
@@ -57,193 +105,132 @@ button{cursor:pointer}
 .path{stroke:var(--gold)!important;stroke-width:3!important;filter:url(#glow)}
 .flash{animation:flash 1.6s 2}
 @keyframes flash{50%{fill:var(--gold)}}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13px;margin:6px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:14px;margin:8px 0 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-.side .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:12px}
-.card h2{font:800 34px/1 var(--disp);margin:0 0 4px;text-transform:uppercase}
-.card h3{font:700 15px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
-.meta{color:var(--muted);font-size:14px}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 7px;font:600 14px var(--disp);margin-right:6px;color:var(--cream)}
-.steps{display:grid;gap:5px}
-.st{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:14px}
+.side .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:78px}
+@media(min-width:1000px){.side .card{max-height:calc(100vh - 92px);overflow:auto}}
+.card h2{margin:0 0 4px}
+.steps,.race{display:grid;gap:5px}
+.st{display:grid;grid-template-columns:100px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:15px}.race .st{grid-template-columns:130px minmax(0,1fr) 56px}
 .bar{height:10px;border-radius:5px;background:#ffffff10;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:5px;transition:width .6s}
-.st b{font:700 16px var(--disp);text-align:right}
-.st.done b{color:var(--green)}
-.opp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:14px;align-items:baseline}
-.opp .n{font:600 15px var(--disp);text-align:right}.opp .h{color:var(--muted);font:400 13px/1.3 Barlow}
-.opp .more{grid-column:1/-1;font-size:14px}.opp .more summary{color:var(--muted);cursor:pointer;padding:2px 0}.opp .more .opp{margin-top:4px}
-.opp .wr{grid-column:1/-1;margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}.opp .wr b{font:700 17px var(--disp);margin-right:6px}
-.dot.stale{background:var(--faint);animation:none}
-@media(min-width:1000px){.side .card{max-height:calc(100vh - 24px);overflow:auto}}
-.games{display:grid;gap:4px;font-size:14px}
+.st b{font:700 17px var(--disp);text-align:right}
+.st.done b{color:#2fb573}
+.opp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:15px;align-items:baseline}
+.opp .n{font:600 16px var(--disp);text-align:right}.opp .h{color:var(--muted);font:400 14px/1.3 Barlow}
+.opp .more{grid-column:1/-1}.opp .more summary{color:var(--muted);cursor:pointer;min-height:40px;display:flex;align-items:center}.opp .more .opp{margin-top:4px}
+.opp .wr{grid-column:1/-1;margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}.opp .wr b{font:700 18px var(--disp);margin-right:6px}
+.games{display:grid;gap:4px;font-size:15px}
 .games div{display:flex;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
-.w{color:var(--green);font-weight:700}.l{color:var(--pl);font-weight:700}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;max-width:1500px;margin:22px auto;padding:0 clamp(14px,3vw,36px)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.panel h2{font:800 26px/1 var(--disp);text-transform:uppercase;margin:0 0 10px}
-.panel h2 small{display:block;font:500 14px Barlow;color:var(--muted);text-transform:none;margin-top:4px}
-.match{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.match time{font:700 16px var(--disp);color:var(--gold)}
-.match .pp{display:grid}
-.match .sc{font:800 22px var(--disp);text-align:right}
-.match .pb{grid-column:2/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}
-.match .pb i{background:var(--green)}.match .pb i+i{background:var(--red)}
-.match[data-m]{cursor:pointer}.match[data-m]:hover{background:#ffffff08}
-.match[data-m] .sc::after{content:'▾';display:inline-block;margin-left:6px;font-size:13px;color:var(--muted);transition:transform .15s}
-.match[aria-expanded="true"] .sc::after{transform:rotate(180deg)}
-.match .mx{grid-column:1/-1;display:grid;gap:6px;padding:6px 0 2px}.match .mx p{margin:0}
-.race{display:grid;gap:6px}
-.race .st{grid-template-columns:130px minmax(0,1fr) 56px}
-.up{border-top:1px solid var(--line);padding:8px 0;font-size:15px}
-.up b{font:700 18px var(--disp)}
-.up .meta{display:block}
-.link{background:none;border:0;padding:0;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-align:left}
-footer{max-width:1500px;margin:10px auto 40px;padding:0 clamp(14px,3vw,36px);color:var(--muted);font-size:13px}
-footer a{color:var(--cream)}
-.tip{position:fixed;z-index:9;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;max-width:260px}
-.tip b{font:700 15px var(--disp);display:block}
-@media(max-width:700px){.poles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px}.pole{flex:0 0 82%;scroll-snap-align:start}.derby{flex:0 0 100%;order:9;display:none}.zoom{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.zoom button{min-width:38px;padding:0 6px}.tools{flex-wrap:wrap}}
-.views{display:flex;gap:4px 18px;max-width:1500px;margin:14px auto 0;padding:0 clamp(14px,3vw,36px);overflow-x:auto;border-bottom:1px solid var(--line)}
-.views button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 2px;min-height:44px;font:700 20px var(--disp);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.views button[aria-pressed=true]{color:var(--cream);border-bottom-color:var(--red)}
-.view[hidden]{display:none}
-.wyn{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.wyn .zoom button{min-width:64px}
-.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:10px;margin-top:10px}
-.res{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center}
-.res.sur{border-color:#f4c54266}
-.res .rw{grid-column:1/-1;color:var(--muted);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.res .rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:16px}
-.res .rp .w{font-weight:700;color:var(--cream)}.res .rp .lo{color:var(--muted)}
-.res .rp .pl .link{color:var(--pl)}
-.res .av{font:600 15px var(--disp);color:var(--muted);text-align:right}.res .av.hi{color:var(--gold)}
-.res .sets{display:flex;gap:3px}.res .sets span{display:grid;font:600 14px/1.45 var(--disp);color:var(--muted);text-align:center;min-width:16px}.res .sets b{color:var(--cream)}.res .sets i{font-style:normal}
-.res .sc{font:800 30px/1 var(--disp);text-align:right;min-width:52px}
-.res .pre{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.res .pre .pb{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ffffff10}.res .pre .pb i{background:var(--green)}.res .pre .pb i+i{background:var(--red)}
-@media(max-width:520px){.res{grid-template-columns:minmax(0,1fr) auto}.res .sets{grid-column:1/-1;grid-row:3}}
-.stats{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.tile b{display:block;font:800 34px/1.05 var(--disp);color:var(--gold)}.tile span{color:var(--muted);font-size:14px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:18px}
-.srow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 10px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0;font-size:15px}
-.srow .big{font:800 22px var(--disp);color:var(--gold)}.srow .meta{grid-column:2}
-.gp{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}@media(min-width:1000px){.gcols{grid-template-columns:minmax(0,1fr) 420px}}
-.gp>h2{font:800 clamp(34px,5vw,56px)/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
-.gcols{margin-top:16px;align-items:start}.gcols>div{display:grid;gap:18px;min-width:0}.gp h3{font:700 18px var(--disp);margin:0 0 8px}.gp .steps+h3{margin-top:18px}
-.gcols .res{padding:0;border:0;background:none}
-.gm+.gm{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.gm .mx{display:grid;gap:6px;margin-top:8px}.gm .mx p{margin:0}
-.mts{display:grid;gap:2px}.mt{display:grid;grid-template-columns:150px 110px minmax(0,1fr) 62px;gap:12px;align-items:center;min-height:34px;border-top:1px solid var(--line);font-size:15px}
-.mt b{font:700 19px var(--disp);text-align:right}.mt .rk{color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}
-.mt svg{width:100%;height:30px;display:block}.mt svg line{stroke:var(--line);vector-effect:non-scaling-stroke}.mt svg path{stroke:#efe4c84d;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}.mt svg .me{stroke:var(--gold);stroke-width:12}
-@media(max-width:600px){.mt{grid-template-columns:minmax(0,1fr) auto 62px;padding:6px 0}.mt svg{grid-column:1/-1;grid-row:2;height:22px}}
-.fchart{width:100%;height:auto;display:block}.fchart text{font:600 12px var(--disp);fill:var(--muted)}.fchart .now{fill:var(--gold)}.fchart .gr{stroke:var(--line)}.fchart .fl{stroke:var(--muted);stroke-dasharray:4 4}
-.fd circle{fill:var(--cream);stroke:var(--cream);stroke-width:2}.fd.now circle{fill:var(--gold);stroke:var(--gold)}.fd.lost circle{fill:var(--panel)}.fchart .fd .hit{fill:transparent;stroke:none}.fd:hover circle:not(.hit){r:6.5px}
-.fl26{margin-top:8px}.fl26 summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:15px;text-decoration:underline dotted;text-underline-offset:3px}.fl26 .fe{margin:10px 0 2px}
-.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto 52px;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}.fr b{font:700 16px var(--disp)}.fr .meta{text-align:right}
-.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:10px}
-.gchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}
-.gchip b{font:700 18px var(--disp)}.gchip .pc{font:800 19px var(--disp);color:var(--gold)}.gchip small{grid-column:1/-1;color:var(--muted);font-size:13px}.gchip.out{opacity:.45}.gchip.pl b{color:var(--pl)}
-.hchart{width:100%;height:auto;display:block}.hchart text{font:600 12px var(--disp);fill:var(--muted)}.hchart .v{fill:var(--gold);font-size:14px}
-.term{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.tday{margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.tday h2{font:800 28px/1 var(--disp);text-transform:uppercase;margin:0}
-.tday .chip.plc{border-color:var(--pl);color:var(--pl)}
-.tsess{color:var(--muted);font:700 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 0}
-.tnext{display:grid;gap:6px;margin-top:8px}.tnext div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
-.live-v{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px;margin-top:10px}
-.lcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
-.lcard .rw{color:var(--muted);font-size:13px}
-.lsb{display:grid;grid-template-columns:14px minmax(0,1fr) 44px 34px 52px;gap:6px 8px;align-items:center}
-.lsb .hd{color:var(--muted);font:600 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;text-align:center}
-.lsb .nmx{font:700 20px var(--disp)}.lsb .nmx.pl .link{color:var(--pl)}
-.lsb .st{font:800 34px/1 var(--disp);text-align:center;color:var(--gold)}.lsb .lg{font:700 24px/1 var(--disp);text-align:center}.lsb .pt{font:600 18px var(--disp);text-align:center;color:var(--muted)}
-.lsb .thr{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #13804a44}
-.lchance{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}.lchance .pb{flex:1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:#ffffff10}.lchance .pb i{background:var(--green)}.lchance .pb i+i{background:var(--red)}
-.lstats{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:3px 10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
-.lstats .hd{color:var(--muted);font:600 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;text-align:right}.lstats b{font:700 17px var(--disp);text-align:right}
-.lupd b{color:var(--cream)}
-.views .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:3px;animation:pulse 2s infinite}
-.kraje{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
-.kcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kcard.pl{border-color:var(--pl)}
-.kcard h3{margin:0;font:800 22px var(--disp);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}.kcard h3 b{color:var(--gold)}
-.kcard .meta{display:block;margin-bottom:6px}.kcard .kn{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px}.kcard .kn .out{opacity:.45;text-decoration:line-through}
-.drab{max-width:1800px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
+.w{color:#2fb573;font-weight:700}.l{color:var(--pl);font-weight:700}
+/* tree */
+#v-drabinka{max-width:1800px}#v-drabinka .tools{margin-top:12px}
 .dwrap{overflow-x:auto;margin-top:6px;padding-bottom:8px}
-.dtree{--g:28px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);column-gap:var(--g);min-width:max-content}
+.dtree{--g:28px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);column-gap:var(--g);min-width:max-content}
 .dcol{display:flex;flex-direction:column}
-.dcol h3{margin:0 0 6px;height:44px;font:800 18px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.04em;color:var(--gold)}.dcol h3 small{display:block;color:var(--muted);font:600 13px var(--disp);letter-spacing:.04em}
+.dcol h3{margin:0 0 6px;height:44px;font:800 20px/1.1 var(--disp);color:var(--gold)}.dcol h3 small{display:block;color:var(--muted);font:600 14px var(--disp)}
 .dbody{flex:1;display:flex;flex-direction:column}
 .bp{flex:1;display:flex;flex-direction:column;position:relative}
-.bm{flex:1;display:flex;align-items:center;position:relative;min-height:70px}
+.bm{flex:1;display:flex;align-items:center;position:relative;min-height:80px}
 .dcol:not(:last-child) .bm::after{content:'';position:absolute;right:calc(var(--g) / -2);width:calc(var(--g) / 2);top:50%;border-top:1px solid var(--wire)}
 .dcol:not(:last-child) .bp::after{content:'';position:absolute;right:calc(var(--g) / -2);top:25%;bottom:25%;border-right:1px solid var(--wire)}
 .dcol:not(:first-child) .bm::before{content:'';position:absolute;left:calc(var(--g) / -2);width:calc(var(--g) / 2);top:50%;border-top:1px solid var(--wire)}
-.bx{width:100%;height:62px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 10px;display:grid;grid-template-rows:14px 1fr 1fr;font-size:14px;overflow:hidden}
-.bx .bw{color:var(--muted);font-size:11px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bx .bs{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
-.bx .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.bx .bs b{font:800 17px var(--disp)}.bx .bs.lo{opacity:.45}.bx .bs.w .link{font-weight:700;color:var(--cream)}.bx .bs.pl .link{color:var(--pl)}
-.bx .gs{color:var(--faint);font-style:italic}.bx .pc{color:var(--muted);font-size:13px}
-.bx.sur{border-color:#f4c54266}.bx.lv{border-color:var(--red)}.bx .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:5px;animation:pulse 2s infinite}
-.bx.on{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}.bx.path{border-style:dashed;border-color:var(--cream)}
-.bx.champ{height:auto;grid-template-rows:none;gap:2px;padding:6px 10px}
-.derbym{display:none;color:var(--muted);font-size:14px;margin:6px clamp(14px,3vw,36px) 0}@media(max-width:700px){.derbym{display:block}}
+.bx{width:100%;height:72px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px 10px;display:grid;grid-template-rows:17px 1fr 1fr;font-size:15px;overflow:hidden}
+.bx .bw{color:var(--muted);font-size:13px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx .bs{display:flex;justify-content:space-between;align-items:stretch;gap:6px}.bx .bs>b,.bx .pc{align-self:center}
+.bx .nm{flex:1;display:flex;align-items:center;white-space:nowrap;overflow:hidden}.bx .nm .link{flex:1;align-self:stretch;display:flex;align-items:center;text-decoration:none}.bx .nm .link:hover{color:var(--gold)}.bx .nm small{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+.bx .bs b{font:800 18px var(--disp)}.bx .bs.lo{opacity:.5}.bx .bs.w{color:var(--cream)}.bx .bs.w .link{font-weight:700}.bx .bs.pl .link{color:var(--pl)}
+.bx .gs{color:var(--muted);font-style:italic}.bx .pc{color:var(--muted);font-size:14px}
+.bx.sur{border-color:#f4c54266}.bx.lv{border-color:var(--red)}.bx .ldot{width:7px;height:7px;margin-right:5px}
+.bx.on{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}.bx.path{border-style:dashed;border-color:var(--cream);filter:none}
+.bx.champ{height:auto;grid-template-rows:none;grid-auto-rows:32px;gap:2px;padding:6px 10px}
+/* players, statistics, countries */
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 44px;margin:10px 0 40px}
+.gchip{border-top:1px solid var(--line);padding:8px 2px;text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}.gchip:hover{background:#ffffff08}
+.gchip b{font-weight:600;font-size:18px}.gchip .pc{font:700 22px var(--disp);color:var(--gold)}.gchip small{grid-column:1/-1;color:var(--muted);font-size:14px}.gchip.out b{font-weight:400;color:var(--muted)}.gchip.out .pc{color:var(--faint)}
+.gp>h2{font-size:clamp(38px,5vw,56px);margin:8px 0 4px}.back{min-height:44px;display:inline-flex;align-items:center;margin-top:10px}
+.gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 44px;align-items:start;margin:6px 0 40px}@media(min-width:1000px){.gcols{grid-template-columns:minmax(0,1fr) 420px}}
+.panel h2{font-size:28px}.gp .steps+h3{margin-top:18px}
+.mts{display:grid;gap:2px}.mt{display:grid;grid-template-columns:150px 110px minmax(0,1fr) 62px;gap:12px;align-items:center;min-height:36px;border-top:1px solid var(--line);font-size:16px}
+.mt b{font:700 20px var(--disp);text-align:right}.mt .rk{color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}
+.mt svg{width:100%;height:30px;display:block}.mt svg line{stroke:var(--line);vector-effect:non-scaling-stroke}.mt svg path{stroke:#efe4c84d;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}.mt svg .me{stroke:var(--gold);stroke-width:12}
+.fchart,.hchart,.rchart{width:100%;height:auto;display:block}.fchart text,.hchart text,.rchart text{font:600 13px var(--disp);fill:var(--muted)}.fchart text{font-size:12px}.fchart .now{fill:var(--gold)}.gr{stroke:var(--line)}.fchart .fl{stroke:var(--muted);stroke-dasharray:4 4}
+.hchart .v{fill:var(--gold);font-size:15px}.rchart{margin:6px 0 8px}.rchart rect{fill:transparent}.rchart rect:hover{fill:#ffffff0d}
+.fd circle{fill:var(--cream);stroke:var(--cream);stroke-width:2}.fd.now circle{fill:var(--gold);stroke:var(--gold)}.fd.lost circle{fill:var(--bg)}.fchart .fd .hit{fill:transparent;stroke:none}.fd:hover circle:not(.hit){r:6.5px}
+.fl26{margin-top:8px}.fl26 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline dotted;text-underline-offset:3px}.fl26 .fe{margin:10px 0 2px}
+.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto 52px;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:16px;align-items:baseline}.fr b{font:700 17px var(--disp)}.fr .meta{text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 24px;margin-top:22px}
+.tile b{display:block;font:800 38px/1.05 var(--disp);color:var(--gold)}.tile span{color:var(--muted);font-size:15px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 44px;margin-bottom:40px}
+.srow{display:grid;grid-template-columns:66px minmax(0,1fr);gap:0 10px;align-items:baseline;border-top:1px solid var(--line);padding:7px 2px;font-weight:600;text-decoration:none}
+.srow .big{font:700 22px var(--disp);color:var(--gold)}.srow .meta{grid-column:2;font-weight:400}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 44px;margin:10px 0 40px}
+.kcard{border-top:1px solid var(--line);padding:12px 2px}
+.kcard h3{margin:0;font:700 24px var(--disp);color:var(--cream);display:flex;justify-content:space-between;align-items:baseline}.kcard h3 b{color:var(--gold)}
+.kn{display:flex;flex-wrap:wrap;gap:0 16px}.kn .link{min-height:40px;display:inline-flex;align-items:center}.kn .out .link{color:var(--muted);text-decoration:line-through}
+footer{color:var(--muted);font-size:14px;padding-bottom:40px}footer p{margin:8px 0 0}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline dotted;text-underline-offset:3px}footer a{color:var(--cream)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;max-width:260px}
+.tip b{font:700 16px var(--disp);display:block}
+@media(pointer:coarse){.bx{height:102px}.bm{min-height:112px}.bx.champ{height:auto;grid-auto-rows:42px}.st .link,.opp .link,.games .link{min-height:40px;display:inline-flex;align-items:center}.games div{align-items:center}}
+@media(max-width:760px){
+body{padding-bottom:70px}.hd{height:54px;gap:10px}.logo{font-size:23px}.hd .fresh{display:none}.fresh.ph{display:flex}#q{width:46%;height:40px;padding:0 14px}
+html{scroll-padding-top:62px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:9;height:64px;background:#0f1211;border-top:1px solid var(--line)}
+#nav a{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;padding:0;border:0}#nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}#nav [aria-current=page]{color:var(--gold)}#nav .air::after{top:8px;right:calc(50% - 20px)}
+.two,.three,.cols{grid-template-columns:minmax(0,1fr);gap:8px}.cols{gap:0}#s-board{margin-top:18px}h2{font-size:30px;margin-top:20px}.days button{min-width:56px;height:58px}
+.lsb{grid-template-columns:10px minmax(0,1fr) 36px 34px 54px}.lsb .nmx{font-size:18px}.lgs.lng{display:none}.lgs{gap:6px}
+.mt{grid-template-columns:minmax(0,1fr) auto 62px;padding:6px 0}.mt svg{grid-column:1/-1;grid-row:2;height:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><b>Mistrzostwa świata <em>PDC</em> 2027</b><span>Alexandra Palace · 11 grudnia – 3 stycznia · drabinka jako tarcza</span></div>
-  <div class="live" title="Strona co minutę sprawdza Wikipedię sama; GitHub odświeża dane co 10 minut, od 11:00 do 2:00"><i class="dot"></i><span id="upd">wczytuję dane…</span></div>
-</header>
-<section class="poles" id="poles" aria-label="Polacy"></section>
-<p class="derbym" id="derbym"></p>
-<nav class="views" id="views" aria-label="Widoki"><button data-view="tarcza" aria-pressed="true">Tarcza</button><button data-view="drabinka" aria-pressed="false">Drabinka</button><button data-view="wyniki" aria-pressed="false">Wyniki rund</button><button data-view="statystyki" aria-pressed="false">Statystyki</button><button data-view="gracze" aria-pressed="false">Gracze</button><button data-view="terminarz" aria-pressed="false">Terminarz</button><button data-view="zywo" aria-pressed="false">Na żywo</button><button data-view="kraje" aria-pressed="false">Kraje</button></nav>
-<div class="view" id="v-tarcza">
-<main class="stage">
+<header class="hd"><a class="logo" href="#start">MŚ w darcie <b>2027</b></a>
+<nav id="nav" aria-label="Główne"><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Start</a><a href="#tarcza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v5h5M4 19h6v-5h5M15 12h5M15 10v4"/></svg>Drabinka</a><a href="#mecze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mecze</a><a href="#gracze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>Gracze</a></nav>
+<input id="q" type="search" placeholder="Szukaj gracza" list="names" aria-label="Szukaj gracza"><datalist id="names"></datalist>
+<p class="fresh"><i class="dot"></i><span class="upd"></span></p></header>
+<nav class="bar2" id="sub" aria-label="Widoki"></nav>
+<div class="bar2"><div class="wibar" id="wibar" hidden></div></div>
+<p class="bar2 meta" id="msg">Wczytuję dane…</p>
+<main id="main" hidden>
+<section class="view" id="v-start" hidden>
+  <div id="s-live"></div>
+  <div class="two"><div><div id="s-m"></div><p class="fresh ph"><i class="dot"></i><span class="upd"></span></p></div>
+    <div id="s-board"><p class="cap">Kliknij nazwisko, żeby zobaczyć drogę gracza do finału.</p></div></div>
+  <div class="three"><div id="s-p"></div><div id="s-t"></div><div id="s-w"></div></div>
+</section>
+<section class="view" id="v-tarcza" hidden><div class="stage">
   <div>
     <div class="tools">
-      <div class="zoom" id="mode" role="group" aria-label="Tryb tarczy"><button data-mode="fav" aria-pressed="true" title="Szanse: kto najpewniej stanie w każdym polu">Faworyci</button><button data-mode="res" aria-pressed="false" title="Tylko rozegrane mecze, bez szans">Wyniki</button><button data-mode="pol" aria-pressed="false" title="Drogi polskich zawodników">Polacy</button></div>
       <div class="zoom" id="zoom" role="group" aria-label="Powiększenie tarczy"></div>
-      <input id="q" type="search" placeholder="Szukaj gracza" list="names" aria-label="Szukaj gracza"><datalist id="names"></datalist>
-      <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button>
+      <details class="opt"><summary>Opcje i legenda</summary>
+        <div><div class="zoom" id="mode" role="group" aria-label="Tryb tarczy"><button data-mode="fav" aria-pressed="true" title="Szanse: kto najpewniej stanie w każdym polu">Faworyci</button><button data-mode="res" aria-pressed="false" title="Tylko rozegrane mecze, bez szans">Wyniki</button><button data-mode="pol" aria-pressed="false" title="Drogi polskich zawodników">Polacy</button></div>
+        <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button></div>
+        <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span><span><i style="background:#3d8ee8"></i>po kliknięciu gracza: wszyscy jego możliwi rywale, im mocniejszy niebieski, tym pewniejsze spotkanie</span></p>
+      </details>
     </div>
-    <div class="wibar" id="wibar" hidden></div>
-    <div class="boardbox"><svg id="board" viewBox="-520 -520 1040 1040" role="img" aria-label="Drabinka mistrzostw świata jako tarcza: 128 graczy na brzegu, mistrz w środku"></svg></div>
-    <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span><span><i style="background:#3d8ee8"></i>po kliknięciu gracza: wszyscy jego możliwi rywale, im mocniejszy niebieski, tym pewniejsze spotkanie</span></p>
+    <div id="t-board"><div class="boardbox" id="boardbox"><svg id="board" viewBox="-520 -520 1040 1040" role="img" aria-label="Drabinka mistrzostw świata jako tarcza: 128 graczy na brzegu, mistrz w środku"></svg></div></div>
   </div>
   <aside class="side"><div class="card" id="card" aria-live="polite"></div></aside>
-</main>
-<section class="row">
-  <div class="panel" id="today"></div>
-  <div class="panel" id="race"></div>
-  <div class="panel" id="upsets"></div>
-</section>
-</div>
-<section class="view drab" id="v-drabinka" hidden>
+</div></section>
+<section class="view" id="v-drabinka" hidden>
   <div class="tools"><div class="zoom" id="dsec" role="group" aria-label="Część drabinki"></div></div>
   <p class="meta" id="dsum"></p>
   <div class="dwrap"><div class="dtree" id="dtree"></div></div>
 </section>
-<section class="view wyn" id="v-wyniki" hidden>
-  <div class="tools"><div class="zoom" id="wr" role="group" aria-label="Runda"></div></div>
-  <p class="meta" id="wsum"></p>
-  <div class="rlist" id="wlist"></div>
-</section>
-<section class="view stats" id="v-statystyki" hidden>
+<section class="view" id="v-mecze" hidden><div class="days" id="dstrip" role="group" aria-label="Dzień"></div><div id="dlist"></div></section>
+<section class="view" id="v-rundy" hidden><div class="days" id="rstrip" role="group" aria-label="Runda"></div><div id="rlist"></div></section>
+<section class="view gp" id="v-gracze" hidden></section>
+<section class="view" id="v-statystyki" hidden>
   <div class="tiles" id="stiles"></div>
   <div class="sgrid"><div class="panel" id="savg"></div><div class="panel" id="splayer"></div><div class="panel" id="s180"></div><div class="panel" id="sco"></div><div class="panel" id="slast"></div><div class="panel" id="sups"></div></div>
 </section>
-<section class="view gp" id="v-gracze" hidden></section>
-<section class="view term" id="v-terminarz" hidden></section>
-<section class="view live-v" id="v-zywo" hidden></section>
-<section class="view kraje" id="v-kraje" hidden></section>
-<footer>Dane: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0); forma graczy ze średnich meczów z 2026 opisanych na Wikipedii. Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Model dopasowany do 158 meczów MŚ 2026 i 2027. Wyniki strona czyta z Wikipedii sama, co minutę. Godziny po polsku. <span id="foot"></span></footer>
+<section class="view" id="v-kraje" hidden></section>
+</main>
+<footer><details><summary>Skąd dane i jak strona liczy szanse</summary>
+<p>Wyniki, terminarz i średnie: <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship">Wikipedia, „2027 PDC World Darts Championship”</a> (CC BY-SA 4.0). Strona czyta ją sama, co minutę. Wyniki na żywo, 180-tki i checkouty: DataSportsAPI.</p>
+<p>API sprawdzamy co minutę od 12:00 do 2:59: trwające mecze, statystyki najwyżej czterech z nich, mecze dnia i statystyki jednego zakończonego meczu. To najwyżej 7 zapytań na minutę przy limicie 20. Wynik zakończonego meczu trafia do drabinki i szans od razu, zanim wpisze go Wikipedia.</p>
+<p>Szanse liczy model: różnica form daje szansę na lega, z lega liczymy seta i mecz w formacie danej rundy. Forma to średnia z meczów z 2026 opisanych na Wikipedii i z tych mistrzostw. Model dopasowany do 158 meczów MŚ 2026 i 2027.</p></details>
+<p>Godziny po polsku, to początek sesji; mecze w sesji idą po kolei. <span id="foot"></span></p></footer>
 <div class="tip" id="tip" hidden></div>
 <script src="wiki.js"></script>
 <script>
@@ -261,7 +248,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const off = r => { let o = 0; for (let k = 0; k < r; k++) o += 64 >> k; return o; };
 const pct = p => p >= .995 && p < 1 ? '>99%' : p > 0 && p < .005 ? '<1%' : Math.round(p * 100) + '%';
 
-let D = null, forced = {}, sel = null, focus = null, zoomed = 0, wi = false, occ = null;
+let D = null, forced = {}, sel = null, focus = null, wi = false, occ = null;
 
 // ---- model (same maths as scripts/model.py, in wiki.js) ----
 const memo = new Map();
@@ -406,7 +393,7 @@ function drawBoard() {
     out.push(`<text class="${cls}" font-size="12.5" dy="4" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(flip ? deg + 180 : deg).toFixed(1)})" text-anchor="${flip ? 'end' : 'start'}">${P.seed ? `<tspan class="sd">${P.seed} </tspan>` : ''}${esc(short(i))}</text>`);
   }
   out.push(`<g id="hl" pointer-events="none">${hlSvg()}</g>`);
-  svg.innerHTML = out.join('');
+  put(svg, out.join(''));
   justDone.clear();
 }
 function meet(x, y) { // round and chance that x and y meet in a match not played yet
@@ -415,7 +402,6 @@ function meet(x, y) { // round and chance that x and y meet in a match not playe
   if (D.matches[off(r) + (x >> (r + 1))].w != null) return null;
   return {r, p: reachP(x, r) * reachP(y, r)};
 }
-function mix(a, b, t) { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
 function isForced(r, j) { const idx = off(r - 1) + j; const m = D.matches[idx]; return m && m.w == null && forced[idx] != null; }
 function isOut(i) { for (let r = 0; r < 7; r++) { const m = D.matches[off(r) + (i >> (r + 1))]; if (m.w == null) return false; if (m.p[m.w] !== i) return true; } return false; }
 
@@ -429,10 +415,10 @@ function vbSection(s) { // section s = 16 slots; box around the wedge from radiu
 }
 let vbNow = VB_ALL.slice();
 function zoomTo(z) {
-  zoomed = z; const goal = z ? vbSection(z - 1) : VB_ALL, from = vbNow.slice(), t0 = performance.now();
+  const goal = z ? vbSection(z - 1) : VB_ALL, from = vbNow.slice(), t0 = performance.now();
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const step = now => { const t = reduce ? 1 : Math.min(1, (now - t0) / 450), e = 1 - (1 - t) ** 3;
-    vbNow = from.map((v, i) => v + (goal[i] - v) * e); $('board').setAttribute('viewBox', vbNow.join(' ')); if (t < 1) requestAnimationFrame(step); };
+    vbNow = from.map((v, i) => v + (goal[i] - v) * e); if (view === 'tarcza') $('board').setAttribute('viewBox', vbNow.join(' ')); if (t < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
   [...$('zoom').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === z)));
 }
@@ -440,19 +426,19 @@ function zoomTo(z) {
 // ---- side card ----
 function card() {
   const el = $('card');
-  if (sel != null) return el.innerHTML = playerCard(sel);
-  if (focus) return el.innerHTML = slotCard(focus.r, focus.j);
+  if (sel != null) return put(el, playerCard(sel));
+  if (focus) return put(el, slotCard(focus.r, focus.j));
   const top = sorted(occ[7][0]).slice(0, 6);
-  el.innerHTML = `<h2>Kliknij gracza</h2><p class="meta">Kliknij nazwisko na brzegu tarczy, żeby zobaczyć jego drogę do środka i szanse na każdą rundę. Kliknij puste pole, żeby zobaczyć, kto najpewniej do niego dotrze.</p>
-  <h3>Faworyci do tytułu</h3><div class="steps">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
+  put(el, `<h2>Kliknij gracza</h2><p class="meta">Kliknij nazwisko na brzegu tarczy, żeby zobaczyć jego drogę do środka i szanse na każdą rundę. Kliknij puste pole, żeby zobaczyć, kto najpewniej do niego dotrze.</p>
+  <h3>Faworyci do tytułu</h3><div class="steps">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`);
 }
-const btn = x => `<button class="link" data-sel="${x}">${esc(D.players[x].name)}</button>`;
+const btn = x => `<a class="link" href="#gracz-${x}" data-sel="${x}">${esc(D.players[x].name)}</a>`;
 const bar = (label, p, done) => `<div class="st${done ? ' done' : ''}"><span>${label}</span><span class="bar"><i style="width:${(p * 100).toFixed(1)}%"></i></span><b>${done ? 'awans' : pct(p)}</b></div>`;
 function cardHead(x) {
-  const P = D.players[x], flag = P.country;
+  const P = D.players[x];
   const form = P.n ? `forma ${P.form.toFixed(1).replace('.', ',')} · średnia z ${P.n} ${P.n === 1 ? 'meczu' : 'meczów'} (2026 i MŚ)` : `brak meczów TV w 2026 · forma szacunkowa ${P.form.toFixed(1).replace('.', ',')}`;
   const outAt = lostAt(x);
-  return `<h2>${esc(P.name)}</h2><p class="meta"><span class="chip">${esc(flag)}</span>${P.seed ? 'rozstawienie ' + P.seed : 'nierozstawiony'} · ${form}</p>` +
+  return `<h2>${esc(P.name)}</h2><p class="meta"><span class="chip">${esc(CTRY[P.country] || P.country)}</span>${P.seed ? 'rozstawienie ' + P.seed : 'nierozstawiony'} · ${form}</p>` +
     (outAt ? `<p><span class="l">Odpadł</span> ${IN[outAt.r]}: ${esc(D.players[outAt.opp].name)} ${outAt.score}</p>` : '');
 }
 function cardSteps(x) {
@@ -483,7 +469,7 @@ function cardGames(x) {
     return `<div><span>${RL[m.r]} · ${btn(o)}</span><span class="${m.w === me ? 'w' : 'l'}">${m.score[me]}:${m.score[1 - me]}</span><span class="meta">${m.avg[me] ? 'średnia ' + String(m.avg[me]).replace('.', ',') : ''}</span></div>`; }).join('')}</div>`;
   return html;
 }
-const playerCard = x => cardHead(x) + `<p><button class="tbtn" data-page="${x}">Pełna strona gracza →</button></p>` + cardSteps(x) + cardWay(x) + cardGames(x);
+const playerCard = x => cardHead(x) + `<p><a class="tbtn" href="#gracz-${x}">Pełna strona gracza</a></p>` + cardSteps(x) + cardWay(x) + cardGames(x);
 function slotCard(r, j) {
   const list = sorted(occ[r][j]).slice(0, 10), m = r >= 1 ? D.matches[off(r - 1) + j] : null;
   const label = r === 7 ? 'mistrz świata' : 'miejsce w rundzie ' + RING[r];
@@ -506,70 +492,154 @@ function nextMatch(x) {
   return null;
 }
 
-// ---- Poles ----
-function poles() {
-  const ps = D.players.map((p, i) => i).filter(i => D.players[i].country === POL).sort((a, b) => reachP(b, 7) - reachP(a, 7) || reachP(b, 1) - reachP(a, 1));
-  const parts = ps.map(x => {
-    const nx = nextMatch(x);
-    let line = '', big = '';
-    if (lostAt(x)) { const l = lostAt(x); line = `odpadł ${IN[l.r]} · ${esc(surname(l.opp))} ${l.score}`; big = '–'; }
-    else if (nx) { const sib = occ[nx.r][(x >> nx.r) ^ 1], [y, q] = leader(sib), pin = reachP(x, nx.r);
-      const opp = q >= 1 ? surname(y) : 'rywal ' + sorted(sib).slice(0, 2).map(([z]) => surname(z)).join(' / ');
-      const pw = [...sib].reduce((s, [z, qz]) => s + qz * matchP(x, z, RN[nx.r]), 0);
-      line = `${RL[RN[nx.r]]} · ${esc(opp)} · ${esc(whenOf(nx.idx))}${pin < 1 ? ' · jeśli dojdzie' : ''}`; big = pct(pw); }
-    return `<button class="pole${lostAt(x) ? ' out' : ''}" data-sel="${x}"><span class="pc" title="szansa na wygranie następnego meczu">${big}</span><b>${esc(D.players[x].name)}</b><small>${line}</small><small>tytuł: ${pct(reachP(x, 7))}</small></button>`;
-  });
-  const meets = [];
-  for (let a = 0; a < ps.length; a++) for (let b = a + 1; b < ps.length; b++) {
-    const x = ps[a], y = ps[b]; let r = 0; while ((x >> (r + 1)) !== (y >> (r + 1))) r++;
-    const p = reachP(x, r) * reachP(y, r);
-    if (p >= .005) meets.push(`<b>${esc(surname(x))} – ${esc(surname(y))}</b> ${IN[RN[r]]}: ${pct(p)}`);
-  }
-  const dl = meets.length ? `Szansa na polskie derby: ${meets.join(' · ')}` : '';
-  $('poles').innerHTML = parts.join('') + (dl ? `<p class="derby">${dl}</p>` : '');
-  $('derbym').innerHTML = dl;
+// ---- one match, drawn the same way everywhere ----
+const put = (() => { const drawn = new WeakMap(); return (el, html) => { // redraw only what changed, and keep the keyboard where it was
+  if (drawn.get(el) === html) return; drawn.set(el, html);
+  const f = el.contains(document.activeElement) ? Object.entries(document.activeElement.dataset)[0] : null;
+  el.innerHTML = html;
+  if (f) el.querySelector(`[data-${f[0]}="${CSS.escape(f[1])}"]`)?.focus({preventScroll: true});
+}; })();
+const FULL = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'], cap = s => s[0].toUpperCase() + s.slice(1);
+const fullDay = k => { const d = new Date(k); return FULL[d.getUTCDay()] + ' ' + dm(d); };
+const plural = (n, one, few, many) => n + ' ' + (n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
+const flag = x => D.players[x].country === POL ? '<i class="plm" role="img" aria-label="Polska"></i>' : '';
+const winP = m => m.w != null && m.pre != null ? (m.w === 0 ? m.pre : 1 - m.pre) : null; // the winner's chance before the match
+const isUpset = m => winP(m) != null && winP(m) < .5;
+const openM = new Set(); // matches opened by the reader
+function mr(idx, o = {}) { // o.when: with the date, o.pin: details always open, o.me: whose page this is, o.top: the biggest surprise of its day
+  const m = D.matches[idx], done = m.w != null, both = m.p[0] != null && m.p[1] != null, lv = playing().get(idx), open = both && (o.pin || openM.has(idx));
+  const p = both && !done ? matchP(m.p[0], m.p[1], m.r) : null, sets = done ? m.sets || [] : lv ? lv.legs : [];
+  const line = j => { const x = m.p[j];
+    if (x == null) return `<span class="pn tbd">${feeder(idx, j)}</span><span></span><b></b>`;
+    const c = done ? (m.w === j ? 'win' : 'los') : lv ? 'win' : both && (j ? 1 - p : p) < .5 ? 'los' : '';
+    return `<span class="pn ${c}">${flag(x)}${esc(D.players[x].name)}${D.players[x].seed ? `<small>${D.players[x].seed}</small>` : ''}</span>` +
+      `<span class="lgs${sets.length > 7 ? ' lng' : ''}">${sets.map(q => `<i class="${q[j] > q[1 - j] ? 'b' : ''}">${q[j]}</i>`).join('')}</span><b class="${c}">${done ? m.score[j] : lv ? lv.sets[j] : both ? pct(j ? 1 - p : p) : ''}</b>`; };
+  const head = (o.when ? `<span class="wn">${RL[m.r]} · ${esc(whenOf(idx)) || 'termin jeszcze nieznany'}</span>` : '') + `<span class="pl2">${line(0)}${line(1)}</span>` +
+    (lv ? '<span class="upn on">trwa teraz</span>' : isUpset(m) ? `<span class="upn">Niespodzianka${o.top === idx ? ' dnia' : ''}: ${pct(winP(m))} szans przed meczem</span>` : '');
+  return `<div class="mr">${both && !o.pin ? `<button class="mh" data-mr="${idx}" aria-expanded="${open}">${head}</button>` : `<div class="mh">${head}</div>`}${open ? `<div class="mx">${details(idx, o.me)}</div>` : ''}</div>`;
+}
+function feeder(idx, j) { // a place still open: the pair that plays for it, or who most likely gets there
+  let r = 0; while (idx >= off(r + 1)) r++;
+  const at = 2 * (idx - off(r)) + j, f = D.matches[off(r - 1) + at], [who, q] = leader(occ[r][at]);
+  return f.p[0] != null && f.p[1] != null ? f.p.map(x => flag(x) + esc(surname(x))).join(' albo ') : who != null ? `najpewniej ${esc(surname(who))} (${pct(q)})` : 'jeszcze nie wiadomo';
+}
+function details(idx, me) {
+  const m = D.matches[idx], [a, b] = m.p, lv = playing().get(idx);
+  return (m.w != null ? (m.pre != null ? `<p class="meta">Szanse przed meczem: ${esc(surname(a))} ${pct(m.pre)}, ${esc(surname(b))} ${pct(1 - m.pre)}</p>` : '') + matchMore(idx) : lv ? liveStats(lv.stats, a, b) + liveChance(idx, lv) : compare(idx)) +
+    `<p class="go">${m.p.filter(x => x !== me).map(btn).join('')}</p>`;
+}
+function matchMore(idx) { // a finished match: averages, and from the API 180s, checkouts and doubles
+  const m = D.matches[idx], [a, b] = m.p, got = apiStats(idx);
+  const st = got || (m.avg[0] && m.avg[1] ? {threeDartAverage: m.avg} : null);
+  const sets = (m.sets || []).length > 7 ? m.sets.map(([x, y]) => `${x}:${y}`).join(' · ') : ''; // short matches show them in the row
+  const note = [m.api ? 'wynik z API, Wikipedia jeszcze go nie ma' : '', got ? '' : 'statystyki z API pojawiają się kilka minut po meczu'].filter(Boolean).join(' · ');
+  return (sets ? `<p class="meta">Legi w setach: ${sets}</p>` : '') + (st ? liveStats(st, a, b) : '') + (note ? `<p class="meta">${note}</p>` : '');
+}
+function compare(idx) { // a match to come: both players side by side
+  const T = tour(), [a, b] = D.matches[idx].p, one = v => v == null ? '–' : num(v), y26 = z => f26?.players[z] || [];
+  const won = z => { const r = y26(z).filter(q => q[2] != null && q[3] != null); return r.length ? `${r.filter(q => q[2] > q[3]).length} z ${r.length}` : '–'; };
+  const line = (l, f) => `<span>${l}</span><b>${f(a)}</b><b>${f(b)}</b>`;
+  return `<div class="lstats"><span></span><span class="hd1">${esc(surname(a))}</span><span class="hd1">${esc(surname(b))}</span>` + line('Forma', z => one(D.players[z].form)) +
+    (T.has(a) || T.has(b) ? line('Średnia na tych MŚ', z => one(T.has(z) ? METRICS[0][1](T.get(z)) : null)) : '') +
+    line('Najlepsza średnia w 2026', z => one(y26(z).length ? Math.max(...y26(z).map(q => q[1])) : null)) + line('Wygrane mecze w 2026', won) +
+    '</div><p class="meta">Rok 2026 to pięć turniejów, w których Wikipedia podaje średnie: MŚ, UK Open, Grand Prix, Grand Slam i Players Championship Finals.</p>';
 }
 
-// ---- today, race, upsets ----
-function today() {
-  const tk = todayKey(), byDay = new Map();
-  D.matches.forEach((m, idx) => { if (m.day) { const k = dayOf(m.day).getTime(); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(idx); } });
-  const days = [...byDay.keys()].sort((a, b) => a - b);
-  let k = days.find(d => d >= tk), title = 'Dziś na Ally Pally';
-  if (k == null) k = days[days.length - 1];
-  if (k !== tk) title = 'Najbliższy dzień gry';
-  const list = (byDay.get(k) || []).sort((a, b) => (D.matches[a].gmt + D.matches[a].order).localeCompare(D.matches[b].gmt + D.matches[b].order));
-  $('today').innerHTML = `<h2>${title}<small>${k != null ? dayLabel(new Date(k)) : ''} · godziny to początek sesji</small></h2>` + list.map(idx => {
-    const m = D.matches[idx], [a, b] = m.p;
-    const nm = (x, j) => `<span class="${m.w === j ? 'w' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>`;
-    const right = m.w != null ? `<span class="sc">${m.score[0]}:${m.score[1]}</span>` : `<span class="sc" style="font-size:16px;color:var(--muted)">${pct(matchP(a, b, m.r))}</span>`;
-    const pb = m.w == null ? `<span class="pb"><i style="width:${matchP(a, b, m.r) * 100}%"></i><i style="flex:1"></i></span>` : '';
-    const open = m.w != null && openM.has(idx), tag = m.w != null ? ` data-m="${idx}" role="button" tabindex="0" aria-expanded="${open}" title="Kliknij, żeby zobaczyć przebieg meczu"` : '';
-    return `<div class="match"${tag}><time>${plTime(m.gmt)}</time><span class="pp">${nm(a, 0)}${nm(b, 1)}</span>${right}${pb}${open ? `<div class="mx">${matchMore(idx)}</div>` : ''}</div>`;
-  }).join('');
+// ---- days of play ----
+function calendar() { // day → its matches with known players, in playing order, and the rounds played that day
+  const cal = new Map(), at = s => { const k = dayOf(s).getTime(); if (!cal.has(k)) cal.set(k, {list: [], rounds: []}); return cal.get(k); };
+  for (const R of RN) for (const s of D.rounds[R]?.days || []) at(s).rounds.push(R);
+  D.matches.forEach((m, i) => { if (m.day) { const c = at(m.day); c.list.push(i); if (!c.rounds.includes(m.r)) c.rounds.push(m.r); } });
+  for (const c of cal.values()) c.list.sort((a, b) => D.matches[a].gmt.localeCompare(D.matches[b].gmt) || D.matches[a].order - D.matches[b].order);
+  return new Map([...cal].sort((a, b) => a[0] - b[0]));
 }
+const sessions = list => [...new Set(list.map(i => D.matches[i].gmt))].map(g => { const ms = list.filter(i => D.matches[i].gmt === g);
+  return `<div><h3 class="hr">${plTime(g) < '18' ? 'Po południu' : 'Wieczorem'}, od ${plTime(g)}${ms.some(i => D.matches[i].w == null) ? '<span>szansa na wygraną</span>' : ''}</h3><div class="mrs">${ms.map(i => mr(i)).join('')}</div></div>`; });
+function strip(el, html) { // a row of days or rounds; the chosen one stays in sight
+  const at = el.scrollLeft; put(el, html); el.scrollLeft = at;
+  const on = el.querySelector('[aria-pressed=true]'); if (on && (on.offsetLeft < at || on.offsetLeft + on.offsetWidth > at + el.clientWidth)) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
+}
+let mday = null; // chosen day; null = today or the next day of play
+function days() {
+  const cal = calendar(), ks = [...cal.keys()], tk = todayKey(), k = mday ?? ks.find(q => q >= tk) ?? ks.at(-1), {list, rounds} = cal.get(k);
+  strip($('dstrip'), ks.map(q => { const ms = cal.get(q).list, d = new Date(q);
+    return `<button data-day="${q}" aria-pressed="${q === k}"${ms.length ? '' : ' class="emp"'}><small>${q === tk ? 'dziś' : DOW[d.getUTCDay()]}</small><b>${dm(d)}</b>${ms.some(i => D.matches[i].p.some(x => x != null && D.players[x].country === POL)) ? '<i class="plm" role="img" aria-label="gra Polak"></i>' : ''}</button>`; }).join(''));
+  const open = rounds.filter(R => D.matches.some(m => m.r === R && !m.day)); // rounds with pairs still to come
+  const poles = open.map(R => { const r = RN.indexOf(R), ps = D.players.map((_, x) => x).filter(x => D.players[x].country === POL && reachP(x, r) > 0 && !D.matches[off(r) + (x >> (r + 1))].day).sort((a, b) => reachP(b, r) - reachP(a, r));
+    return ps.length ? `<p>Szansa, że zagra ${IN[R]}: ${ps.map(x => `${btn(x)} ${pct(reachP(x, r))}`).join(', ')}</p>` : ''; }).join('');
+  put($('dlist'), `<h2>${k === tk ? 'Dziś, ' + fullDay(k) : cap(fullDay(k))}, ${rounds.map(R => RL[R]).join(' i ')}</h2>` + (list.length ? `<div class="cols">${sessions(list).join('')}</div>` : '') +
+    (open.length ? `<p class="meta">${list.length ? 'Pozostałe pary' : 'Pary'} ${open.map(R => RL[R]).join(' i ')} poznamy po meczach poprzedniej rundy.</p>${poles}` : ''));
+}
+let wround = null; // chosen round index; null = the first round with matches still to play, then the final
+function rounds() {
+  const next = RN.findIndex((_, k) => D.matches.slice(off(k), off(k + 1)).some(m => m.w == null)), r = wround ?? (next < 0 ? 6 : next), R = RN[r];
+  const span = R => { const ds = (D.rounds[R]?.days || []).map(dayOf); return ds.length ? dm(ds[0]) + (ds.length > 1 ? '–' + dm(ds.at(-1)) : '') : ''; };
+  strip($('rstrip'), RN.map((Q, k) => `<button data-wr="${k}" aria-pressed="${k === r}"><b>${RL[Q]}</b><small>${span(Q)}</small></button>`).join(''));
+  const ids = D.matches.map((_, i) => i).slice(off(r), off(r + 1)), ms = ids.map(i => D.matches[i]), by = [...calendar()].map(([k, c]) => [k, c.list.filter(i => ids.includes(i))]).filter(([, l]) => l.length), none = ids.filter(i => !D.matches[i].day);
+  put($('rlist'), `<h2>${cap(RL[R])}<small>rozegrane ${ms.filter(m => m.w != null).length} z ${ms.length}${ms.some(m => m.w != null) ? ', ' + plural(ms.filter(isUpset).length, 'niespodzianka', 'niespodzianki', 'niespodzianek') : ''}</small></h2>` +
+    by.map(([k, l]) => `<h3>${cap(fullDay(k))}</h3><div class="mlist">${l.map(i => mr(i)).join('')}</div>`).join('') + (none.length ? `<h3>${by.length ? 'Pary' : `Pary, ${span(R)}, dokładny termin`} jeszcze ${by.length ? 'bez terminu' : 'nieznany'}</h3><div class="mlist">${none.map(i => mr(i)).join('')}</div>` : ''));
+}
+
+// ---- start: what is on, today, the board, Poles, the title race, the day before ----
+function start() {
+  const cal = calendar(), tk = todayKey(), ks = [...cal].filter(([, c]) => c.list.length).map(([k]) => k), k = ks.find(q => q >= tk) ?? ks.at(-1), y = ks.filter(q => q < k).at(-1);
+  put($('s-live'), liveBox());
+  put($('s-m'), `<h2>${k === tk ? 'Dziś' : k > tk ? 'Najbliższe mecze' : 'Ostatnie mecze'}, ${fullDay(k)}</h2>${sessions(cal.get(k).list).join('')}`);
+  drawBoard();
+  put($('s-p'), poles());
+  put($('s-t'), race());
+  const before = y == null ? [] : cal.get(y).list, top = before.filter(i => isUpset(D.matches[i])).sort((a, b) => winP(D.matches[a]) - winP(D.matches[b]))[0];
+  put($('s-w'), before.length ? `<h2>${y === tk - 864e5 ? 'Wczoraj' : cap(fullDay(y))}</h2><div class="mrs">${before.map(i => mr(i, {top})).join('')}</div>` : '');
+}
+function poles() {
+  const ps = D.players.map((_, i) => i).filter(i => D.players[i].country === POL).sort((a, b) => reachP(b, 7) - reachP(a, 7) || reachP(b, 1) - reachP(a, 1));
+  const rows = ps.map(x => {
+    const l = lostAt(x), nx = l ? null : nextMatch(x), name = `<b>${flag(x)}${esc(D.players[x].name)}</b>`, a = `<a class="pr${l ? ' los' : ''}" href="#gracz-${x}" data-sel="${x}">`;
+    if (l) return `${a}<span>${name}Odpadł ${IN[l.r]}, ${esc(surname(l.opp))} ${l.score}</span></a>`;
+    if (!nx) return `${a}<span>${name}</span></a>`;
+    const m = D.matches[nx.idx], sib = occ[nx.r][(x >> nx.r) ^ 1], [y, q] = leader(sib), pw = [...sib].reduce((s, [z, qz]) => s + qz * matchP(x, z, RN[nx.r]), 0);
+    const opp = q >= 1 ? D.players[y].name : sorted(sib).slice(0, 2).map(([z]) => surname(z)).join(' albo ');
+    return `${a}<span>${name}${RL[m.r]}, ${m.day ? fullDay(dayOf(m.day)) : esc(whenOf(nx.idx))}: ${esc(opp)}<br>Szansa na tytuł: ${pct(reachP(x, 7))}</span><strong>${pct(pw)}<small>na wygraną</small></strong></a>`;
+  });
+  const meets = [];
+  ps.forEach((x, i) => ps.slice(i + 1).forEach(y => { const t = meet(x, y); if (t && t.p >= .005) meets.push(`${esc(surname(x))} – ${esc(surname(y))} ${IN[RN[t.r]]}: ${pct(t.p)}`); }));
+  return '<h2>Polacy</h2>' + rows.join('') + (meets.length ? `<p class="meta">Szansa na polskie derby: ${meets.join(', ')}</p>` : '');
+}
+function race() { // title chances now, and how the first five got there day by day
+  const top = sorted(occ[7][0]).slice(0, 10), five = top.slice(0, 5).map(([x]) => x), H = titleHistory(), col = ['#c98500', '#3987e5', '#e66767', '#9085e9', '#199e70'];
+  let chart = '';
+  if (H.length > 1) {
+    const W = innerWidth < 600 ? 340 : 420, h = 170, L = 34, B = 24, T = 8, mx = Math.ceil(Math.max(.05, ...H.flatMap(q => five.map(x => q.c.get(x) || 0))) * 10) / 10;
+    const X = i => L + i * (W - L - 8) / (H.length - 1), Y = p => T + (1 - p / mx) * (h - T - B), lab = t => t == null ? 'start' : dm(new Date(t)), st = (W - L - 8) / (H.length - 1);
+    chart = `<svg class="rchart" viewBox="0 0 ${W} ${h}" role="img" aria-label="Szanse na tytuł pięciu faworytów po kolejnych dniach gry">` +
+      [0, mx / 2, mx].map(p => `<line class="gr" x1="${L}" x2="${W}" y1="${Y(p)}" y2="${Y(p)}"/><text x="${L - 6}" y="${Y(p) + 4}" text-anchor="end">${Math.round(p * 100)}%</text>`).join('') +
+      H.map((q, i) => i % Math.ceil(H.length / 6) === 0 || i === H.length - 1 ? `<text x="${X(i).toFixed(1)}" y="${h - 5}" text-anchor="${i === H.length - 1 ? 'end' : 'middle'}">${lab(q.t)}</text>` : '').join('') +
+      five.map((x, c) => `<polyline fill="none" stroke="${col[c]}" stroke-width="2.5" stroke-linejoin="round" points="${H.map((q, i) => X(i).toFixed(1) + ',' + Y(q.c.get(x) || 0).toFixed(1)).join(' ')}"/>`).join('') +
+      H.map((q, i) => `<rect x="${(X(i) - st / 2).toFixed(1)}" y="${T}" width="${st.toFixed(1)}" height="${h - T - B}" data-tip="${esc([q.t == null ? 'Przed turniejem' : 'Po dniu ' + lab(q.t), ...five.map(x => surname(x) + ' ' + pct(q.c.get(x) || 0))].join('|'))}"/>`).join('') + '</svg>';
+  }
+  return `<h2>Kto zostanie mistrzem</h2>${chart}` + top.map(([x, p], i) => `<a class="tr2" href="#gracz-${x}" data-sel="${x}"><span>${i < 5 && chart ? `<i class="sw" style="background:${col[i]}"></i>` : ''}${esc(D.players[x].name)}</span><i><u style="width:${p * 100}%"></u></i><b>${pct(p)}</b></a>`).join('');
+}
+
 // ---- bracket: the classic tree, one part at a time; a place without a known player shows who most likely gets there ----
-let dpart = 0; // 0: whole tree; 1–8: the board's sections of 16 players, up to 1/8; 9: from the quarter-finals
+let dpart = matchMedia('(max-width: 760px)').matches ? 1 : 0; // 0: whole tree; 1–8: the board's sections of 16 players, up to 1/8; 9: from the quarter-finals; phones start with one part
 function bracket() {
-  $('dsec').innerHTML = [['Cała', 0], ...[1, 2, 3, 4, 5, 6, 7, 8].map(k => [k, k]), ['Od ćwierćfinału', 9]]
-    .map(([l, v]) => `<button aria-pressed="${v === dpart}" data-dp="${v}"${v >= 1 && v <= 8 ? ` title="Sekcja ${v}, jak na tarczy"` : ''}>${l}</button>`).join('');
+  put($('dsec'), [['Cała', 0], ...[1, 2, 3, 4, 5, 6, 7, 8].map(k => [k, k]), ['Od ćwierćfinału', 9]]
+    .map(([l, v]) => `<button aria-pressed="${v === dpart}" data-dp="${v}"${v >= 1 && v <= 8 ? ` title="Sekcja ${v}, jak na tarczy"` : ''}>${l}</button>`).join(''));
   const rounds = dpart === 0 ? [0, 1, 2, 3, 4, 5, 6] : dpart === 9 ? [4, 5, 6] : [0, 1, 2, 3];
   const span = r => dpart >= 1 && dpart <= 8 ? [(dpart - 1) * (8 >> r), dpart * (8 >> r)] : [0, 64 >> r];
-  const inPlay = new Map((live?.matches || []).map(lm => { const {a, idx} = apiMatch(D, lm.home, lm.away);
-    const st = [0, 1].map(k => Math.max(0, Math.round(numOr(lm.sets?.[k]) ?? 0))); return [idx, D.matches[idx]?.p[0] === a ? st : [st[1], st[0]]]; }));
   const box = (r, i) => {
-    const idx = off(r) + i, m = D.matches[idx], R = RN[r], lv = m.w == null ? inPlay.get(idx) : null;
+    const idx = off(r) + i, m = D.matches[idx], R = RN[r], lv = playing().get(idx);
     const both = m.p[0] != null && m.p[1] != null, p0 = both && m.w == null ? matchP(m.p[0], m.p[1], R) : null;
     const side = j => {
       const x = m.p[j];
       if (x == null) { const [who, q] = leader(occ[r][2 * i + j]); return `<div class="bs"><span class="nm gs">${who != null ? esc(surname(who)) + '?' : '–'}</span><span class="pc">${who != null ? pct(q) : ''}</span></div>`; }
       const cls = (m.w == null ? '' : m.w === j ? ' w' : ' lo') + (D.players[x].country === POL ? ' pl' : '');
-      const right = m.w != null ? `<b>${m.score[j]}</b>` : lv ? `<b>${lv[j]}</b>` : p0 != null ? `<span class="pc">${pct(j ? 1 - p0 : p0)}</span>` : '';
-      return `<div class="bs${cls}"><span class="nm">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>${right}</div>`;
+      const right = m.w != null ? `<b>${m.score[j]}</b>` : lv ? `<b>${lv.sets[j]}</b>` : p0 != null ? `<span class="pc">${pct(j ? 1 - p0 : p0)}</span>` : '';
+      return `<div class="bs${cls}"><span class="nm"><a class="link" href="#drabinka-${x}" data-sel="${x}">${esc(D.players[x].name)}${D.players[x].seed ? `<small>${D.players[x].seed}</small>` : ''}</a></span>${right}</div>`;
     };
     const days = (D.rounds[R] || {}).days || [];
     const when = lv ? '<i class="ldot"></i>teraz gra' : m.day ? dayLabel(dayOf(m.day)) + ' · sesja od ' + plTime(m.gmt) : days.length ? dm(dayOf(days[0])) + (days.length > 1 ? '–' + dm(dayOf(days[days.length - 1])) : '') : '';
-    const up = m.w != null && m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5;
+    const up = isUpset(m);
     const mine = sel != null && m.p.includes(sel), path = sel != null && !mine && m.w == null && idx === off(r) + (sel >> (r + 1)) && reachP(sel, r) > 0;
     return `<div class="bm"><div class="bx${up ? ' sur' : ''}${lv ? ' lv' : ''}${mine ? ' on' : ''}${path ? ' path' : ''}"><div class="bw">${when}${up ? ' · niespodzianka' : ''}</div>${side(0)}${side(1)}</div></div>`;
   };
@@ -584,66 +654,39 @@ function bracket() {
     cols.push(`<div class="dcol"><h3>Mistrz<small>3.01</small></h3><div class="dbody"><div class="bm"><div class="bx champ">${top.map(([x, q]) =>
       `<div class="bs${D.players[x].country === POL ? ' pl' : ''}"><span class="nm">${btn(x)}</span><span class="pc">${q >= 1 ? '' : pct(q)}</span></div>`).join('')}</div></div></div></div>`);
   }
-  $('dtree').innerHTML = cols.join('');
+  put($('dtree'), cols.join(''));
   const played = D.matches.filter(m => m.w != null).length;
-  $('dsum').innerHTML = `Rozegrane ${played} ze 127 meczów. Gdzie para nie jest jeszcze znana, stoi gracz, który najpewniej tam dotrze, i jego szansa. Kliknij nazwisko, żeby zaznaczyć drogę gracza${sel != null ? ' (teraz: ' + esc(D.players[sel].name) + '; kliknij je jeszcze raz, żeby zdjąć)' : ''}.` +
-    (dpart >= 1 && dpart <= 8 ? ` Zwycięzca sekcji ${dpart} gra w ćwierćfinale ze zwycięzcą sekcji ${dpart % 2 ? dpart + 1 : dpart - 1}.` : '');
+  put($('dsum'), (sel != null ? `Zaznaczona droga: ${esc(D.players[sel].name)}. <a class="link" href="#gracz-${sel}">Strona gracza</a>. Kliknij nazwisko jeszcze raz, żeby zdjąć zaznaczenie.` : `Rozegrane ${played} ze 127 meczów. Gdzie para nie jest jeszcze znana, stoi gracz, który najpewniej tam dotrze, i jego szansa. Kliknij nazwisko, żeby zaznaczyć drogę gracza.`) +
+    (dpart >= 1 && dpart <= 8 ? ` Zwycięzca sekcji ${dpart} gra w ćwierćfinale ze zwycięzcą sekcji ${dpart % 2 ? dpart + 1 : dpart - 1}.` : ''));
 }
 let apiIx = {};
 function apiStats(idx) { // the API's statistics of a finished match, players in the draw's order; null when there are none yet
   if (apiIx.live !== live || apiIx.D !== D) {
     const by = new Map();
     for (const d of live?.done || []) { const {a, idx: i} = apiMatch(D, d.home, d.away); if (i < 0 || !d.stats || typeof d.stats !== 'object') continue;
-      by.set(i, D.matches[i].p[0] === a ? d.stats : Object.fromEntries(Object.entries(d.stats).map(([k, v]) => [k, Array.isArray(v) ? [v[1], v[0]] : v]))); }
+      by.set(i, inOrder(d.stats, D.matches[i].p[0] === a)); }
     apiIx = {live, D, by};
   }
   return apiIx.by.get(idx) || null;
-}
-const openM = new Set(); // finished matches opened in "Dziś"
-function matchMore(idx) { // a finished match: legs in every set, averages, and from the API 180s, checkouts and doubles
-  const m = D.matches[idx], [a, b] = m.p, got = apiStats(idx);
-  const st = got || (m.avg[0] && m.avg[1] ? {threeDartAverage: m.avg} : null);
-  const sets = (m.sets || []).map(([x, y]) => `${x}:${y}`).join(' · ');
-  const note = [m.api ? 'wynik z API, Wikipedia jeszcze go nie ma' : '', got ? '' : 'statystyki z API pojawiają się kilka minut po meczu'].filter(Boolean).join(' · ');
-  return (sets ? `<p class="meta">Legi w setach: ${sets}</p>` : '') + (st ? liveStats(st, a, b) : '') + (note ? `<p class="meta">${note}</p>` : '');
-}
-function race() {
-  const top = sorted(occ[7][0]).slice(0, 10), ids0 = top.slice(0, 5).map(([x]) => x);
-  const hist = titleHistory().map(pt => ({top: Object.fromEntries(ids0.map(x => [x, pt.c.get(x) || 0]))})); // replayed day by day in the browser
-  let chart = '';
-  if (hist.length > 1) {
-    const ids = ids0, W = 320, H = 120, cols = ['#f4c542', '#13a35a', '#e5484d', '#6cb6ff', '#efe4c8'];
-    const mx = Math.max(.05, ...hist.flatMap(h => ids.map(x => h.top[x] || 0)));
-    const X = i => 6 + i * (W - 12) / (hist.length - 1), Y = p => H - 6 - p / mx * (H - 12);
-    chart = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin:6px 0 10px" role="img" aria-label="Szanse na tytuł w czasie">` +
-      ids.map((x, c) => `<polyline fill="none" stroke="${cols[c]}" stroke-width="2.5" points="${hist.map((h, i) => X(i).toFixed(1) + ',' + Y(h.top[x] || 0).toFixed(1)).join(' ')}"/>`).join('') + '</svg>' +
-      `<p class="legend">${ids.map((x, c) => `<span><i style="background:${cols[c]}"></i>${esc(surname(x))}</span>`).join('')}</p>`;
-  }
-  $('race').innerHTML = `<h2>Wyścig o tytuł<small>${Object.keys(forced).length ? 'scenariusz „co jeśli”' : hist.length > 1 ? 'szanse po każdym dniu gry, od startu' : 'wykres zacznie się rysować po pierwszym dniu gry'}</small></h2>${chart}<div class="race">${top.map(([x, p]) => bar(btn(x), p)).join('')}</div>`;
-}
-function upsets() {
-  const ups = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.pre != null).map(({m, idx}) => ({m, idx, p: m.w === 0 ? m.pre : 1 - m.pre}));
-  ups.sort((a, b) => a.p - b.p);
-  const lastDay = ups.filter(u => u.m.day).map(u => dayOf(u.m.day).getTime()).reduce((a, b) => Math.max(a, b), 0);
-  const ofDay = ups.find(u => u.m.day && dayOf(u.m.day).getTime() === lastDay);
-  const row = (u, tag) => { const w = u.m.p[u.m.w], l = u.m.p[1 - u.m.w];
-    return `<div class="up">${tag ? '<span class="chip" style="border-color:var(--gold);color:var(--gold)">' + tag + '</span>' : ''}<b>${btn(w)}</b> pokonał ${btn(l)} ${u.m.score[u.m.w]}:${u.m.score[1 - u.m.w]}<span class="meta">${RL[u.m.r]} · szansa przed meczem ${pct(u.p)}</span></div>`; };
-  $('upsets').innerHTML = `<h2>Niespodzianki<small>zwycięzcy z najmniejszą szansą przed meczem</small></h2>` +
-    (ofDay && ofDay.p < .5 ? row(ofDay, 'dnia') : '') + ups.filter(u => u !== ofDay && u.p < .5).slice(0, 5).map(u => row(u)).join('');
 }
 
 // ---- what if ----
 function wiBar() {
   const n = Object.keys(forced).length, b = $('wibar');
-  b.hidden = !wi && !n;
-  const pl = n === 1 ? 'wymyślony wynik' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'wymyślone wyniki' : 'wymyślonych wyników';
-  b.innerHTML = wi ? `<span><b>Co jeśli:</b> kliknij gracza na tarczy, żeby przepchnąć go o rundę dalej.${n ? ' Masz ' + n + ' ' + pl + '.' : ''}</span>${n ? '<button id="wiclear">wyczyść</button>' : ''}`
-    : n ? `<span>Pokazuję scenariusz, w którym masz ${n} ${pl}.</span><button id="wiclear">wyczyść</button>` : '';
+  b.hidden = !n && !(wi && view === 'tarcza');
+  const made = plural(n, 'wymyślony wynik', 'wymyślone wyniki', 'wymyślonych wyników');
+  put(b, wi && view === 'tarcza' ? `<span><b>Co jeśli:</b> kliknij gracza na tarczy, żeby przepchnąć go o rundę dalej.${n ? ' Masz ' + made + '.' : ''}</span>${n ? '<button id="wiclear">wyczyść</button>' : ''}`
+    : n ? `<span>Szanse na całej stronie liczę dla scenariusza „co jeśli”: ${made}.</span><button id="wiclear">wyczyść</button>` : '');
 }
 
-// ---- render & events ----
+// ---- render ----
 const justDone = new Set();
-function render() { compute(); drawBoard(); card(); poles(); today(); race(); upsets(); bracket(); results(); stats(); players(); schedule(); livev(); countries(); wiBar(); stamp(); }
+function render() { compute(); draw(); }
+function draw() { // the view on screen, and what is the same in every view
+  DRAW[view]();
+  $('nav').firstElementChild.classList.toggle('air', playing().size > 0); $('nav').firstElementChild.title = playing().size ? 'Trwa mecz' : '';
+  wiBar(); stamp();
+}
 
 // ---- countries: how many players of each country are still in ----
 const CTRY = {ENG: 'Anglia', NED: 'Holandia', GER: 'Niemcy', SCO: 'Szkocja', AUS: 'Australia', SWE: 'Szwecja', WAL: 'Walia', IRL: 'Irlandia', USA: 'USA', POL: 'Polska',
@@ -655,9 +698,9 @@ function countries() {
   const rows = [...by].map(([c, xs]) => ({c, xs: xs.sort((a, b) => isOut(a) - isOut(b) || reachP(b, 7) - reachP(a, 7)), live: xs.filter(x => !isOut(x)).length}))
     .sort((a, b) => b.live - a.live || b.xs.length - a.xs.length || a.c.localeCompare(b.c, 'pl'));
   const alive = rows.filter(r => r.live).length;
-  $('v-kraje').innerHTML = `<p class="meta">${rows.length} ${rows.length % 10 >= 2 && rows.length % 10 <= 4 && (rows.length % 100 < 12 || rows.length % 100 > 14) ? 'kraje' : 'krajów'} na starcie, w grze jeszcze ${alive}. Kraje od największej liczby graczy, którzy jeszcze grają.</p><div class="kgrid">` +
-    rows.map(r => `<div class="kcard${r.c === 'Polska' ? ' pl' : ''}"><h3>${esc(r.c)} <b>${r.live}/${r.xs.length}</b></h3><span class="meta">gra jeszcze ${r.live} z ${r.xs.length}</span>` +
-      `<div class="kn">${r.xs.map(x => `<span class="${isOut(x) ? 'out' : ''}">${btn(x)}</span>`).join('')}</div></div>`).join('') + '</div>';
+  put($('v-kraje'), `<p class="meta">${plural(rows.length, 'kraj', 'kraje', 'krajów')} na starcie, w grze jeszcze ${alive}. Liczba przy kraju: ilu graczy jeszcze gra z ilu na starcie.</p><div class="kgrid">` +
+    rows.map(r => `<div class="kcard"><h3><span>${r.c === 'Polska' ? '<i class="plm"></i>' : ''}${esc(r.c)}</span> <b>${r.live}/${r.xs.length}</b></h3>` +
+      `<div class="kn">${r.xs.map(x => `<span class="${isOut(x) ? 'out' : ''}">${btn(x)}</span>`).join('')}</div></div>`).join('') + '</div>');
 }
 
 function liveStats(st, a, b, ha, hb) { // match statistics in play; every value from outside is turned into a number first
@@ -668,7 +711,7 @@ function liveStats(st, a, b, ha, hb) { // match statistics in play; every value 
     .filter(([, k]) => Array.isArray(st[k]));
   if (!rows.length) return '';
   const who = (x, raw) => esc(x != null ? surname(x) : raw || '');
-  return `<div class="lstats"><span></span><span class="hd">${who(a, ha)}</span><span class="hd">${who(b, hb)}</span>` +
+  return `<div class="lstats"><span></span><span class="hd1">${who(a, ha)}</span><span class="hd1">${who(b, hb)}</span>` +
     rows.map(([l, k, fmt]) => `<span>${l}</span><b>${fmt(st[k][0])}</b><b>${fmt(st[k][1])}</b>`).join('') + '</div>';
 }
 setInterval(() => { const el = $('lage'); if (el && live?.t) { const s = Math.max(0, Math.round((Date.now() - Date.parse(live.t)) / 1000));
@@ -706,65 +749,35 @@ function withApi(j) { // finished matches the API has and Wikipedia not yet; onc
   return out;
 }
 async function loadLive() {
-  if (!LIVE_URL) return;
   try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); const j = await r.json(); if (j.matches) live = j; liveErr = r.ok ? null : j.error || 'błąd ' + r.status; }
   catch (err) { liveErr = 'brak połączenia'; }
-  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); stats(); players(); } }
+  if (D) { if (rebuild()) render(); else draw(); }
 }
-function livev() {
-  const el = $('v-zywo');
-  const rows = (live?.matches || []).map(lm => ({lm, ...apiMatch(D, lm.home, lm.away)}));
-  const dot = rows.length ? '<i class="ldot"></i>' : '';
-  $('views').querySelector('[data-view="zywo"]').innerHTML = 'Na żywo' + dot;
-  const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : null;
-  const apiErr = live?.error ? 'ostatnie pytanie do API nie powiodło się (' + esc(live.error) + ')' : '';
-  let html = `<p class="meta lupd">${when ? `Wynik z API sprawdzony o <b>${when}</b> (<span id="lage"></span>)` : 'Brak danych z API'}${liveErr ? ' · ' + esc(liveErr) : ''}${apiErr ? ' · ' + apiErr : ''}. ` +
-    `Funkcja pyta API co minutę od 12:00 do 2:59: o wyniki trwających meczów, statystyki najwyżej 4 z nich, mecze dnia i statystyki jednego zakończonego meczu, czyli najwyżej 7 razy na minutę przy limicie planu 20; strona odświeża się co minutę. Wynik zakończonego meczu trafia do drabinki i szans od razu, zanim wpisze go Wikipedia. Szansa liczona od bieżącego wyniku w setach i legach.</p>`;
-  if (!LIVE_URL) html += '<p>Połączenie z wynikami na żywo jeszcze nie działa.</p>';
-  else if (!rows.length) {
-    const tk = Date.now(), next = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w == null && m.day && m.p[0] != null && m.p[1] != null)
-      .map(o => ({...o, t: dayOf(o.m.day).getTime() + (+o.m.gmt.slice(0, 2) * 60 + +o.m.gmt.slice(3)) * 60e3 + o.m.order}))
-      .filter(o => o.t + 6 * 3600e3 > tk).sort((x, y) => x.t - y.t)[0];
-    html += `<p>Teraz nie trwa żaden mecz mistrzostw.</p>` + (next ? `<p class="meta">Najbliższy: ${esc(whenOf(next.idx))}</p><div class="rlist">${resRow(next.idx)}</div>` : '');
-  } else html += '<div class="lgrid">' + rows.map(({lm, a, b, idx}) => {
-    // every number from outside goes through num0 before it reaches the markup
-    const num0 = v => Number.isFinite(+v) ? Math.max(0, Math.round(+v)) : 0, leg = (j, k) => num0(lm.legs?.[j]?.['period' + k]);
-    const sets = [num0(lm.sets?.[0]), num0(lm.sets?.[1])], pts = [0, 1].map(j => lm.point?.[j] == null ? '' : num0(lm.point[j]));
-    const m = D.matches[idx], R = m ? m.r : 'R1', n = Math.min(sets[0] + sets[1] + 1, 13);
-    const legNow = [leg(0, n), leg(1, n)];
-    const past = Array.from({length: n - 1}, (_, i) => `${leg(0, i + 1)}:${leg(1, i + 1)}`).join(' · ');
-    const nm = (x, raw) => x != null ? `<span class="nmx${D.players[x].country === POL ? ' pl' : ''}">${btn(x)}</span>` : `<span class="nmx">${esc(raw)}</span>`;
-    const side = (j, x, raw) => `<span>${lm.serving === (j ? 'away' : 'home') ? '<i class="thr" title="rzuca"></i>' : ''}</span>${nm(x, raw)}<span class="st">${sets[j]}</span><span class="lg">${legNow[j]}</span><span class="pt">${pts[j]}</span>`;
-    const p = a != null && b != null ? WikiDarts.liveP(D.players[a].form, D.players[b].form, R, D.model, sets, legNow) : null;
-    return `<div class="lcard"><div class="rw">${m ? RL[R] + ' · ' + esc(whenOf(idx)) : 'mistrzostwa świata'}${past ? ' · sety ' + past : ''}</div>` +
-      `<div class="lsb"><span></span><span></span><span class="hd">sety</span><span class="hd">legi</span><span class="hd">zostało</span>${side(0, a, lm.home)}${side(1, b, lm.away)}</div>` +
-      liveStats(lm.stats, a, b, lm.home, lm.away) +
-      (p != null ? `<div class="lchance"><span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span></div><div class="rw">szansa na wygraną teraz · przed meczem ${pct(matchP(a, b, R))} : ${pct(1 - matchP(a, b, R))}</div>` : '') + '</div>';
-  }).join('') + '</div>';
-  el.innerHTML = html;
+let liveIx = {};
+function playing() { // matches in play: index → sets, legs of every set and statistics, players in the draw's order
+  if (liveIx.live === live && liveIx.D === D) return liveIx.by;
+  const n0 = v => Math.max(0, Math.round(numOr(v) ?? 0)), by = new Map(); // every number from outside goes through n0 before it reaches the markup
+  for (const lm of live?.matches || []) { const {a, b, idx} = apiMatch(D, lm.home, lm.away), m = D.matches[idx]; if (!m || m.w != null) continue;
+    const o = v => m.p[0] === a ? v : [v[1], v[0]], sets = [n0(lm.sets?.[0]), n0(lm.sets?.[1])], n = Math.min(sets[0] + sets[1] + 1, 13);
+    by.set(idx, {sets: o(sets), legs: Array.from({length: n}, (_, k) => o([0, 1].map(j => n0(lm.legs?.[j]?.['period' + (k + 1)])))), pts: o([0, 1].map(j => lm.point?.[j] == null ? '' : n0(lm.point[j]))),
+      serve: lm.serving === 'home' || lm.serving === 'away' ? ((lm.serving === 'home') === (m.p[0] === a) ? 0 : 1) : null, stats: inOrder(lm.stats, m.p[0] === a)}); }
+  liveIx = {live, D, by};
+  return by;
 }
-
-// ---- schedule: every day with its sessions; days still without pairings come as round dates ----
-function schedule() {
-  const tk = todayKey(), byDay = new Map();
-  D.matches.forEach((m, idx) => { if (m.day) { const k = dayOf(m.day).getTime(); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(idx); } });
-  const days = [...byDay.keys()].sort((a, b) => a - b), past = days.filter(k => k < tk), coming = days.filter(k => k >= tk);
-  const day = k => {
-    const list = byDay.get(k).sort((a, b) => (D.matches[a].gmt + String(D.matches[a].order).padStart(2, '0')).localeCompare(D.matches[b].gmt + String(D.matches[b].order).padStart(2, '0')));
-    const poles = [...new Set(list.flatMap(idx => D.matches[idx].p.filter(x => x != null && D.players[x].country === POL)))];
-    const sess = [...new Set(list.map(idx => D.matches[idx].gmt))];
-    return `<div class="tday"><h2>${dayLabel(new Date(k))}</h2>${poles.map(x => `<span class="chip plc">gra ${esc(surname(x))}</span>`).join('')}</div>` +
-      sess.map(g => `<p class="tsess">sesja od ${plTime(g)}</p><div class="rlist">${list.filter(idx => D.matches[idx].gmt === g).map(resRow).join('')}</div>`).join('');
-  };
-  // rounds with days but no known pairings yet
-  const later = RN.filter(R => (D.rounds[R] || {}).days?.length && !D.matches.some(m => m.r === R && m.day)).map(R => {
-    const ds = D.rounds[R].days.map(dayOf), span = ds.length > 1 ? dm(ds[0]) + '–' + dm(ds[ds.length - 1]) : dayLabel(ds[0]);
-    const pl = D.players.map((_, x) => x).filter(x => D.players[x].country === POL && reachP(x, RN.indexOf(R)) > 0).sort((a, b) => reachP(b, RN.indexOf(R)) - reachP(a, RN.indexOf(R)));
-    return `<div><b>${RL[R]}</b> · ${span}${pl.length ? ' · ' + pl.map(x => `${esc(surname(x))} ${pct(reachP(x, RN.indexOf(R)))}`).join(', ') + ' szansy, że zagra' : ''}</div>`;
-  });
-  $('v-terminarz').innerHTML = `<p class="meta">Godziny to początek sesji po polsku; w sesji mecze idą po kolei. Polacy są wyróżnieni na czerwono.</p>` +
-    (past.length ? `<details><summary class="meta" style="cursor:pointer;margin-top:10px">wcześniejsze dni: ${past.length}</summary>${past.map(day).join('')}</details>` : '') +
-    coming.map(day).join('') + (later.length ? `<div class="tday"><h2>Kolejne rundy</h2></div><p class="meta">Pary i godziny meczów pojawią się, gdy wyjdą z wcześniejszych rund.</p><div class="tnext">${later.join('')}</div>` : '');
+const inOrder = (st, same) => !st || typeof st !== 'object' ? null : same ? st : Object.fromEntries(Object.entries(st).map(([k, v]) => [k, Array.isArray(v) ? [v[1], v[0]] : v]));
+function liveChance(idx, lv) { // chance to win from the score as it stands
+  const m = D.matches[idx], [a, b] = m.p, p = WikiDarts.liveP(D.players[a].form, D.players[b].form, m.r, D.model, lv.sets, lv.legs.at(-1)), q = matchP(a, b, m.r);
+  return `<div><div class="pbar">${pct(p)}<span><i style="width:${p * 100}%"></i></span>${pct(1 - p)}</div><p class="meta">Szansa teraz; przed meczem ${pct(q)} i ${pct(1 - q)}</p></div>`;
+}
+function liveBox() { // on top of the start view, only while something is on or the API does not answer
+  const on = [...playing()], err = liveErr || (live?.error ? 'ostatnie zapytanie do API nie powiodło się' : '');
+  if (!on.length) return err ? `<p class="meta">Wyniki na żywo chwilowo niedostępne (${esc(err)}). Wyniki z Wikipedii działają dalej.</p>` : '';
+  const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : '';
+  return `<h2><i class="ldot"></i>${on.length > 1 ? 'Trwają mecze' : 'Trwa mecz'}</h2><div class="lgrid">` + on.map(([idx, lv]) => { const m = D.matches[idx];
+    const side = j => `<span>${lv.serve === j ? '<i class="thr" style="display:block" title="rzuca"></i>' : ''}</span><span class="nmx">${flag(m.p[j])}${btn(m.p[j])}</span><span class="st1">${lv.sets[j]}</span><span class="lg">${lv.legs.at(-1)[j]}</span><span class="pt">${lv.pts[j]}</span>`;
+    const past = lv.legs.slice(0, -1).map(q => q.join(':')).join(' · ');
+    return `<div class="lcard"><div><div class="rw">${RL[m.r]} · ${esc(whenOf(idx))}${past ? '<br>Legi w setach: ' + past : ''}</div><div class="lsb"><span></span><span></span><span class="hd1">sety</span><span class="hd1">legi</span><span class="hd1">zostało</span>${side(0)}${side(1)}</div>${liveChance(idx, lv)}</div>` + liveStats(lv.stats, ...m.p) + '</div>'; }).join('') +
+    `</div><p class="meta">${when ? `Wynik sprawdzony o ${when} (<span id="lage"></span>)` : ''}${err ? ' · ' + esc(err) : ''}</p>`;
 }
 
 // ---- players: everyone, or one player's page ----
@@ -772,19 +785,19 @@ function players() {
   const el = $('v-gracze');
   if (sel == null) {
     const ps = D.players.map((_, x) => x).sort((a, b) => isOut(a) - isOut(b) || reachP(b, 7) - reachP(a, 7) || reachP(b, 1) - reachP(a, 1));
-    el.innerHTML = `<p class="meta">Wszyscy gracze, od największej szansy na tytuł. Kliknij, żeby otworzyć stronę gracza.</p><div class="glist">` + ps.map(x => { const P = D.players[x], l = lostAt(x);
-      return `<button class="gchip${l ? ' out' : ''}${P.country === POL ? ' pl' : ''}" data-sel="${x}"><b>${esc(P.name)}</b><span class="pc">${l ? '–' : pct(reachP(x, 7))}</span><small>${esc(P.country)}${P.seed ? ' · rozstawienie ' + P.seed : ''}${l ? ' · odpadł ' + IN[l.r] : ''}</small></button>`; }).join('') + '</div>';
+    put(el, `<p class="meta">Od największej szansy na tytuł.</p><div class="glist">` + ps.map(x => { const P = D.players[x], l = lostAt(x);
+      return `<a class="gchip${l ? ' out' : ''}" href="#gracz-${x}" data-sel="${x}"><b>${flag(x)}${esc(P.name)}</b><span class="pc">${l ? '–' : pct(reachP(x, 7))}</span><small>${esc(CTRY[P.country] || P.country)}${P.seed ? ' · rozstawienie ' + P.seed : ''}${l ? ' · odpadł ' + IN[l.r] : ''}</small></a>`; }).join('') + '</div>');
     return;
   }
   const x = sel, lost = lostAt(x), nx = lost ? null : nextMatch(x);
   const played = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null && m.p.includes(x)).map(o => o.idx).reverse();
   const h = titleHistory().map(pt => ({t: pt.t, p: pt.c.get(x) || 0})), flat = lost && Math.max(...h.map(q => q.p)) < .005;
   const way = lost ? '' : `<div class="panel">${cardSteps(x)}${cardWay(x)}</div>`; // beside the form, or under the next match while he has not played yet
-  el.innerHTML = `<p><button class="link" data-glist="1">← wszyscy gracze</button></p>${cardHead(x)}<div class="gcols"><div>` +
-    (nx ? nextPanel(x, nx.idx) : '') + (played.length ? tourPanel(x) : '') +
-    (played.length ? `<div class="panel"><h2>Mecze na MŚ</h2>${played.map(i => `<div class="gm">${resRow(i)}<div class="mx">${matchMore(i)}</div></div>`).join('')}</div>` : way) +
+  put(el, `<a class="back link" href="#gracze">Wszyscy gracze</a>${cardHead(x)}<a class="tbtn" href="#tarcza-${x}">Pokaż na tarczy</a><div class="gcols"><div>` +
+    (nx ? `<div class="panel"><h2>Następny mecz</h2><div class="mrs">${mr(nx.idx, {when: true, pin: true, me: x})}</div></div>` : '') + (played.length ? tourPanel(x) : '') +
+    (played.length ? `<div class="panel"><h2>Mecze na MŚ</h2><div class="mrs">${played.map(i => mr(i, {when: true, pin: true, me: x})).join('')}</div></div>` : way) +
     `</div><div>${formPanel(x)}${played.length ? way : ''}` +
-    (flat ? '' : `<div class="panel"><h2>Szansa na tytuł dzień po dniu<small>przeliczona po każdym dniu gry, z formą, jaką gracz miał tego dnia</small></h2>${chart(h)}</div>`) + '</div></div>';
+    (flat ? '' : `<div class="panel"><h2>Szansa na tytuł dzień po dniu<small>przeliczona po każdym dniu gry, z formą, jaką gracz miał tego dnia</small></h2>${chart(h)}</div>`) + '</div></div>');
 }
 function tour() { // every player's sums over his matches at this World Championship
   const T = new Map();
@@ -808,23 +821,10 @@ function tourPanel(x) { // his numbers against everyone who has played: one dot 
     const rank = 1 + vs.filter(q => q > v).length;
     return `<div class="mt"><span>${label}</span><b>${fmt ? fmt(v, me) : v}</b><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" data-metric="${k}" role="img" aria-label="${label}: ${rank}. miejsce wśród ${all.length} graczy">` +
       `<line x1="8" x2="${W - 8}" y1="${H / 2}" y2="${H / 2}"/>${all.filter(([y]) => y !== x).map(([, q]) => `<path d="M${X(q).toFixed(1)} ${H / 2}h0"/>`).join('')}<path class="me" d="M${X(v).toFixed(1)} ${H / 2}h0"/></svg><span class="rk">${rank}. z ${all.length}</span></div>`; }).join('');
-  return `<div class="panel"><h2>Na tych mistrzostwach<small>${me.w} ${me.w === 1 ? 'wygrany mecz' : me.w > 1 && me.w < 5 ? 'wygrane mecze' : 'wygranych meczów'}, sety ${me.sets.join(':')}, legi ${me.legs.join(':')}. Kropki to wszyscy, którzy już grali, złota to ${esc(surname(x))}; dalej w prawo, tym lepiej.</small></h2><div class="mts">${rows}</div></div>`;
-}
-function nextPanel(x, idx) { // the next match and, once the rival is known, both players side by side
-  const m = D.matches[idx], y = m.p[0] === x ? m.p[1] : m.p[0];
-  let cmp = '';
-  if (y != null && m.p.includes(x)) {
-    const T = tour(), [a, b] = m.p, one = v => v == null ? '–' : num(v), y26 = z => f26?.players[z] || [];
-    const won = z => { const r = y26(z).filter(q => q[2] != null && q[3] != null); return r.length ? `${r.filter(q => q[2] > q[3]).length} z ${r.length}` : '–'; };
-    const line = (l, f) => `<span>${l}</span><b>${f(a)}</b><b>${f(b)}</b>`;
-    cmp = `<div class="lstats"><span></span><span class="hd">${esc(surname(a))}</span><span class="hd">${esc(surname(b))}</span>` + line('Forma', z => one(D.players[z].form)) +
-      (T.has(a) || T.has(b) ? line('Średnia na tych MŚ', z => one(T.has(z) ? METRICS[0][1](T.get(z)) : null)) : '') +
-      line('Najlepsza średnia w 2026', z => one(y26(z).length ? Math.max(...y26(z).map(q => q[1])) : null)) + line('Wygrane mecze w 2026', won) + '</div><p class="meta">Rok 2026 to pięć turniejów, w których Wikipedia podaje średnie: MŚ, UK Open, Grand Prix, Grand Slam i Players Championship Finals.</p>';
-  }
-  return `<div class="panel"><h2>Następny mecz</h2>${resRow(idx)}${cmp}</div>`;
+  return `<div class="panel"><h2>Na tych mistrzostwach<small>${plural(me.w, 'wygrany mecz', 'wygrane mecze', 'wygranych meczów')}, sety ${me.sets.join(':')}, legi ${me.legs.join(':')}. Kropki to wszyscy, którzy już grali, złota to ${esc(surname(x))}; dalej w prawo, tym lepiej.</small></h2><div class="mts">${rows}</div></div>`;
 }
 let f26 = null; // form2026.json: {events, players: {number: [[event, average, won, lost, rival, his average]]}}
-fetch('form2026.json').then(r => r.ok ? r.json() : null).then(j => { f26 = j; if (D) players(); }).catch(() => {});
+fetch('form2026.json').then(r => r.ok ? r.json() : null).then(j => { f26 = j; if (D) draw(); }).catch(() => {});
 const EV = ['MŚ 2026', 'UK Open', 'Grand Prix', 'Grand Slam', 'PC Finals', 'MŚ 2027'];
 function formRows(x) { // every televised match with an average: five tournaments of 2026, then this one
   const rows = (f26?.players[x] || []).map(([t, a, us, them, opp, oa]) => ({t, a, us, them, opp, oa}));
@@ -850,8 +850,8 @@ function formPanel(x) {
   return `<div class="panel"><h2>Forma: ${num(P.form)}<small>średnie z pięciu turniejów 2026 i z tych MŚ; pełna kropka to wygrana, pusta porażka, linia to forma, z której strona liczy szanse</small></h2>` +
     `<svg class="fchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Średnie w ${rows.length} meczach od MŚ 2026">${g}</svg><details class="fl26"><summary>Wszystkie mecze ze średnią: ${rows.length}</summary>${list}</details></div>`;
 }
-function chart(pts) { // line of one player's title chance over the days of play, scaled to his own maximum; a narrower drawing on phones keeps the labels readable
-  const W = innerWidth < 600 ? 360 : 640, H = innerWidth < 600 ? 170 : 190, L = 10, R = 54, T = 18, B = 26, mx = Math.max(...pts.map(q => q.p), 1e-4) * 1.15;
+function chart(pts) { // line of one player's title chance over the days of play, scaled to his own maximum
+  const W = innerWidth < 600 ? 360 : 420, H = 180, L = 10, R = 54, T = 18, B = 26, mx = Math.max(...pts.map(q => q.p), 1e-4) * 1.15;
   const X = i => L + (pts.length > 1 ? i * (W - L - R) / (pts.length - 1) : (W - L - R) / 2), Y = p => T + (1 - p / mx) * (H - T - B);
   const line = pts.map((q, i) => `${X(i).toFixed(1)},${Y(q.p).toFixed(1)}`).join(' ');
   const lab = t => t == null ? 'start' : t ? dm(new Date(t)) : '?';
@@ -867,10 +867,11 @@ function chart(pts) { // line of one player's title chance over the days of play
 
 // ---- tournament statistics (Wikipedia; 180s and checkouts come with the API) ----
 const num = v => v.toFixed(2).replace('.', ',');
+const srow = (big, x, meta) => `<a class="srow" href="#gracz-${x}" data-sel="${x}"><span class="big">${big}</span><span>${flag(x)}${esc(D.players[x].name)}</span><span class="meta">${meta}</span></a>`;
 function stats() {
   const ms = D.matches.filter(m => m.w != null);
   const avgs = ms.flatMap(m => [0, 1].filter(j => m.avg[j]).map(j => ({x: m.p[j], o: m.p[1 - j], a: m.avg[j], m, j})));
-  const ups = ms.filter(m => m.pre != null).map(m => ({m, p: m.w === 0 ? m.pre : 1 - m.pre})).filter(u => u.p < .5).sort((a, b) => a.p - b.p);
+  const ups = ms.filter(isUpset).sort((a, b) => winP(a) - winP(b));
   const last = ms.filter(m => Math.min(...m.score) === D.model.sets[m.r] - 1).sort((a, b) => (b.day ? dayOf(b.day) : 0) - (a.day ? dayOf(a.day) : 0));
   const per = new Map(); avgs.forEach(v => { const e = per.get(v.x) || {s: 0, n: 0}; e.s += v.a; e.n++; per.set(v.x, e); });
   const mean = avgs.length ? avgs.reduce((s, v) => s + v.a, 0) / avgs.length : 0;
@@ -887,119 +888,107 @@ function stats() {
   const tiles = [[ms.length, 'rozegrane mecze'], [mean ? num(mean) : '–', 'średnia wszystkich meczów'], [avgs.filter(v => v.a >= 100).length, 'średnie 100 i więcej'],
     [sm.length ? n180 : '–', `180-tki · ${sm.length} z ${ms.length} meczów`], [cmax || '–', 'najwyższy checkout'],
     [ups.length, 'niespodzianki'], [last.length, 'mecze do ostatniego seta'], [ms.filter(m => Math.min(...m.score) === 0).length, 'mecze bez straty seta']];
-  $('stiles').innerHTML = tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
+  put($('stiles'), tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join(''));
   const res = m => `${RL[m.r]} · ${m.score[0]}:${m.score[1]}`;
-  $('savg').innerHTML = '<h2>Najwyższe średnie<small>średnia trzech lotek w jednym meczu</small></h2>' + avgs.sort((a, b) => b.a - a.a).slice(0, 10).map(v =>
-    `<div class="srow"><span class="big">${num(v.a)}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
-  $('splayer').innerHTML = '<h2>Średnia w turnieju<small>średnia ze wszystkich meczów gracza na tych MŚ</small></h2>' + (![...per.values()].some(e => e.n > 1) ? '<p class="meta">Na razie każdy zagrał najwyżej jeden mecz, więc ta lista jest taka sama jak najwyższe średnie. Rozjedzie się po pierwszych meczach 1/32.</p>' : '') + [...per].filter(() => [...per.values()].some(e => e.n > 1)).sort((a, b) => b[1].s / b[1].n - a[1].s / a[1].n).slice(0, 10).map(([x, e]) =>
-    `<div class="srow"><span class="big">${num(e.s / e.n)}</span><span>${btn(x)}</span><span class="meta">${e.n} ${e.n === 1 ? 'mecz' : e.n < 5 ? 'mecze' : 'meczów'}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
-  const meczy = n => n + ' ' + (n === 1 ? 'mecz' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'mecze' : 'meczów');
+  put($('savg'), '<h2>Najwyższe średnie<small>średnia trzech lotek w jednym meczu</small></h2>' + avgs.sort((a, b) => b.a - a.a).slice(0, 10).map(v =>
+    srow(num(v.a), v.x, `z ${esc(surname(v.o))} · ${res(v.m)}`)).join(''));
+  put($('splayer'), '<h2>Średnia w turnieju<small>średnia ze wszystkich meczów gracza na tych MŚ</small></h2>' + (![...per.values()].some(e => e.n > 1) ? '<p class="meta">Na razie każdy zagrał najwyżej jeden mecz, więc ta lista jest taka sama jak najwyższe średnie. Rozjedzie się po pierwszych meczach 1/32.</p>' : '') + [...per].filter(() => [...per.values()].some(e => e.n > 1)).sort((a, b) => b[1].s / b[1].n - a[1].s / a[1].n).slice(0, 10).map(([x, e]) =>
+    srow(num(e.s / e.n), x, `${plural(e.n, 'mecz', 'mecze', 'meczów')}${isOut(x) ? ' · odpadł' : ''}`)).join(''));
   const cover = `<p class="meta">Liczone z ${sm.length} ${sm.length === 1 ? 'meczu' : 'meczów'} z ${ms.length} rozegranych; statystyki z DataSportsAPI.</p>`;
-  $('s180').innerHTML = '<h2>Najwięcej 180<small>suma maksów gracza w turnieju</small></h2>' + cover + [...t180].filter(([, e]) => e.n).sort((p, q) => q[1].n - p[1].n || p[1].m - q[1].m).slice(0, 10).map(([x, e]) =>
-    `<div class="srow"><span class="big">${e.n}</span><span>${btn(x)}</span><span class="meta">${meczy(e.m)}${isOut(x) ? ' · odpadł' : ''}</span></div>`).join('');
-  $('sco').innerHTML = '<h2>Najwyższe checkouty<small>najwyższe zamknięcie lega gracza w jednym meczu</small></h2>' + cover + cos.sort((p, q) => q.c - p.c).slice(0, 10).map(v =>
-    `<div class="srow"><span class="big">${v.c}</span><span>${btn(v.x)}</span><span class="meta">z ${esc(surname(v.o))} · ${res(v.m)}</span></div>`).join('');
-  $('slast').innerHTML = '<h2>Do ostatniego seta<small>mecze, w których przegrany był o jednego seta od wygranej</small></h2>' + (last.length ? last.slice(0, 10).map(m => { const w = m.p[m.w], l = m.p[1 - m.w];
-    return `<div class="srow"><span class="big">${m.score[m.w]}:${m.score[1 - m.w]}</span><span>${btn(w)} <span class="meta">pokonał</span> ${btn(l)}</span><span class="meta">${RL[m.r]}${m.sets && m.sets.length ? ' · sety ' + m.sets.map(([a, b]) => m.w === 0 ? a + ':' + b : b + ':' + a).join(' ') : ''}</span></div>`; }).join('') : '<p class="meta">Jeszcze nie było takiego meczu.</p>');
-  $('sups').innerHTML = '<h2>Niespodzianki<small>wszystkie wygrane gracza, który przed meczem miał mniej niż 50%</small></h2>' + (ups.length ? ups.map(({m, p}) =>
-    `<div class="srow"><span class="big">${pct(p)}</span><span>${btn(m.p[m.w])} <span class="meta">pokonał</span> ${btn(m.p[1 - m.w])}</span><span class="meta">${res(m)} · szansa zwycięzcy przed meczem</span></div>`).join('') : '<p class="meta">Na razie bez niespodzianek.</p>');
+  put($('s180'), '<h2>Najwięcej 180<small>suma maksów gracza w turnieju</small></h2>' + cover + [...t180].filter(([, e]) => e.n).sort((p, q) => q[1].n - p[1].n || p[1].m - q[1].m).slice(0, 10).map(([x, e]) =>
+    srow(e.n, x, `${plural(e.m, 'mecz', 'mecze', 'meczów')}${isOut(x) ? ' · odpadł' : ''}`)).join(''));
+  put($('sco'), '<h2>Najwyższe checkouty<small>najwyższe zamknięcie lega gracza w jednym meczu</small></h2>' + cover + cos.sort((p, q) => q.c - p.c).slice(0, 10).map(v =>
+    srow(v.c, v.x, `z ${esc(surname(v.o))} · ${res(v.m)}`)).join(''));
+  const list = l => `<div class="mrs">${l.map(m => mr(D.matches.indexOf(m), {when: true})).join('')}</div>`; // the same match rows as everywhere
+  put($('slast'), '<h2>Do ostatniego seta<small>mecze, w których przegrany był o jednego seta od wygranej</small></h2>' + (last.length ? list(last.slice(0, 10)) : '<p class="meta">Jeszcze nie było takiego meczu.</p>'));
+  put($('sups'), '<h2>Niespodzianki<small>wszystkie wygrane gracza, który przed meczem miał mniej niż 50%</small></h2>' + (ups.length ? list(ups) : '<p class="meta">Na razie bez niespodzianek.</p>'));
 }
 
-// ---- results of a round ----
-let wround = null; // chosen round index; null = the first round with matches still to play
-function results() {
-  const r = wround ?? Math.max(0, RN.findIndex((_, k) => D.matches.slice(off(k), off(k + 1)).some(m => m.w == null)));
-  $('wr').innerHTML = RN.map((R, k) => `<button aria-pressed="${k === r}" data-wr="${k}">${RL[R]}</button>`).join('');
-  const ms = D.matches.slice(off(r), off(r + 1)).map((m, i) => ({m, idx: off(r) + i}));
-  const when = m => m.day ? dayOf(m.day).getTime() + +m.gmt.replace(':', '') * 1000 + m.order : Infinity; // hhmm·1000 ms stays inside the day
-  ms.sort((a, b) => when(a.m) - when(b.m) || a.idx - b.idx);
-  const done = ms.filter(({m}) => m.w != null), ups = done.filter(({m}) => m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5);
-  $('wsum').textContent = `${RL[RN[r]]}: rozegrane ${done.length} z ${ms.length}` + (ups.length ? ` · niespodzianki: ${ups.length}` : '');
-  $('wlist').innerHTML = ms.map(({idx}) => resRow(idx)).join('');
+// ---- views: four sections in the menu; every view and player has an address, so Back goes to the previous one ----
+const GROUPS = {'#start': {start: 'Start'}, '#tarcza': {tarcza: 'Tarcza', drabinka: 'Drzewo'}, '#mecze': {mecze: 'Po dniach', rundy: 'Po rundach'}, '#gracze': {gracze: 'Wszyscy gracze', statystyki: 'Statystyki', kraje: 'Kraje'}};
+const DRAW = {start, tarcza() { drawBoard(); card(); }, drabinka: bracket, mecze: days, rundy: rounds, gracze: players, statystyki: stats, kraje: countries};
+const MOVED = {wyniki: 'rundy', terminarz: 'mecze', zywo: 'start'}; // addresses from before the new layout
+let view = 'start';
+const narrow = () => matchMedia('(max-width: 760px)').matches;
+function open() { // the address → view and player, drawn
+  const h = location.hash.slice(1), g = h.match(/^(gracz|tarcza|drabinka)-(\d+)$/);
+  view = g && +g[2] < 128 ? (g[1] === 'gracz' ? 'gracze' : g[1]) : MOVED[h] || (h in DRAW ? h : 'start');
+  sel = g && +g[2] < 128 ? +g[2] : null; focus = null; hl(null);
+  const home = Object.keys(GROUPS).find(k => view in GROUPS[k]), subs = Object.entries(GROUPS[home]), who = home === '#tarcza' && sel != null ? '-' + sel : ''; // board and tree keep the chosen player
+  for (const a of $('nav').children) a.setAttribute('aria-current', a.getAttribute('href') === home ? 'page' : 'false');
+  put($('sub'), subs.length > 1 && !(view === 'gracze' && sel != null) ? subs.map(([v, l]) => `<a href="#${v}${who}" aria-current="${v === view ? 'page' : 'false'}">${l}</a>`).join('') : '');
+  for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== 'v-' + view;
+  if (view === 'start') $('s-board').prepend($('boardbox')); else $('t-board').append($('boardbox')); // one board, in one of two places
+  $('board').setAttribute('viewBox', (view === 'start' ? VB_ALL : vbNow).join(' '));
+  document.title = (view === 'gracze' && sel != null && D ? D.players[sel].name + ' · ' : view === 'start' ? '' : GROUPS[home][view] + ' · ') + 'MŚ w darcie 2027';
+  if (D) draw();
 }
-function resRow(idx) { // one match as a card: when, players with averages, legs per set, score, chance before or now
-  const m = D.matches[idx];
-  {
-    const [a, b] = m.p, up = m.w != null && m.pre != null && (m.w === 0 ? m.pre : 1 - m.pre) < .5;
-    const who = (x, j) => x == null ? '<span class="lo">jeszcze nie wiadomo</span><span></span>' :
-      `<span class="${m.w == null ? '' : m.w === j ? 'w' : 'lo'}${D.players[x].country === POL ? ' pl' : ''}">${btn(x)}${D.players[x].seed ? ' <span class="meta">(' + D.players[x].seed + ')</span>' : ''}</span>` +
-      `<span class="av${m.avg[j] >= 100 ? ' hi' : ''}">${m.avg[j] ? String(m.avg[j]).replace('.', ',') : ''}</span>`;
-    const sets = (m.sets || []).map(([x, y]) => `<span>${x > y ? '<b>' + x + '</b>' : '<i>' + x + '</i>'}${y > x ? '<b>' + y + '</b>' : '<i>' + y + '</i>'}</span>`).join('');
-    const sc = m.w != null ? `${m.score[0]}:${m.score[1]}` : '';
-    let pre = '';
-    if (m.w != null && m.pre != null) { const fav = m.pre >= .5 ? 0 : 1, pf = fav ? 1 - m.pre : m.pre;
-      pre = `przed meczem faworytem był ${esc(surname(m.p[fav]))} (${pct(pf)})` + (up ? ' <span class="chip" style="border-color:var(--gold);color:var(--gold)">niespodzianka</span>' : ''); }
-    else if (m.w == null && a != null && b != null) { const p = matchP(a, b, m.r);
-      pre = `<span>${pct(p)}</span><span class="pb"><i style="width:${p * 100}%"></i><i style="flex:1"></i></span><span>${pct(1 - p)}</span>`; }
-    return `<div class="res${up ? ' sur' : ''}"><div class="rw">${esc(whenOf(idx)) || 'termin jeszcze nieznany'}</div>` +
-      `<div class="rp">${who(a, 0)}${who(b, 1)}</div><div class="sets">${sets}</div><div class="sc">${sc}</div>` + (pre ? `<div class="pre">${pre}</div>` : '') + '</div>';
-  }
+function go(hash) {
+  if (hash !== (location.hash || '#start')) history.pushState(null, '', hash);
+  open(); scrollTo(0, 0);
+  if (view === 'tarcza' && sel != null && narrow()) zoomTo((sel >> 4) + 1);
+  if (view === 'drabinka' && sel != null) reveal();
 }
-
-// ---- views ----
-function show(v) {
-  for (const b of $('views').children) b.setAttribute('aria-pressed', String(b.dataset.view === v));
-  const on = $('views').querySelector(`[data-view="${v}"]`); $('views').scrollLeft = on.offsetLeft - ($('views').clientWidth - on.offsetWidth) / 2; // active tab in sight on phones
-  for (const el of document.querySelectorAll('.view')) el.hidden = el.id !== 'v-' + v;
-  history.replaceState(null, '', v === 'tarcza' ? location.pathname + location.search : v === 'gracze' && sel != null ? '#gracz-' + sel : '#' + v);
+function reveal() { // the tree: his part of the draw, with his match in sight
+  if (dpart) { dpart = (sel >> 4) + 1; draw(); }
+  $('dtree').querySelector('.on')?.scrollIntoView({block: 'center', inline: 'center'});
 }
-$('views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) show(b.dataset.view); });
-$('dsec').addEventListener('click', e => { const b = e.target.closest('[data-dp]'); if (b) { dpart = +b.dataset.dp; bracket(); } });
-$('wr').addEventListener('click', e => { const b = e.target.closest('[data-wr]'); if (b) { wround = +b.dataset.wr; results(); } });
-if (['#drabinka', '#wyniki', '#statystyki', '#gracze', '#terminarz', '#zywo', '#kraje'].includes(location.hash)) show(location.hash.slice(1));
-{ const g = location.hash.match(/^#gracz-(\d+)$/); if (g && +g[1] < 128) { sel = +g[1]; show('gracze'); } }
-let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
-function stamp() {
-  const f = t => new Date(t).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'});
-  $('upd').textContent = (checked ? 'sprawdzone ' + f(checked) + ' · ' : '') + 'ostatnia zmiana ' + f(D.updated);
-  $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
-  document.querySelector('.dot').classList.toggle('stale', !!checked && Date.now() - new Date(checked) > 30 * 60e3);
+function select(x) { // on the board and in the tree a player lights up in place; anywhere else his page opens
+  if (view !== 'tarcza' && view !== 'drabinka') return go('#gracz-' + x);
+  const y = scrollY, drop = view === 'drabinka' && sel === x;
+  history.replaceState(null, '', '#' + view + (drop ? "" : "-" + x)); open(); scrollTo(0, y);
+  if (view === 'tarcza' && narrow()) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); }
 }
-function select(x) {
-  if (!$('v-drabinka').hidden) { sel = sel === x ? null : x; focus = null; hlr = null; render(); return; } // the tree marks the player's way in place
-  sel = x; focus = null; hlr = null;
-  if (!$('v-gracze').hidden) { show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
-  if ($('v-tarcza').hidden) { show('tarcza'); scrollTo({top: 0}); } render();
-  if (matchMedia('(max-width: 700px)').matches) { zoomTo((x >> 4) + 1); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+addEventListener('popstate', open);
 document.addEventListener('click', e => {
-  const s = e.target.closest('[data-sel]'); if (s) { select(+s.dataset.sel); return; }
-  const pg = e.target.closest('[data-page]'); if (pg) { sel = +pg.dataset.page; show('gracze'); render(); scrollTo({top: $('views').offsetTop}); return; }
-  if (e.target.closest('[data-glist]')) { sel = null; show('gracze'); render(); return; }
-  if (e.target.id === 'wiclear') { forced = {}; render(); return; }
-  const mt = e.target.closest('[data-m]'); if (mt) { const i = +mt.dataset.m; openM.has(i) ? openM.delete(i) : openM.add(i); today(); return; }
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // the browser opens the link in a new tab
+  const s = e.target.closest('[data-sel]'); if (s) { e.preventDefault(); return select(+s.dataset.sel); }
+  const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); return go(a.getAttribute('href')); }
+  const m = e.target.closest('[data-mr]'); if (m) { const i = +m.dataset.mr; openM.has(i) ? openM.delete(i) : openM.add(i); return draw(); }
+  const b = e.target.closest('button[data-day],button[data-wr],button[data-dp]');
+  if (b) { if (b.dataset.day) mday = +b.dataset.day; else if (b.dataset.wr) wround = +b.dataset.wr; else dpart = +b.dataset.dp; return draw(); }
+  if (e.target.id === 'wiclear') { forced = {}; return render(); }
   const g = e.target.closest('.seg'); if (!g) return;
   const r = +g.dataset.r, j = +g.dataset.j, [who, p] = r === 0 ? [j, 1] : leader(occ[r][j]);
+  if (view === 'start') { go(p >= 1 ? '#tarcza-' + who : '#tarcza'); if (p < 1) { focus = {r, j}; draw(); } return; }
   if (wi && r < 7 && p >= 1) {
     const idx = off(r) + (j >> 1), m = D.matches[idx];
     if (m.w == null) { if (forced[idx] === who) delete forced[idx]; else forced[idx] = who; render(); }
     return;
   }
-  if (p >= 1) select(who); else { focus = {r, j}; sel = null; render(); }
+  if (p >= 1) select(who); else { history.replaceState(null, '', '#tarcza'); open(); focus = {r, j}; draw(); }
 });
-$('today').addEventListener('keydown', e => { const mt = e.target.closest('[data-m]'); if (mt && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mt.click(); } });
 $('wi').addEventListener('click', () => { wi = !wi; $('wi').setAttribute('aria-pressed', String(wi)); wiBar(); });
-$('q').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(); const i = D.players.findIndex(p => p.name.toLowerCase() === v || p.name.toLowerCase().includes(v)); if (i >= 0) { select(i); e.target.value = ''; } });
+function search(exact) { // a full name counts at once (picked from the list), part of one after Enter; not the change event, which Safari skips the second time
+  const q = $('q'), v = WikiDarts.key(q.value), names = D.players.map(p => WikiDarts.key(p.name)), x = names.includes(v) ? names.indexOf(v) : exact || !v ? -1 : names.findIndex(n => n.includes(v));
+  q.setCustomValidity(x < 0 && v && !exact ? 'Nie ma takiego gracza na tych mistrzostwach' : ''); if (x < 0) { if (!exact) q.reportValidity(); return; }
+  q.value = ''; q.blur();
+  if (view === 'drabinka') go('#drabinka-' + x); else select(x);
+}
+$('q').addEventListener('input', () => { if (D) search(true); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter' && D) { e.preventDefault(); search(false); } });
 const tip = $('tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
 $('board').addEventListener('pointermove', e => {
   const g = e.target.closest('.seg'); if (!g || e.pointerType === 'touch') { tip.hidden = true; hl(null); return; }
   const r = +g.dataset.r, j = +g.dataset.j;
   hl(sel != null && r >= 1 && onPath(r, j) ? {lvl: r, opp: false} : null);
   const list = r === 0 ? [[j, 1]] : sorted(occ[r][j]).slice(0, 3);
-  tip.innerHTML = `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` + (sel != null && meet(sel, j) && meet(sel, j).p >= .005 ? `<span class="meta">spotkanie z ${esc(surname(sel))} ${IN[RN[meet(sel, j).r]]}: ${pct(meet(sel, j).p)}</span>` : '') : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>'));
-  tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+  showTip(e, `<b>${r === 0 ? esc(D.players[j].name) : esc(RING[r])}</b>` + (r === 0 ? `<span class="meta">${esc(D.players[j].country)}${D.players[j].seed ? ' · rozstawienie ' + D.players[j].seed : ''} · tytuł ${pct(reachP(j, 7))}</span>` + (sel != null && meet(sel, j) && meet(sel, j).p >= .005 ? `<span class="meta"><br>spotkanie z ${esc(surname(sel))} ${IN[RN[meet(sel, j).r]]}: ${pct(meet(sel, j).p)}</span>` : '') : list.map(([x, p]) => esc(surname(x)) + ' ' + pct(p)).join('<br>')));
 });
 $('board').addEventListener('pointerleave', () => { tip.hidden = true; hl(null); });
-const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
-$('v-gracze').addEventListener('pointermove', e => {
-  const fd = e.target.closest('[data-tip]'), mt = e.target.closest('[data-metric]');
-  if (fd) { const [t, ...r] = fd.dataset.tip.split('|'); return showTip(e, `<b>${esc(t)}</b>${r.map(esc).join('<br>')}`); }
-  if (mt) { // the players nearest to the pointer on this scale
-    const [label, f, fmt] = METRICS[+mt.dataset.metric], all = [...tour()].map(([y, q]) => [y, f(q), q]).filter(q => q[1] != null), vs = all.map(q => q[1]), lo = Math.min(...vs), hi = Math.max(...vs), box = mt.getBoundingClientRect();
-    const v = lo + ((e.clientX - box.left) / box.width * 300 - 8) / 284 * (hi - lo), near = all.reduce((a, b) => Math.abs(b[1] - v) < Math.abs(a[1] - v) ? b : a), same = all.filter(q => q[1] === near[1]);
-    return showTip(e, `<b>${label}: ${fmt ? fmt(near[1], same.length > 1 ? null : near[2]) : near[1]}</b>${same.slice(0, 5).map(q => esc(D.players[q[0]].name)).join('<br>')}${same.length > 5 ? '<br>i ' + (same.length - 5) + ' innych' : ''}`); }
-  tip.hidden = true;
-});
-$('v-gracze').addEventListener('pointerleave', () => { tip.hidden = true; });
+for (const id of ['v-gracze', 's-t']) {
+  $(id).addEventListener('pointermove', e => {
+    const fd = e.target.closest('[data-tip]'), mt = e.target.closest('[data-metric]');
+    if (fd) { const [t, ...r] = fd.dataset.tip.split('|'); return showTip(e, `<b>${esc(t)}</b>${r.map(esc).join('<br>')}`); }
+    if (mt) { // the players nearest to the pointer on this scale
+      const [label, f, fmt] = METRICS[+mt.dataset.metric], all = [...tour()].map(([y, q]) => [y, f(q), q]).filter(q => q[1] != null), vs = all.map(q => q[1]), lo = Math.min(...vs), hi = Math.max(...vs), box = mt.getBoundingClientRect();
+      const v = lo + ((e.clientX - box.left) / box.width * 300 - 8) / 284 * (hi - lo), near = all.reduce((a, b) => Math.abs(b[1] - v) < Math.abs(a[1] - v) ? b : a), same = all.filter(q => q[1] === near[1]);
+      return showTip(e, `<b>${label}: ${fmt ? fmt(near[1], same.length > 1 ? null : near[2]) : near[1]}</b>${same.slice(0, 5).map(q => esc(D.players[q[0]].name)).join('<br>')}${same.length > 5 ? '<br>i ' + (same.length - 5) + ' innych' : ''}`); }
+    tip.hidden = true;
+  });
+  $(id).addEventListener('pointerleave', () => { tip.hidden = true; });
+}
 // mouse: hover a round in the card; touch: tap it to switch the light on or off and show the whole board
 let lastTouch = false;
 $('card').addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; });
@@ -1010,6 +999,14 @@ $('card').addEventListener('click', e => { const h = e.target.closest('[data-hr]
   if (hlr != null) { zoomTo(0); $('board').scrollIntoView({behavior: 'smooth', block: 'start'}); } });
 $('mode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode;
   for (const x of $('mode').children) x.setAttribute('aria-pressed', String(x === b)); drawBoard(); });
+
+let checked = null; // last successful look at Wikipedia: this page's own, or GitHub's from status.json
+function stamp() {
+  const old = !!checked && Date.now() - new Date(checked) > 30 * 60e3;
+  for (const el of document.querySelectorAll('.upd')) el.textContent = checked ? 'sprawdzone ' + new Date(checked).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit'}) : '';
+  for (const el of document.querySelectorAll('.dot')) el.classList.toggle('stale', old);
+  $('foot').textContent = `Ostatnia zmiana danych: ${new Date(D.updated).toLocaleString('pl-PL', {timeZone: 'Europe/Warsaw'})}.`;
+}
 
 // ---- data: data.json from GitHub, plus results this page reads from Wikipedia itself every minute ----
 let base = null, wk = null, rev = null, wkWhen = null;
@@ -1023,10 +1020,10 @@ async function wiki() { // newest revision id first; the page text only when it 
   }
   seen(new Date().toISOString());
 }
-function rebuild() { // data.json, then Wikipedia's newer results, then the API's finished matches; false when nothing changed
+function rebuild(quiet) { // data.json, then Wikipedia's newer results, then the API's finished matches; false when nothing changed
   const j = withApi((wk && WikiDarts.merge(base, wk, wkWhen)) || base);
   if (D && JSON.stringify(j.matches) === JSON.stringify(D.matches)) return false;
-  if (D) { // mark segments decided since the last load
+  if (D && !quiet) { // mark segments decided since the last load
     j.matches.forEach((m, idx) => { if (m.w != null && D.matches[idx].w == null) { let r = 0, o = idx; while (o >= (64 >> r)) { o -= 64 >> r; r++; } justDone.add((r + 1) + ':' + o); } });
   }
   D = j; hist = null;
@@ -1035,15 +1032,20 @@ function rebuild() { // data.json, then Wikipedia's newer results, then the API'
 async function load(first) {
   try { const s = await fetch('status.json?t=' + Date.now(), {cache: 'no-store'}); if (s.ok) seen((await s.json()).checked); } catch (err) { /* no status file locally */ }
   try { const j = await (await fetch('data.json?t=' + Date.now(), {cache: 'no-store'})).json(); if (!base || j.updated !== base.updated) base = j; }
-  catch (err) { if (!base) { $('upd').textContent = 'nie udało się wczytać danych, spróbuję za minutę'; return; } }
+  catch (err) { if (!base) { $('msg').textContent = 'Nie udało się wczytać danych. Spróbuję znowu za minutę.'; return; } }
+  if (!D) setup(); // data.json is enough to show the page; Wikipedia follows
   try { await wiki(); } catch (err) { console.warn('Wikipedia:', err.message); } // GitHub's data.json still holds
-  if (!rebuild()) { stamp(); return; }
-  if (first) {
-    $('zoom').innerHTML = '<button aria-pressed="true" title="Cała tarcza">Cała</button>' + [1,2,3,4,5,6,7,8].map(s => `<button aria-pressed="false" title="Sekcja ${s}">${s}</button>`).join('');
-    [...$('zoom').children].forEach((b, i) => b.addEventListener('click', () => zoomTo(i)));
-    $('names').innerHTML = D.players.map(p => `<option value="${esc(p.name)}">`).join('');
-  }
-  render();
+  if (rebuild(first)) render(); else stamp();
+}
+function setup() { // the first data: lists that never change, then the page
+  rebuild(true);
+  $('zoom').innerHTML = '<button aria-pressed="true" title="Cała tarcza">Cała</button>' + [1,2,3,4,5,6,7,8].map(s => `<button aria-pressed="false" title="Sekcja ${s}">${s}</button>`).join('');
+  [...$('zoom').children].forEach((b, i) => b.addEventListener('click', () => zoomTo(i)));
+  $('names').innerHTML = D.players.map(p => `<option value="${esc(p.name)}">`).join('');
+  $('msg').hidden = true; $('main').hidden = false;
+  compute(); open();
+  if (view === 'tarcza' && sel != null && narrow()) zoomTo((sel >> 4) + 1);
+  if (view === 'drabinka' && sel != null) reveal();
 }
 loadLive(); // beside Wikipedia, not after it; whichever comes second redraws
 load(true);

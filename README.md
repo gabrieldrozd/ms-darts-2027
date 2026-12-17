@@ -1,8 +1,15 @@
-# MŚ PDC 2027: drabinka jako tarcza
+# MŚ w darcie 2027
 
 Strona: https://gabrieldrozd.github.io/ms-darts-2027/
 
-Drabinka mistrzostw świata PDC 2027 narysowana jako tarcza do darta: 128 graczy na brzegu, mistrz w środku. Kliknij gracza, żeby zobaczyć jego drogę i szanse na każdą rundę; tryb „co jeśli” przelicza drabinkę po wymyślonych wynikach.
+Mistrzostwa świata PDC 2027 na jednej stronie, w czterech sekcjach:
+
+- **Start**: trwający mecz, dzisiejsze mecze, drabinka jako tarcza, Polacy, szanse na tytuł, wczorajsze wyniki.
+- **Drabinka**: tarcza (128 graczy na brzegu, mistrz w środku, tryb „co jeśli”) albo klasyczne drzewo.
+- **Mecze**: po dniach albo po rundach; każdy mecz rozwija się do statystyk.
+- **Gracze**: lista, strona każdego gracza, statystyki turnieju, kraje.
+
+Każdy widok i gracz ma własny adres (`#mecze`, `#gracz-60`), więc działa przycisk Wstecz.
 
 ## Jak to działa
 
