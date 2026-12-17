@@ -46,20 +46,22 @@ h3{font:600 17px/1.4 Barlow;color:var(--muted);margin:18px 0 4px}
 /* one match, the same everywhere */
 .mr{border-top:1px solid var(--line)}.mrs{border-bottom:1px solid var(--line)}
 .mh{display:block;width:100%;background:none;border:0;padding:10px 2px;text-align:left}button.mh:hover{background:#ffffff08}
-.pl2{display:grid;grid-template-columns:minmax(0,1fr) auto 58px;gap:1px 12px;align-items:baseline}
+.pl2{display:grid;grid-template-columns:minmax(0,1fr) auto auto 40px;gap:1px 14px;align-items:baseline}
+.av{font:500 17px var(--disp);color:var(--muted);text-align:right}.av.hi{color:var(--gold);font-weight:700}
+button.mh{position:relative;padding-right:28px}button.mh::after{content:"";position:absolute;right:8px;top:calc(50% - 7px);width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}button.mh[aria-expanded=true]::after{top:calc(50% - 2px);transform:rotate(225deg)}
 .pn{font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pn small{margin-left:7px;font-size:14px;font-weight:400;color:var(--muted)}.pn.tbd{font-weight:400;color:var(--muted)}
 .pl2>b{font:700 22px/1.25 var(--disp);text-align:right}.pl2>.los{color:var(--muted);font-weight:400}.pl2>b.win{color:var(--gold)}
 .lgs{display:flex;gap:8px;color:var(--muted);font:500 17px var(--disp)}.lgs i{font-style:normal;width:9px;text-align:center}.lgs .b{color:var(--cream)}
-.wn,.upn{display:block;font-size:15px;color:var(--muted)}.wn{margin-bottom:2px}.upn{margin-top:3px;color:var(--gold)}.upn.on{color:#ff7a80}
+.wn,.upn{display:block;font-size:15px;color:var(--muted)}.wn{margin-bottom:2px}.upn{margin-top:3px;color:var(--gold)}.upn.on{color:#ff7a80}.upn.fav{color:var(--muted)}
 .mx{padding:2px 2px 12px;display:grid;gap:8px}.mx p{margin:0}.go{display:flex;flex-wrap:wrap;gap:0 22px}.go .link{min-height:40px;display:flex;align-items:center;font-weight:600}
-.hr{display:flex;justify-content:space-between;gap:12px}.hr span{font-weight:400;font-size:15px}
+.hr{display:flex;justify-content:space-between;gap:12px}.hr span{font-weight:400;font-size:15px;padding-right:28px}
 .mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:44px;align-items:start;border-bottom:1px solid var(--line)}
 .lstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,auto) minmax(64px,auto);align-content:start;gap:3px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
 .lstats .hd1{color:var(--muted);font:600 15px var(--disp);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lstats b{font:700 18px var(--disp);text-align:right;white-space:nowrap}
 /* start */
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin:14px 0 50px}
-#s-board{margin-top:26px;text-align:center}.cap{margin:4px 0 0;color:var(--muted);font-size:15px}
+#s-live .mrs{max-width:640px}#s-board{margin-top:26px;text-align:center}.cap{margin:4px 0 0;color:var(--muted);font-size:15px}
 .pr,.tr2{border-top:1px solid var(--line);text-decoration:none;align-items:center;padding:10px 2px}.pr:hover,.tr2:hover,a.srow:hover{background:#ffffff08}
 .pr{display:flex;justify-content:space-between;gap:12px;min-height:56px}.pr b{display:block;font-size:18px;font-weight:600}.pr span{color:var(--muted);font-size:16px}.pr:not(.los) b{color:var(--cream)}.pr.los b{font-weight:400}
 .pr strong{font:700 26px/1 var(--disp);color:var(--gold);text-align:right;white-space:nowrap}.pr strong small{display:block;font:400 14px Barlow;color:var(--muted)}
@@ -178,14 +180,14 @@ html{scroll-padding-top:62px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:9;height:64px;background:#0f1211;border-top:1px solid var(--line)}
 #nav a{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;padding:0;border:0}#nav svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}#nav [aria-current=page]{color:var(--gold)}#nav .air::after{top:8px;right:calc(50% - 20px)}
 .two,.three,.cols{grid-template-columns:minmax(0,1fr);gap:8px}.cols{gap:0}#s-board{margin-top:18px}h2{font-size:30px;margin-top:20px}.days button{min-width:56px;height:58px}
-.lsb{grid-template-columns:10px minmax(0,1fr) 36px 34px 54px}.lsb .nmx{font-size:18px}.lgs.lng{display:none}.lgs{gap:6px}
+.lsb{grid-template-columns:10px minmax(0,1fr) 36px 34px 54px}.lsb .nmx{font-size:18px}.lgs.lng{display:none}.lgs{gap:3px}.pl2{grid-template-columns:minmax(0,1fr) auto auto minmax(16px,auto);column-gap:10px}.av,.lgs{font-size:16px}button.mh{padding-right:24px}.hr span{padding-right:24px}.pn{font-size:17px}
 .mt{grid-template-columns:minmax(0,1fr) auto 62px;padding:6px 0}.mt svg{grid-column:1/-1;grid-row:2;height:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hd"><a class="logo" href="#start">MŚ w darcie <b>2027</b></a>
-<nav id="nav" aria-label="Główne"><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Start</a><a href="#tarcza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v5h5M4 19h6v-5h5M15 12h5M15 10v4"/></svg>Drabinka</a><a href="#mecze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mecze</a><a href="#gracze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>Gracze</a></nav>
+<nav id="nav" aria-label="Główne"><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Start</a><a href="#tarcza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v5h5M4 19h6v-5h5M15 12h5M15 10v4"/></svg>Drabinka</a><a href="#mecze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mecze</a><a href="#gracze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>Gracze</a><a href="#statystyki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20V10"/></svg>Statystyki</a></nav>
 <input id="q" type="search" placeholder="Szukaj gracza" list="names" aria-label="Szukaj gracza"><datalist id="names"></datalist>
 <p class="fresh"><i class="dot"></i><span class="upd"></span></p></header>
 <nav class="bar2" id="sub" aria-label="Widoki"></nav>
@@ -202,9 +204,9 @@ html{scroll-padding-top:62px}
   <div>
     <div class="tools">
       <div class="zoom" id="zoom" role="group" aria-label="Powiększenie tarczy"></div>
-      <details class="opt"><summary>Opcje i legenda</summary>
-        <div><div class="zoom" id="mode" role="group" aria-label="Tryb tarczy"><button data-mode="fav" aria-pressed="true" title="Szanse: kto najpewniej stanie w każdym polu">Faworyci</button><button data-mode="res" aria-pressed="false" title="Tylko rozegrane mecze, bez szans">Wyniki</button><button data-mode="pol" aria-pressed="false" title="Drogi polskich zawodników">Polacy</button></div>
-        <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button></div>
+      <div class="zoom" id="mode" role="group" aria-label="Tryb tarczy"><button data-mode="fav" aria-pressed="true" title="Szanse: kto najpewniej stanie w każdym polu">Faworyci</button><button data-mode="res" aria-pressed="false" title="Tylko rozegrane mecze, bez szans">Wyniki</button><button data-mode="pol" aria-pressed="false" title="Drogi polskich zawodników">Polacy</button></div>
+        <button class="tbtn" id="wi" aria-pressed="false" title="Wybieraj zwycięzców przyszłych meczów">Co jeśli</button>
+      <details class="opt"><summary>Legenda</summary>
         <p class="legend"><span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>awans przesądzony</span><span><i style="background:var(--gold);height:4px;vertical-align:3px"></i>pole otwarte: długość złotej kreski to szansa faworyta</span><span>pierścienie od brzegu: 1/64 · 1/32 · 1/16 · 1/8 · ćwierćfinał · półfinał · finał · mistrz</span><span><i style="background:#3d8ee8"></i>po kliknięciu gracza: wszyscy jego możliwi rywale, im mocniejszy niebieski, tym pewniejsze spotkanie</span></p>
       </details>
     </div>
@@ -510,12 +512,12 @@ function mr(idx, o = {}) { // o.when: with the date, o.pin: details always open,
   const m = D.matches[idx], done = m.w != null, both = m.p[0] != null && m.p[1] != null, lv = playing().get(idx), open = both && (o.pin || openM.has(idx));
   const p = both && !done ? matchP(m.p[0], m.p[1], m.r) : null, sets = done ? m.sets || [] : lv ? lv.legs : [];
   const line = j => { const x = m.p[j];
-    if (x == null) return `<span class="pn tbd">${feeder(idx, j)}</span><span></span><b></b>`;
+    if (x == null) return `<span class="pn tbd">${feeder(idx, j)}</span><span></span><span></span><b></b>`;
     const c = done ? (m.w === j ? 'win' : 'los') : lv ? 'win' : both && (j ? 1 - p : p) < .5 ? 'los' : '';
     return `<span class="pn ${c}">${flag(x)}${esc(D.players[x].name)}${D.players[x].seed ? `<small>${D.players[x].seed}</small>` : ''}</span>` +
-      `<span class="lgs${sets.length > 7 ? ' lng' : ''}">${sets.map(q => `<i class="${q[j] > q[1 - j] ? 'b' : ''}">${q[j]}</i>`).join('')}</span><b class="${c}">${done ? m.score[j] : lv ? lv.sets[j] : both ? pct(j ? 1 - p : p) : ''}</b>`; };
+      `<span class="av${m.avg[j] >= 100 ? ' hi' : ''}">${done && m.avg[j] ? num(m.avg[j]) : ''}</span><span class="lgs${sets.length > 7 ? ' lng' : ''}">${sets.map(q => `<i class="${q[j] > q[1 - j] ? 'b' : ''}">${q[j]}</i>`).join('')}</span><b class="${c}">${done ? m.score[j] : lv ? lv.sets[j] : both ? pct(j ? 1 - p : p) : ''}</b>`; };
   const head = (o.when ? `<span class="wn">${RL[m.r]} · ${esc(whenOf(idx)) || 'termin jeszcze nieznany'}</span>` : '') + `<span class="pl2">${line(0)}${line(1)}</span>` +
-    (lv ? '<span class="upn on">trwa teraz</span>' : isUpset(m) ? `<span class="upn">Niespodzianka${o.top === idx ? ' dnia' : ''}: ${pct(winP(m))} szans przed meczem</span>` : '');
+    (lv ? '<span class="upn on">trwa teraz</span>' : isUpset(m) ? `<span class="upn">Niespodzianka${o.top === idx ? ' dnia' : ''}: ${pct(winP(m))} szans przed meczem</span>` : winP(m) != null ? `<span class="upn fav">Wygrał faworyt: ${pct(winP(m))} szans przed meczem</span>` : '');
   return `<div class="mr">${both && !o.pin ? `<button class="mh" data-mr="${idx}" aria-expanded="${open}">${head}</button>` : `<div class="mh">${head}</div>`}${open ? `<div class="mx">${details(idx, o.me)}</div>` : ''}</div>`;
 }
 function feeder(idx, j) { // a place still open: the pair that plays for it, or who most likely gets there
@@ -554,21 +556,24 @@ function calendar() { // day → its matches with known players, in playing orde
   return new Map([...cal].sort((a, b) => a[0] - b[0]));
 }
 const sessions = list => [...new Set(list.map(i => D.matches[i].gmt))].map(g => { const ms = list.filter(i => D.matches[i].gmt === g);
-  return `<div><h3 class="hr">${plTime(g) < '18' ? 'Po południu' : 'Wieczorem'}, od ${plTime(g)}${ms.some(i => D.matches[i].w == null) ? '<span>szansa na wygraną</span>' : ''}</h3><div class="mrs">${ms.map(i => mr(i)).join('')}</div></div>`; });
+  return `<div><h3 class="hr">${plTime(g) < '18' ? 'Po południu' : 'Wieczorem'}, od ${plTime(g)}<span>${ms.some(i => D.matches[i].w != null) ? 'średnia, legi, sety' : 'szansa na wygraną'}</span></h3><div class="mrs">${ms.map(i => mr(i)).join('')}</div></div>`; });
 function strip(el, html) { // a row of days or rounds; the chosen one stays in sight
   const at = el.scrollLeft; put(el, html); el.scrollLeft = at;
   const on = el.querySelector('[aria-pressed=true]'); if (on && (on.offsetLeft < at || on.offsetLeft + on.offsetWidth > at + el.clientWidth)) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
 }
-let mday = null; // chosen day; null = today or the next day of play
+const ALL = -1; let mday = null; // chosen day; null = today or the next day of play, ALL = every day still to come
 function days() {
-  const cal = calendar(), ks = [...cal.keys()], tk = todayKey(), k = mday ?? ks.find(q => q >= tk) ?? ks.at(-1), {list, rounds} = cal.get(k);
-  strip($('dstrip'), ks.map(q => { const ms = cal.get(q).list, d = new Date(q);
+  const cal = calendar(), ks = [...cal.keys()], tk = todayKey(), k = mday ?? ks.find(q => q >= tk) ?? ks.at(-1), ahead = ks.filter(q => q >= tk), all = k === ALL;
+  strip($('dstrip'), (ahead.length > 1 ? `<button data-day="${ALL}" aria-pressed="${all}"><small>od dziś</small><b>Wszystkie</b></button>` : '') + ks.map(q => { const ms = cal.get(q).list, d = new Date(q);
     return `<button data-day="${q}" aria-pressed="${q === k}"${ms.length ? '' : ' class="emp"'}><small>${q === tk ? 'dziś' : DOW[d.getUTCDay()]}</small><b>${dm(d)}</b>${ms.some(i => D.matches[i].p.some(x => x != null && D.players[x].country === POL)) ? '<i class="plm" role="img" aria-label="gra Polak"></i>' : ''}</button>`; }).join(''));
+  put($('dlist'), (all ? ahead : [k]).map(q => dayView(q, cal.get(q), tk)).join(''));
+}
+function dayView(k, {list, rounds}, tk) {
   const open = rounds.filter(R => D.matches.some(m => m.r === R && !m.day)); // rounds with pairs still to come
   const poles = open.map(R => { const r = RN.indexOf(R), ps = D.players.map((_, x) => x).filter(x => D.players[x].country === POL && reachP(x, r) > 0 && !D.matches[off(r) + (x >> (r + 1))].day).sort((a, b) => reachP(b, r) - reachP(a, r));
     return ps.length ? `<p>Szansa, że zagra ${IN[R]}: ${ps.map(x => `${btn(x)} ${pct(reachP(x, r))}`).join(', ')}</p>` : ''; }).join('');
-  put($('dlist'), `<h2>${k === tk ? 'Dziś, ' + fullDay(k) : cap(fullDay(k))}, ${rounds.map(R => RL[R]).join(' i ')}</h2>` + (list.length ? `<div class="cols">${sessions(list).join('')}</div>` : '') +
-    (open.length ? `<p class="meta">${list.length ? 'Pozostałe pary' : 'Pary'} ${open.map(R => RL[R]).join(' i ')} poznamy po meczach poprzedniej rundy.</p>${poles}` : ''));
+  return `<h2>${k === tk ? 'Dziś, ' + fullDay(k) : cap(fullDay(k))}, ${rounds.map(R => RL[R]).join(' i ')}</h2>` + (list.length ? `<div class="cols">${sessions(list).join('')}</div>` : '') +
+    (open.length ? `<p class="meta">${list.length ? 'Pozostałe pary' : 'Pary'} ${open.map(R => RL[R]).join(' i ')} poznamy po meczach poprzedniej rundy.</p>${poles}` : '');
 }
 let wround = null; // chosen round index; null = the first round with matches still to play, then the final
 function rounds() {
@@ -586,7 +591,7 @@ function start() {
   put($('s-live'), liveBox());
   put($('s-m'), `<h2>${k === tk ? 'Dziś' : k > tk ? 'Najbliższe mecze' : 'Ostatnie mecze'}, ${fullDay(k)}</h2>${sessions(cal.get(k).list).join('')}`);
   drawBoard();
-  put($('s-p'), poles());
+  put($('s-p'), poles() + surprises());
   put($('s-t'), race());
   const before = y == null ? [] : cal.get(y).list, top = before.filter(i => isUpset(D.matches[i])).sort((a, b) => winP(D.matches[a]) - winP(D.matches[b]))[0];
   put($('s-w'), before.length ? `<h2>${y === tk - 864e5 ? 'Wczoraj' : cap(fullDay(y))}</h2><div class="mrs">${before.map(i => mr(i, {top})).join('')}</div>` : '');
@@ -604,6 +609,10 @@ function poles() {
   const meets = [];
   ps.forEach((x, i) => ps.slice(i + 1).forEach(y => { const t = meet(x, y); if (t && t.p >= .005) meets.push(`${esc(surname(x))} – ${esc(surname(y))} ${IN[RN[t.r]]}: ${pct(t.p)}`); }));
   return '<h2>Polacy</h2>' + rows.join('') + (meets.length ? `<p class="meta">Szansa na polskie derby: ${meets.join(', ')}</p>` : '');
+}
+function surprises() { // the biggest so far, by the winner's chance before the match
+  const l = D.matches.filter(isUpset).sort((a, b) => winP(a) - winP(b)).slice(0, 5);
+  return l.length ? '<h2>Niespodzianki</h2>' + l.map(m => { const w = m.p[m.w]; return `<a class="pr" href="#gracz-${w}" data-sel="${w}"><span><b>${flag(w)}${esc(D.players[w].name)}</b>${RL[m.r]}, ${esc(D.players[m.p[1 - m.w]].name)} ${m.score[m.w]}:${m.score[1 - m.w]}</span><strong>${pct(winP(m))}<small>przed meczem</small></strong></a>`; }).join('') : '';
 }
 function race() { // title chances now, and how the first five got there day by day
   const top = sorted(occ[7][0]).slice(0, 10), five = top.slice(0, 5).map(([x]) => x), H = titleHistory(), col = ['#c98500', '#3987e5', '#e66767', '#9085e9', '#199e70'];
@@ -769,9 +778,13 @@ function liveChance(idx, lv) { // chance to win from the score as it stands
   const m = D.matches[idx], [a, b] = m.p, p = WikiDarts.liveP(D.players[a].form, D.players[b].form, m.r, D.model, lv.sets, lv.legs.at(-1)), q = matchP(a, b, m.r);
   return `<div><div class="pbar">${pct(p)}<span><i style="width:${p * 100}%"></i></span>${pct(1 - p)}</div><p class="meta">Szansa teraz; przed meczem ${pct(q)} i ${pct(1 - q)}</p></div>`;
 }
-function liveBox() { // on top of the start view, only while something is on or the API does not answer
+function nearest() { // the next match to be played; one whose session began over six hours ago only waits for its result
+  return D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w == null && m.day && m.p[0] != null && m.p[1] != null)
+    .map(({m, idx}) => ({idx, t: dayOf(m.day).getTime() + (+m.gmt.slice(0, 2) * 60 + +m.gmt.slice(3)) * 60e3 + m.order})).filter(o => o.t + 6 * 3600e3 > Date.now()).sort((a, b) => a.t - b.t)[0]?.idx;
+}
+function liveBox() { // on top of the start view: what is on, or else the nearest match
   const on = [...playing()], err = liveErr || (live?.error ? 'ostatnie zapytanie do API nie powiodło się' : '');
-  if (!on.length) return err ? `<p class="meta">Wyniki na żywo chwilowo niedostępne (${esc(err)}). Wyniki z Wikipedii działają dalej.</p>` : '';
+  if (!on.length) return err ? `<p class="meta">Wyniki na żywo chwilowo niedostępne (${esc(err)}). Wyniki z Wikipedii działają dalej.</p>` : live && nearest() != null ? `<h2>Najbliższy mecz<small>Teraz nic nie trwa.</small></h2><div class="mrs">${mr(nearest(), {when: true})}</div>` : '';
   const when = live?.t ? new Date(live.t).toLocaleTimeString('pl-PL', {timeZone: 'Europe/Warsaw', hour: '2-digit', minute: '2-digit', second: '2-digit'}) : '';
   return `<h2><i class="ldot"></i>${on.length > 1 ? 'Trwają mecze' : 'Trwa mecz'}</h2><div class="lgrid">` + on.map(([idx, lv]) => { const m = D.matches[idx];
     const side = j => `<span>${lv.serve === j ? '<i class="thr" style="display:block" title="rzuca"></i>' : ''}</span><span class="nmx">${flag(m.p[j])}${btn(m.p[j])}</span><span class="st1">${lv.sets[j]}</span><span class="lg">${lv.legs.at(-1)[j]}</span><span class="pt">${lv.pts[j]}</span>`;
@@ -905,7 +918,7 @@ function stats() {
 }
 
 // ---- views: four sections in the menu; every view and player has an address, so Back goes to the previous one ----
-const GROUPS = {'#start': {start: 'Start'}, '#tarcza': {tarcza: 'Tarcza', drabinka: 'Drzewo'}, '#mecze': {mecze: 'Po dniach', rundy: 'Po rundach'}, '#gracze': {gracze: 'Wszyscy gracze', statystyki: 'Statystyki', kraje: 'Kraje'}};
+const GROUPS = {'#start': {start: 'Start'}, '#tarcza': {tarcza: 'Tarcza', drabinka: 'Drzewo'}, '#mecze': {mecze: 'Po dniach', rundy: 'Po rundach'}, '#gracze': {gracze: 'Wszyscy gracze', kraje: 'Kraje'}, '#statystyki': {statystyki: 'Statystyki'}};
 const DRAW = {start, tarcza() { drawBoard(); card(); }, drabinka: bracket, mecze: days, rundy: rounds, gracze: players, statystyki: stats, kraje: countries};
 const MOVED = {wyniki: 'rundy', terminarz: 'mecze', zywo: 'start'}; // addresses from before the new layout
 let view = 'start';

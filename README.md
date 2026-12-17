@@ -2,12 +2,13 @@
 
 Strona: https://gabrieldrozd.github.io/ms-darts-2027/
 
-Mistrzostwa świata PDC 2027 na jednej stronie, w czterech sekcjach:
+Mistrzostwa świata PDC 2027 na jednej stronie, w pięciu sekcjach:
 
-- **Start**: trwający mecz, dzisiejsze mecze, drabinka jako tarcza, Polacy, szanse na tytuł, wczorajsze wyniki.
+- **Start**: trwający albo najbliższy mecz, dzisiejsze mecze, drabinka jako tarcza, Polacy, największe niespodzianki, szanse na tytuł, wczorajsze wyniki.
 - **Drabinka**: tarcza (128 graczy na brzegu, mistrz w środku, tryb „co jeśli”) albo klasyczne drzewo.
-- **Mecze**: po dniach albo po rundach; każdy mecz rozwija się do statystyk.
-- **Gracze**: lista, strona każdego gracza, statystyki turnieju, kraje.
+- **Mecze**: po dniach (także cały terminarz od dziś) albo po rundach; średnie są w wierszu, strzałka rozwija pełne statystyki.
+- **Gracze**: lista, strona każdego gracza, kraje.
+- **Statystyki**: najwyższe średnie, 180-tki, checkouty, mecze do ostatniego seta, niespodzianki.
 
 Każdy widok i gracz ma własny adres (`#mecze`, `#gracz-60`), więc działa przycisk Wstecz.
 
