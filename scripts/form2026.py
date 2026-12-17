@@ -16,10 +16,6 @@ PAGES = [("2026_PDC_World_Darts_Championship", "MŚ 2026"), ("2026_UK_Open", "UK
 FLAG = r"\{\{(?:#invoke:DartsRankings\|)?PDCFlagR?\|.*?\}\}"  # PDCFlagR: the left player in the Grand Slam group tables
 
 
-def flag(s):
-    return wiki.pdcflag(s.replace("PDCFlagR|", "PDCFlag|"))
-
-
 def num(s):
     m = re.search(r"\d+", re.sub(r"<[^>]+>|\{\{[^}]*\}\}", "", s or ""))
     return int(m.group(0)) if m else None
@@ -34,7 +30,7 @@ def brackets(wt):
         for (r, k, t) in sorted(q for q in p if q[1] == "team" and q[2] % 2):
             a, b = re.search(FLAG, p[(r, "team", t)]), re.search(FLAG, p.get((r, "team", t + 1), ""))
             if a and b:
-                (n1, _, a1), (n2, _, a2) = flag(a.group(0)), flag(b.group(0))
+                (n1, _, a1), (n2, _, a2) = wiki.pdcflag(a.group(0)), wiki.pdcflag(b.group(0))
                 ms.append((r, n1, a1, num(p.get((r, "score", t))), n2, a2, num(p.get((r, "score", t + 1)))))
         out.append(ms)
     if len(out) > 1:  # the finals bracket stands first on the page; its players come out of the other brackets
@@ -50,7 +46,7 @@ def tables(wt):
     for a, mid, b in re.findall(rf"({FLAG})((?:(?!PDCFlag)[^\n])*\n(?:(?!PDCFlag)[^\n])*\n(?:(?!PDCFlag)[^\n])*)({FLAG})", wt):
         sc = re.search(r"dart score\|(\d+)\|(\d+)", mid) or re.search(r"(\d+)\s*(?:–|-|&ndash;)\s*(\d+)", mid.replace("'", ""))
         if sc and "RD" not in mid:
-            (n1, _, a1), (n2, _, a2) = flag(a), flag(b)
+            (n1, _, a1), (n2, _, a2) = wiki.pdcflag(a), wiki.pdcflag(b)
             out.append((0, n1, a1, int(sc.group(1)), n2, a2, int(sc.group(2))))
     return out
 
@@ -74,7 +70,7 @@ if __name__ == "__main__":
     seen = {}  # every average on the pages, counted without pairing the matches: each one must land in exactly one row
     for page, _ in PAGES:
         for s in re.findall(FLAG, (ROOT / "raw" / f"{page}.wiki").read_text()):
-            n, _, a = flag(s)
+            n, _, a = wiki.pdcflag(s)
             if a:
                 seen.setdefault(wiki.key(n), []).append(a)
     for i, n in enumerate(names):

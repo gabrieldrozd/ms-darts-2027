@@ -42,7 +42,7 @@ def countries(wt):
 
 def pdcflag(cell):
     """{{PDCFlag|Name|avg=..}} or {{PDCFlag|txt=Name|flag=POL|avg=..}} -> (name, flag, avg)."""
-    m = re.search(r"\{\{(?:#invoke:DartsRankings\|)?PDCFlag\|(.*?)\}\}", cell)
+    m = re.search(r"\{\{(?:#invoke:DartsRankings\|)?PDCFlagR?\|(.*?)\}\}", cell)  # PDCFlagR: the left player in group tables
     if not m:  # irregular form: {{flagicon|IRL}} [[Name]]
         f = re.search(r"\{\{flagicon\|([A-Z]{3})\}\}\s*(.+)", cell)
         return (clean_name(f.group(2)), f.group(1), None) if f else (None, None, None)

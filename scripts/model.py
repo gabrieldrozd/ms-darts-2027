@@ -70,7 +70,7 @@ def form_sources():
         raw = ROOT / "raw" / (re.sub(r"[^\w]", "_", title) + ".wiki")
         if not raw.exists():
             raw.write_text(wiki.fetch_title(title))
-        for m in re.finditer(r"\{\{(?:#invoke:DartsRankings\|)?PDCFlag\|.*?\}\}", raw.read_text()):
+        for m in re.finditer(r"\{\{(?:#invoke:DartsRankings\|)?PDCFlagR?\|.*?\}\}", raw.read_text()):
             name, _, avg = wiki.pdcflag(m.group(0))
             if name and avg:
                 e = acc.setdefault(wiki.key(name), [name, 0.0, 0])

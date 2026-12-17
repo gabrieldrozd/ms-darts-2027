@@ -1,18 +1,18 @@
 {
 "martin schindler": [
 "Martin Schindler",
-1263.43,
-13
+1447.19,
+15
 ],
 "niels zonneveld": [
 "Niels Zonneveld",
-1220.2099999999998,
-13
+1409.04,
+15
 ],
 "stephen bunting": [
 "Stephen Bunting",
-1331.6699999999998,
-14
+1432.3799999999999,
+15
 ],
 "tommy morris": [
 "Tommy Morris",
@@ -21,18 +21,18 @@
 ],
 "michael van gerwen": [
 "Michael van Gerwen",
-1439.12,
-15
+1539.5399999999997,
+16
 ],
 "jonny clayton": [
 "Jonny Clayton",
-1595.1100000000001,
-17
+1687.64,
+18
 ],
 "kevin doets": [
 "Kevin Doets",
-1729.0299999999997,
-18
+1927.7699999999995,
+20
 ],
 "mickey mansell": [
 "Mickey Mansell",
@@ -41,8 +41,8 @@
 ],
 "wessel nijman": [
 "Wessel Nijman",
-776.5600000000001,
-8
+871.2199999999999,
+9
 ],
 "henry coates": [
 "Henry Coates",
@@ -51,8 +51,8 @@
 ],
 "gabriel clemens": [
 "Gabriel Clemens",
-936.5500000000001,
-10
+1106.45,
+12
 ],
 "dave chisnall": [
 "Dave Chisnall",
@@ -66,8 +66,8 @@
 ],
 "cameron menzies": [
 "Cameron Menzies",
-568.04,
-6
+767.62,
+8
 ],
 "mensur suljovic": [
 "Mensur Suljović",
@@ -96,8 +96,8 @@
 ],
 "ross smith": [
 "Ross Smith",
-657.42,
-7
+743.93,
+8
 ],
 "michael smith": [
 "Michael Smith",
@@ -106,13 +106,13 @@
 ],
 "niko springer": [
 "Niko Springer",
-533.29,
-6
+739.5100000000001,
+8
 ],
 "luke woodhouse": [
 "Luke Woodhouse",
-919.22,
-10
+1008.78,
+11
 ],
 "alexander merkx": [
 "Alexander Merkx",
@@ -126,28 +126,28 @@
 ],
 "sebastian bialecki": [
 "Sebastian Białecki",
-638.33,
-7
+808.46,
+9
 ],
 "gerwyn price": [
 "Gerwyn Price",
-1348.96,
-14
+1446.79,
+15
 ],
 "jeffrey de graaf": [
 "Jeffrey De Graaf",
-459.11999999999995,
-5
+632.16,
+7
 ],
 "gian van veen": [
 "Gian van Veen",
-1257.7,
-13
+1368.21,
+14
 ],
 "jermaine wattimena": [
 "Jermaine Wattimena",
-828.54,
-9
+916.3399999999999,
+10
 ],
 "keane barry": [
 "Keane Barry",
@@ -156,8 +156,8 @@
 ],
 "ryan searle": [
 "Ryan Searle",
-1409.2399999999998,
-15
+1507.7899999999997,
+16
 ],
 "brendan dolan": [
 "Brendan Dolan",
@@ -181,8 +181,8 @@
 ],
 "chris dobey": [
 "Chris Dobey",
-750.9499999999999,
-8
+849.6099999999998,
+9
 ],
 "mike de decker": [
 "Mike De Decker",
@@ -196,8 +196,8 @@
 ],
 "joe cullen": [
 "Joe Cullen",
-654.82,
-7
+834.9700000000001,
+9
 ],
 "cristo reyes": [
 "Cristo Reyes",
@@ -216,8 +216,8 @@
 ],
 "luke humphries": [
 "Luke Humphries",
-1654.79,
-17
+1760.4899999999998,
+18
 ],
 "darryl pilgrim": [
 "Darryl Pilgrim",
@@ -226,8 +226,8 @@
 ],
 "krzysztof ratajski": [
 "Krzysztof Ratajski",
-1050.34,
-11
+1239.97,
+13
 ],
 "damon heta": [
 "Damon Heta",
@@ -256,8 +256,8 @@
 ],
 "james wade": [
 "James Wade",
-1329.38,
-14
+1433.47,
+15
 ],
 "justin hood": [
 "Justin Hood",
@@ -271,8 +271,8 @@
 ],
 "alan soutar": [
 "Alan Soutar",
-366.22,
-4
+549.26,
+6
 ],
 "maik kuivenhoven": [
 "Maik Kuivenhoven",
@@ -286,13 +286,13 @@
 ],
 "andrew gilding": [
 "Andrew Gilding",
-549.25,
-6
+719.8600000000001,
+8
 ],
 "bradley brooks": [
 "Bradley Brooks",
-442.31000000000006,
-5
+632.1800000000001,
+7
 ],
 "kim huybrechts": [
 "Kim Huybrechts",
@@ -306,8 +306,8 @@
 ],
 "karel sedlacek": [
 "Karel Sedláček",
-362.94,
-4
+550.96,
+6
 ],
 "gary anderson": [
 "Gary Anderson",
@@ -316,13 +316,13 @@
 ],
 "rob cross": [
 "Rob Cross",
-1022.98,
-11
+1230.1100000000001,
+13
 ],
 "luke littler": [
 "Luke Littler",
-1505.92,
-15
+1615.8899999999999,
+16
 ],
 "lisa ashton": [
 "Lisa Ashton",
@@ -331,8 +331,8 @@
 ],
 "josh rock": [
 "Josh Rock",
-1048.3799999999999,
-11
+1145.3,
+12
 ],
 "raymond smith": [
 "Raymond Smith",
@@ -359,6 +359,11 @@
 360.51,
 4
 ],
+"ricky evans": [
+"Ricky Evans",
+638.6,
+7
+],
 "carl sneyd": [
 "Carl Sneyd",
 272.82,
@@ -376,8 +381,8 @@
 ],
 "nathan aspinall": [
 "Nathan Aspinall",
-854.66,
-9
+966.34,
+10
 ],
 "(1)": [
 "(1)",
@@ -673,11 +678,6 @@
 "Raymond van Barneveld",
 266.53,
 3
-],
-"ricky evans": [
-"Ricky Evans",
-456.53999999999996,
-5
 ],
 "peter wright": [
 "Peter Wright",
