@@ -15,7 +15,7 @@ const slim = fx => ({
   point: [fx.homeScore?.point ?? null, fx.awayScore?.point ?? null], // points still needed in the current leg
   serving: fx.serving ?? null, // 'home' | 'away': who is at the board
 });
-const STATS = ['threeDartAverage', 'thrown180', 'thrownOver140', 'thrownOver100', 'highestCheckout', 'checkouts'];
+const STATS = ['threeDartAverage', 'thrown180', 'thrownOver140', 'thrownOver100', 'highestCheckout', 'checkoutsOver100', 'checkouts'];
 export const slimStats = d => { // {key: [home, away]}; checkouts as [[hits, attempts], [hits, attempts]]
   const out = {};
   for (const g of d?.periods?.find(p => p.period === 'all')?.groups || []) for (const it of g.items || [])

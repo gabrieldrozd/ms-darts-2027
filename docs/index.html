@@ -132,7 +132,18 @@ footer a{color:var(--cream)}
 .srow .big{font:800 22px var(--disp);color:var(--gold)}.srow .meta{grid-column:2}
 .gp{max-width:1500px;margin:14px auto 30px;padding:0 clamp(14px,3vw,36px)}
 .gcols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}@media(min-width:1000px){.gcols{grid-template-columns:minmax(0,1fr) 420px}}
-.gcols h2{font:800 clamp(30px,5vw,46px)/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.gp>h2{font:800 clamp(34px,5vw,56px)/1 var(--disp);text-transform:uppercase;margin:0 0 4px}
+.gcols{margin-top:16px;align-items:start}.gcols>div{display:grid;gap:18px;min-width:0}.gp h3{font:700 18px var(--disp);margin:0 0 8px}.gp .steps+h3{margin-top:18px}
+.gcols .res{padding:0;border:0;background:none}
+.gm+.gm{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.gm .mx{display:grid;gap:6px;margin-top:8px}.gm .mx p{margin:0}
+.mts{display:grid;gap:2px}.mt{display:grid;grid-template-columns:150px 110px minmax(0,1fr) 62px;gap:12px;align-items:center;min-height:34px;border-top:1px solid var(--line);font-size:15px}
+.mt b{font:700 19px var(--disp);text-align:right}.mt .rk{color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}
+.mt svg{width:100%;height:30px;display:block}.mt svg line{stroke:var(--line);vector-effect:non-scaling-stroke}.mt svg path{stroke:#efe4c84d;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}.mt svg .me{stroke:var(--gold);stroke-width:12}
+@media(max-width:600px){.mt{grid-template-columns:minmax(0,1fr) auto 62px;padding:6px 0}.mt svg{grid-column:1/-1;grid-row:2;height:22px}}
+.fchart{width:100%;height:auto;display:block}.fchart text{font:600 12px var(--disp);fill:var(--muted)}.fchart .now{fill:var(--gold)}.fchart .gr{stroke:var(--line)}.fchart .fl{stroke:var(--muted);stroke-dasharray:4 4}
+.fd circle{fill:var(--cream);stroke:var(--cream);stroke-width:2}.fd.now circle{fill:var(--gold);stroke:var(--gold)}.fd.lost circle{fill:var(--panel)}.fchart .fd .hit{fill:transparent;stroke:none}.fd:hover circle:not(.hit){r:6.5px}
+.fl26{margin-top:8px}.fl26 summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:15px;text-decoration:underline dotted;text-underline-offset:3px}.fl26 .fe{margin:10px 0 2px}
+.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto 52px;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}.fr b{font:700 16px var(--disp)}.fr .meta{text-align:right}
 .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:10px}
 .gchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:baseline}
 .gchip b{font:700 18px var(--disp)}.gchip .pc{font:800 19px var(--disp);color:var(--gold)}.gchip small{grid-column:1/-1;color:var(--muted);font-size:13px}.gchip.out{opacity:.45}.gchip.pl b{color:var(--pl)}
@@ -578,15 +589,22 @@ function bracket() {
   $('dsum').innerHTML = `Rozegrane ${played} ze 127 meczów. Gdzie para nie jest jeszcze znana, stoi gracz, który najpewniej tam dotrze, i jego szansa. Kliknij nazwisko, żeby zaznaczyć drogę gracza${sel != null ? ' (teraz: ' + esc(D.players[sel].name) + '; kliknij je jeszcze raz, żeby zdjąć)' : ''}.` +
     (dpart >= 1 && dpart <= 8 ? ` Zwycięzca sekcji ${dpart} gra w ćwierćfinale ze zwycięzcą sekcji ${dpart % 2 ? dpart + 1 : dpart - 1}.` : '');
 }
+let apiIx = {};
+function apiStats(idx) { // the API's statistics of a finished match, players in the draw's order; null when there are none yet
+  if (apiIx.live !== live || apiIx.D !== D) {
+    const by = new Map();
+    for (const d of live?.done || []) { const {a, idx: i} = apiMatch(D, d.home, d.away); if (i < 0 || !d.stats || typeof d.stats !== 'object') continue;
+      by.set(i, D.matches[i].p[0] === a ? d.stats : Object.fromEntries(Object.entries(d.stats).map(([k, v]) => [k, Array.isArray(v) ? [v[1], v[0]] : v]))); }
+    apiIx = {live, D, by};
+  }
+  return apiIx.by.get(idx) || null;
+}
 const openM = new Set(); // finished matches opened in "Dziś"
 function matchMore(idx) { // a finished match: legs in every set, averages, and from the API 180s, checkouts and doubles
-  const m = D.matches[idx], [a, b] = m.p;
-  const d = (live?.done || []).find(d => apiMatch(D, d.home, d.away).idx === idx);
-  let st = d?.stats && typeof d.stats === 'object' ? d.stats : null;
-  if (st && apiMatch(D, d.home, d.away).a !== a) st = Object.fromEntries(Object.entries(st).map(([k, v]) => [k, Array.isArray(v) ? [v[1], v[0]] : v]));
-  if (!st && m.avg[0] && m.avg[1]) st = {threeDartAverage: m.avg};
+  const m = D.matches[idx], [a, b] = m.p, got = apiStats(idx);
+  const st = got || (m.avg[0] && m.avg[1] ? {threeDartAverage: m.avg} : null);
   const sets = (m.sets || []).map(([x, y]) => `${x}:${y}`).join(' · ');
-  const note = [m.api ? 'wynik z API, Wikipedia jeszcze go nie ma' : '', d?.stats ? '' : 'statystyki z API pojawiają się kilka minut po meczu'].filter(Boolean).join(' · ');
+  const note = [m.api ? 'wynik z API, Wikipedia jeszcze go nie ma' : '', got ? '' : 'statystyki z API pojawiają się kilka minut po meczu'].filter(Boolean).join(' · ');
   return (sets ? `<p class="meta">Legi w setach: ${sets}</p>` : '') + (st ? liveStats(st, a, b) : '') + (note ? `<p class="meta">${note}</p>` : '');
 }
 function race() {
@@ -646,7 +664,7 @@ function liveStats(st, a, b, ha, hb) { // match statistics in play; every value 
   if (!st || typeof st !== 'object') return '';
   const n = v => Number.isFinite(+v) ? +v : 0, f2 = v => n(v).toFixed(2).replace('.', ',');
   const co = c => { const [h, t] = Array.isArray(c) ? c : [0, 0]; return n(t) ? `${n(h)}/${n(t)} (${Math.round(n(h) / n(t) * 100)}%)` : '–'; };
-  const rows = [['Średnia', 'threeDartAverage', f2], ['180', 'thrown180', n], ['140+', 'thrownOver140', n], ['100+', 'thrownOver100', n], ['Najwyższy checkout', 'highestCheckout', v => n(v) || '–'], ['Na podwójnych', 'checkouts', co]]
+  const rows = [['Średnia', 'threeDartAverage', f2], ['180', 'thrown180', n], ['140+', 'thrownOver140', n], ['100+', 'thrownOver100', n], ['Najwyższy checkout', 'highestCheckout', v => n(v) || '–'], ['Checkouty 100+', 'checkoutsOver100', n], ['Na podwójnych', 'checkouts', co]]
     .filter(([, k]) => Array.isArray(st[k]));
   if (!rows.length) return '';
   const who = (x, raw) => esc(x != null ? surname(x) : raw || '');
@@ -691,7 +709,7 @@ async function loadLive() {
   if (!LIVE_URL) return;
   try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); const j = await r.json(); if (j.matches) live = j; liveErr = r.ok ? null : j.error || 'błąd ' + r.status; }
   catch (err) { liveErr = 'brak połączenia'; }
-  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); stats(); } }
+  if (D) { if (rebuild()) render(); else { livev(); today(); bracket(); stats(); players(); } }
 }
 function livev() {
   const el = $('v-zywo');
@@ -758,12 +776,79 @@ function players() {
       return `<button class="gchip${l ? ' out' : ''}${P.country === POL ? ' pl' : ''}" data-sel="${x}"><b>${esc(P.name)}</b><span class="pc">${l ? '–' : pct(reachP(x, 7))}</span><small>${esc(P.country)}${P.seed ? ' · rozstawienie ' + P.seed : ''}${l ? ' · odpadł ' + IN[l.r] : ''}</small></button>`; }).join('') + '</div>';
     return;
   }
-  const x = sel, h = titleHistory(), nx = nextMatch(x);
-  const mine = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.p.includes(x) && (m.w != null || (nx && m === D.matches[nx.idx])));
-  el.innerHTML = `<p><button class="link" data-glist="1">← wszyscy gracze</button></p><div class="gcols"><div>${cardHead(x)}` +
-    `<div class="panel" style="margin-top:14px"><h2>Szansa na tytuł dzień po dniu<small>przeliczona po każdym dniu gry, z formą, jaką gracz miał tego dnia</small></h2>${chart(h.map(pt => ({t: pt.t, p: pt.c.get(x) || 0})))}</div>` +
-    `<h3>Mecze</h3><div class="rlist">${mine.map(({idx}) => resRow(idx)).join('') || '<p class="meta">Jeszcze nie grał.</p>'}</div></div>` +
-    `<div class="panel">${cardSteps(x)}${cardWay(x)}</div></div>`;
+  const x = sel, lost = lostAt(x), nx = lost ? null : nextMatch(x);
+  const played = D.matches.map((m, idx) => ({m, idx})).filter(({m}) => m.w != null && m.p.includes(x)).map(o => o.idx).reverse();
+  const h = titleHistory().map(pt => ({t: pt.t, p: pt.c.get(x) || 0})), flat = lost && Math.max(...h.map(q => q.p)) < .005;
+  const way = lost ? '' : `<div class="panel">${cardSteps(x)}${cardWay(x)}</div>`; // beside the form, or under the next match while he has not played yet
+  el.innerHTML = `<p><button class="link" data-glist="1">← wszyscy gracze</button></p>${cardHead(x)}<div class="gcols"><div>` +
+    (nx ? nextPanel(x, nx.idx) : '') + (played.length ? tourPanel(x) : '') +
+    (played.length ? `<div class="panel"><h2>Mecze na MŚ</h2>${played.map(i => `<div class="gm">${resRow(i)}<div class="mx">${matchMore(i)}</div></div>`).join('')}</div>` : way) +
+    `</div><div>${formPanel(x)}${played.length ? way : ''}` +
+    (flat ? '' : `<div class="panel"><h2>Szansa na tytuł dzień po dniu<small>przeliczona po każdym dniu gry, z formą, jaką gracz miał tego dnia</small></h2>${chart(h)}</div>`) + '</div></div>';
+}
+function tour() { // every player's sums over his matches at this World Championship
+  const T = new Map();
+  D.matches.forEach((m, idx) => { if (m.w == null) return; const st = apiStats(idx);
+    m.p.forEach((x, j) => { if (!T.has(x)) T.set(x, {w: 0, l: 0, sets: [0, 0], legs: [0, 0], avg: [], api: 0, t180: 0, t140: 0, t100: 0, hi: 0, c100: 0, co: [0, 0]});
+      const e = T.get(x), v = k => numOr(st?.[k]?.[j]) ?? 0;
+      m.w === j ? e.w++ : e.l++; if (m.avg[j]) e.avg.push(m.avg[j]);
+      [j, 1 - j].forEach((s, i) => { e.sets[i] += m.score[s]; (m.sets || []).forEach(q => e.legs[i] += q[s]); });
+      if (!st) return;
+      e.api++; e.t180 += v('thrown180'); e.t140 += v('thrownOver140'); e.t100 += v('thrownOver100'); e.c100 += v('checkoutsOver100'); e.hi = Math.max(e.hi, v('highestCheckout'));
+      [0, 1].forEach(i => e.co[i] += numOr(st.checkouts?.[j]?.[i]) ?? 0);
+    }); });
+  return T;
+}
+const METRICS = [['Średnia', e => e.avg.length ? e.avg.reduce((a, b) => a + b, 0) / e.avg.length : null, v => num(v)], ['180', e => e.api ? e.t180 : null], ['140+', e => e.api ? e.t140 : null], ['100+', e => e.api ? e.t100 : null],
+  ['Najwyższy checkout', e => e.hi || null], ['Checkouty 100+', e => e.api ? e.c100 : null], ['Na podwójnych', e => e.co[1] ? e.co[0] / e.co[1] : null, (v, e) => e ? `${e.co[0]}/${e.co[1]} (${Math.round(v * 100)}%)` : Math.round(v * 100) + '%']];
+function tourPanel(x) { // his numbers against everyone who has played: one dot a player, his own in gold
+  const T = tour(), me = T.get(x), n = T.size, W = 300, H = 22;
+  const rows = METRICS.map(([label, f, fmt], k) => { const v = f(me); if (v == null) return '';
+    const all = [...T].map(([y, e]) => [y, f(e)]).filter(([, q]) => q != null), vs = all.map(([, q]) => q), lo = Math.min(...vs), hi = Math.max(...vs), X = q => 8 + (hi > lo ? (q - lo) / (hi - lo) : .5) * (W - 16);
+    const rank = 1 + vs.filter(q => q > v).length;
+    return `<div class="mt"><span>${label}</span><b>${fmt ? fmt(v, me) : v}</b><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" data-metric="${k}" role="img" aria-label="${label}: ${rank}. miejsce wśród ${all.length} graczy">` +
+      `<line x1="8" x2="${W - 8}" y1="${H / 2}" y2="${H / 2}"/>${all.filter(([y]) => y !== x).map(([, q]) => `<path d="M${X(q).toFixed(1)} ${H / 2}h0"/>`).join('')}<path class="me" d="M${X(v).toFixed(1)} ${H / 2}h0"/></svg><span class="rk">${rank}. z ${all.length}</span></div>`; }).join('');
+  return `<div class="panel"><h2>Na tych mistrzostwach<small>${me.w} ${me.w === 1 ? 'wygrany mecz' : me.w > 1 && me.w < 5 ? 'wygrane mecze' : 'wygranych meczów'}, sety ${me.sets.join(':')}, legi ${me.legs.join(':')}. Kropki to wszyscy, którzy już grali, złota to ${esc(surname(x))}; dalej w prawo, tym lepiej.</small></h2><div class="mts">${rows}</div></div>`;
+}
+function nextPanel(x, idx) { // the next match and, once the rival is known, both players side by side
+  const m = D.matches[idx], y = m.p[0] === x ? m.p[1] : m.p[0];
+  let cmp = '';
+  if (y != null && m.p.includes(x)) {
+    const T = tour(), [a, b] = m.p, one = v => v == null ? '–' : num(v), y26 = z => f26?.players[z] || [];
+    const won = z => { const r = y26(z).filter(q => q[2] != null && q[3] != null); return r.length ? `${r.filter(q => q[2] > q[3]).length} z ${r.length}` : '–'; };
+    const line = (l, f) => `<span>${l}</span><b>${f(a)}</b><b>${f(b)}</b>`;
+    cmp = `<div class="lstats"><span></span><span class="hd">${esc(surname(a))}</span><span class="hd">${esc(surname(b))}</span>` + line('Forma', z => one(D.players[z].form)) +
+      (T.has(a) || T.has(b) ? line('Średnia na tych MŚ', z => one(T.has(z) ? METRICS[0][1](T.get(z)) : null)) : '') +
+      line('Najlepsza średnia w 2026', z => one(y26(z).length ? Math.max(...y26(z).map(q => q[1])) : null)) + line('Wygrane mecze w 2026', won) + '</div><p class="meta">Rok 2026 to pięć turniejów, w których Wikipedia podaje średnie: MŚ, UK Open, Grand Prix, Grand Slam i Players Championship Finals.</p>';
+  }
+  return `<div class="panel"><h2>Następny mecz</h2>${resRow(idx)}${cmp}</div>`;
+}
+let f26 = null; // form2026.json: {events, players: {number: [[event, average, won, lost, rival, his average]]}}
+fetch('form2026.json').then(r => r.ok ? r.json() : null).then(j => { f26 = j; if (D) players(); }).catch(() => {});
+const EV = ['MŚ 2026', 'UK Open', 'Grand Prix', 'Grand Slam', 'PC Finals', 'MŚ 2027'];
+function formRows(x) { // every televised match with an average: five tournaments of 2026, then this one
+  const rows = (f26?.players[x] || []).map(([t, a, us, them, opp, oa]) => ({t, a, us, them, opp, oa}));
+  D.matches.forEach(m => { const j = m.p.indexOf(x); if (m.w != null && j >= 0 && m.avg[j]) rows.push({t: 5, a: m.avg[j], us: m.score[j], them: m.score[1 - j], opp: D.players[m.p[1 - j]].name, oa: m.avg[1 - j]}); });
+  return rows;
+}
+function formPanel(x) {
+  const rows = formRows(x), P = D.players[x];
+  if (!rows.length) return `<div class="panel"><h2>Forma</h2><p class="meta">Brak średnich w pięciu turniejach 2026, z których strona liczy formę. Do szans bierze formę szacunkową ${num(P.form)}.</p></div>`;
+  const small = innerWidth < 600, W = small ? 340 : 420, H = 210, L = 28, T = 14, B = 30, ts = [...new Set(rows.map(r => r.t))];
+  const minW = 58, cnt = t => rows.filter(r => r.t === t).length, want = ts.map(t => Math.max(minW, cnt(t) * 14)), k = (W - L) / want.reduce((a, b) => a + b, 0);
+  const lo = Math.floor((Math.min(...rows.map(r => r.a), P.form) - 2) / 5) * 5, hi = Math.ceil((Math.max(...rows.map(r => r.a), P.form) + 2) / 5) * 5, Y = a => T + (1 - (a - lo) / (hi - lo)) * (H - T - B);
+  let g = '', at = L;
+  for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) g += `<line class="gr" x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<line class="fl" x1="${L}" x2="${W}" y1="${Y(P.form)}" y2="${Y(P.form)}"/>`;
+  ts.forEach((t, i) => { const w = want[i] * k, rs = rows.filter(r => r.t === t);
+    if (i) g += `<line class="gr" x1="${at.toFixed(1)}" x2="${at.toFixed(1)}" y1="${T}" y2="${H - B + 6}"/>`;
+    g += `<text x="${(at + w / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle"${t === 5 ? ' class="now"' : ''}>${EV[t]}</text>`;
+    rs.forEach((r, q) => { const cx = at + w * (q + .5) / rs.length, won = r.us > r.them;
+      g += `<g class="fd${won ? '' : ' lost'}${t === 5 ? ' now' : ''}" data-tip="${esc(`${EV[t]}|${r.us ?? '?'}:${r.them ?? '?'} z ${r.opp}|średnia ${num(r.a)}${r.oa ? ', rywal ' + num(r.oa) : ''}`)}"><circle class="hit" cx="${cx.toFixed(1)}" cy="${Y(r.a).toFixed(1)}" r="11"/><circle cx="${cx.toFixed(1)}" cy="${Y(r.a).toFixed(1)}" r="4.5"/></g>`; });
+    at += w; });
+  const list = [...ts].reverse().map(t => `<p class="meta fe">${EV[t]}</p>` + rows.filter(r => r.t === t).reverse().map(r => `<div class="fr"><b class="${r.us > r.them ? 'w' : ''}">${r.us ?? '?'}:${r.them ?? '?'}</b><span>${esc(r.opp)}</span><b>${num(r.a)}</b><span class="meta">${r.oa ? num(r.oa) : ''}</span></div>`).join('')).join('');
+  return `<div class="panel"><h2>Forma: ${num(P.form)}<small>średnie z pięciu turniejów 2026 i z tych MŚ; pełna kropka to wygrana, pusta porażka, linia to forma, z której strona liczy szanse</small></h2>` +
+    `<svg class="fchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Średnie w ${rows.length} meczach od MŚ 2026">${g}</svg><details class="fl26"><summary>Wszystkie mecze ze średnią: ${rows.length}</summary>${list}</details></div>`;
 }
 function chart(pts) { // line of one player's title chance over the days of play, scaled to his own maximum; a narrower drawing on phones keeps the labels readable
   const W = innerWidth < 600 ? 360 : 640, H = innerWidth < 600 ? 170 : 190, L = 10, R = 54, T = 18, B = 26, mx = Math.max(...pts.map(q => q.p), 1e-4) * 1.15;
@@ -904,6 +989,17 @@ $('board').addEventListener('pointermove', e => {
   tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
 $('board').addEventListener('pointerleave', () => { tip.hidden = true; hl(null); });
+const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(innerWidth - 270, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+$('v-gracze').addEventListener('pointermove', e => {
+  const fd = e.target.closest('[data-tip]'), mt = e.target.closest('[data-metric]');
+  if (fd) { const [t, ...r] = fd.dataset.tip.split('|'); return showTip(e, `<b>${esc(t)}</b>${r.map(esc).join('<br>')}`); }
+  if (mt) { // the players nearest to the pointer on this scale
+    const [label, f, fmt] = METRICS[+mt.dataset.metric], all = [...tour()].map(([y, q]) => [y, f(q), q]).filter(q => q[1] != null), vs = all.map(q => q[1]), lo = Math.min(...vs), hi = Math.max(...vs), box = mt.getBoundingClientRect();
+    const v = lo + ((e.clientX - box.left) / box.width * 300 - 8) / 284 * (hi - lo), near = all.reduce((a, b) => Math.abs(b[1] - v) < Math.abs(a[1] - v) ? b : a), same = all.filter(q => q[1] === near[1]);
+    return showTip(e, `<b>${label}: ${fmt ? fmt(near[1], same.length > 1 ? null : near[2]) : near[1]}</b>${same.slice(0, 5).map(q => esc(D.players[q[0]].name)).join('<br>')}${same.length > 5 ? '<br>i ' + (same.length - 5) + ' innych' : ''}`); }
+  tip.hidden = true;
+});
+$('v-gracze').addEventListener('pointerleave', () => { tip.hidden = true; });
 // mouse: hover a round in the card; touch: tap it to switch the light on or off and show the whole board
 let lastTouch = false;
 $('card').addEventListener('pointerdown', e => { lastTouch = e.pointerType === 'touch'; });
@@ -949,7 +1045,8 @@ async function load(first) {
   }
   render();
 }
-load(true).then(loadLive);
+loadLive(); // beside Wikipedia, not after it; whichever comes second redraws
+load(true);
 setInterval(() => load(false), 60000);
 setInterval(loadLive, 60000);
 }
